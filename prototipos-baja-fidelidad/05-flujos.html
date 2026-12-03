@@ -102,8 +102,6 @@ div.csl-indent {
 <link href="site_libs/bootstrap/bootstrap-13f2b1ef5666e9677370826827e4cef0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-53833bc5b35067eba47ba8ce7f3b7b58.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-13f2b1ef5666e9677370826827e4cef0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
-<link href="site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/webex-1.2.0/webex.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/interactivos-1.0.0/interactivos.js"></script>
 <link href="site_libs/quarto-contrib/interactivos-1.0.0/interactivos.css" rel="stylesheet">
@@ -341,7 +339,7 @@ div.csl-indent {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Esquemas de página y prototipos de baja fidelidad</a> 
-        <div class="sidebar-tools-main">
+        <div class="sidebar-tools-main tools-wide">
     <div class="dropdown">
       <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-download"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
@@ -357,6 +355,7 @@ div.csl-indent {
           </li>
       </ul>
     </div>
+    <a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
 </div>
     </div>
@@ -482,6 +481,11 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./97-editor-esquemas.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Taller: editor de esquemas de página</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./90-uxlearn.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Las funciones del libro</span></a>
   </div>
 </li>
@@ -524,13 +528,14 @@ div.csl-indent {
   </ul></li>
   <li><a href="#lab-t5-embudo" id="toc-lab-t5-embudo" class="nav-link" data-scroll-target="#lab-t5-embudo">Laboratorio: el embudo de un flujo</a></li>
   <li><a href="#caso-práctico-resuelto" id="toc-caso-práctico-resuelto" class="nav-link" data-scroll-target="#caso-práctico-resuelto">Caso práctico resuelto</a></li>
+  <li><a href="#proyecto-reservasala" id="toc-proyecto-reservasala" class="nav-link" data-scroll-target="#proyecto-reservasala">Proyecto ReservaSala</a></li>
   <li><a href="#ejercicios-graduados" id="toc-ejercicios-graduados" class="nav-link" data-scroll-target="#ejercicios-graduados">Ejercicios graduados</a></li>
   <li><a href="#actividades" id="toc-actividades" class="nav-link" data-scroll-target="#actividades">Actividades</a></li>
   <li><a href="#reto-t5" id="toc-reto-t5" class="nav-link" data-scroll-target="#reto-t5">Reto evaluable</a></li>
   <li><a href="#autoevaluación" id="toc-autoevaluación" class="nav-link" data-scroll-target="#autoevaluación">Autoevaluación</a></li>
   <li><a href="#recursos-complementarios" id="toc-recursos-complementarios" class="nav-link" data-scroll-target="#recursos-complementarios">Recursos complementarios</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/edit/main/05-flujos.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/blob/main/05-flujos.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content page-columns page-full" id="quarto-document-content">
@@ -555,6 +560,7 @@ div.csl-indent {
 </header>
 
 
+<div class="ficha-tema" role="note" aria-label="Ficha del tema"><span class="ficha-item"><i class="bi bi-clock" aria-hidden="true"></i> Lectura: unos 10 min</span><span class="ficha-item"><i class="bi bi-puzzle" aria-hidden="true"></i> 3 actividades</span><span class="ficha-item"><i class="bi bi-sliders" aria-hidden="true"></i> 1 laboratorio</span><span class="ficha-item"><i class="bi bi-code-slash" aria-hidden="true"></i> 2 ejercicios de código</span><span class="ficha-item"><i class="bi bi-patch-question" aria-hidden="true"></i> 6 preguntas de autoevaluación</span><span class="ficha-item"><i class="bi bi-trophy" aria-hidden="true"></i> reto evaluable</span></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -881,63 +887,81 @@ Figura&nbsp;1: Flujo de reserva de una sala con su camino principal, una alterna
 <section id="práctica-en-r-el-embudo-de-un-flujo-de-registro" class="level2">
 <h2 class="anchored" data-anchor-id="práctica-en-r-el-embudo-de-un-flujo-de-registro">Práctica en R: el embudo de un flujo de registro</h2>
 <p><code>flujo_registro</code> contiene los usuarios que llegan a cada paso del registro en una aplicación de biblioteca (datos simulados). La función <code>embudo()</code> calcula la continuidad:</p>
-<div>
-<div id="webr-1" class="exercise-cell">
-
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"datos/funciones_ux.R"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>e <span class="ot">&lt;-</span> <span class="fu">embudo</span>(flujo_registro<span class="sc">$</span>paso, flujo_registro<span class="sc">$</span>usuarios)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>e</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                paso usuarios continua acumulado
+1 Pantalla de inicio     1200    100.0     100.0
+2       Crear cuenta      840     70.0      70.0
+3   Datos personales      610     72.6      50.8
+4   Verificar correo      430     70.5      35.8
+5   Elegir intereses      395     91.9      32.9
+6      Cuenta activa      380     96.2      31.7</code></pre>
 </div>
-<script type="webr-1-contents">
-eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic291cmNlKFwiZGF0b3MvZnVuY2lvbmVzX3V4LlJcIilcbmUgPC0gZW1idWRvKGZsdWpvX3JlZ2lzdHJvJHBhc28sIGZsdWpvX3JlZ2lzdHJvJHVzdWFyaW9zKVxuZSJ9
-</script>
 </div>
 <section id="ejercicio-5.1" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="ejercicio-5.1">Ejercicio 5.1</h3>
 <p>¿En qué paso continúan <strong>menos</strong> personas respecto al paso anterior? Completa el código con la columna adecuada.</p>
-<script type="exercise-setup-t5_peor-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoidDVfcGVvciIsInNldHVwIjp0cnVlfSwiY29kZSI6InNvdXJjZShcImRhdG9zL2Z1bmNpb25lc191eC5SXCIpXG5lIDwtIGVtYnVkbyhmbHVqb19yZWdpc3RybyRwYXNvLCBmbHVqb19yZWdpc3RybyR1c3VhcmlvcykifQ==
-</script>
-<div>
-<div id="webr-3" class="exercise-cell">
-
+<div class="code-copy-outer-scaffold"><div class="huecos"><div class="huecos-etiqueta">Completa el código · se corrige al escribir</div><pre class="sourceCode r code-with-copy"><code class="sourceCode r">e$paso[which.min(e$<input class="webex-solveme nospaces hueco-codigo" size="9" aria-label="Hueco 1: escribe el código que falta" data-answer="[&quot;continua&quot;]">)]</code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<script type="webr-3-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoidDVfcGVvciJ9LCJjb2RlIjoiZSRwYXNvW3doaWNoLm1pbihlJF9fX19fXyldIn0=
-</script>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
 </div>
-<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="t5_peor">
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>La columna que compara con el paso anterior se llama <code>continua</code>.</p>
 </div>
-<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="t5_peor">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>e<span class="sc">$</span>paso[<span class="fu">which.min</span>(e<span class="sc">$</span>continua)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="webex-solution">
+<button>Ver solución</button>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>e<span class="sc">$</span>paso[<span class="fu">which.min</span>(e<span class="sc">$</span>continua)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Crear cuenta"</code></pre>
+</div>
+</div>
 <p>«Crear cuenta»: solo continúa el 70 % de quienes llegan a la pantalla de inicio. Es un punto clásico de abandono. Antes de rediseñarlo, conviene averiguar por qué: ¿hace falta una cuenta para lo que la persona quería hacer?</p>
 </div>
-<script type="exercise-check-t5_peor-contents">
-eyJhdHRyIjp7ImNoZWNrIjp0cnVlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InQ1X3Blb3IifSwiY29kZSI6ImlmIChpZGVudGljYWwoYXMuY2hhcmFjdGVyKC5yZXN1bHQpLCBcIkNyZWFyIGN1ZW50YVwiKSkge1xuICBsaXN0KGNvcnJlY3QgPSBUUlVFLCBtZXNzYWdlID0gXCJDb3JyZWN0bzogwqtDcmVhciBjdWVudGHCuywgY29uIHVuIDcwICUgZGUgY29udGludWlkYWQuXCIpXG59IGVsc2Uge1xuICBsaXN0KGNvcnJlY3QgPSBGQUxTRSwgbWVzc2FnZSA9IFwiQnVzY2EgZWwgbcOtbmltbyBkZSBsYSBjb2x1bW5hIGNvbnRpbnVhLlwiKVxufSJ9
-</script>
 </section>
 <section id="ejercicio-5.2" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="ejercicio-5.2">Ejercicio 5.2</h3>
 <p>¿Qué porcentaje de quienes llegan a la pantalla de inicio termina con la cuenta activa?</p>
-<script type="exercise-setup-t5_final-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoidDVfZmluYWwiLCJzZXR1cCI6dHJ1ZX0sImNvZGUiOiJzb3VyY2UoXCJkYXRvcy9mdW5jaW9uZXNfdXguUlwiKVxuZSA8LSBlbWJ1ZG8oZmx1am9fcmVnaXN0cm8kcGFzbywgZmx1am9fcmVnaXN0cm8kdXN1YXJpb3MpIn0=
-</script>
-<div>
-<div id="webr-6" class="exercise-cell">
-
+<div class="code-copy-outer-scaffold"><div class="huecos"><div class="huecos-etiqueta">Completa el código · se corrige al escribir</div><pre class="sourceCode r code-with-copy"><code class="sourceCode r">e$acumulado[nrow(<input class="webex-solveme nospaces hueco-codigo" size="5" aria-label="Hueco 1: escribe el código que falta" data-answer="[&quot;e&quot;]">)]</code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<script type="webr-6-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoidDVfZmluYWwifSwiY29kZSI6ImUkYWN1bXVsYWRvW25yb3coX19fX19fKV0ifQ==
-</script>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
 </div>
-<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="t5_final">
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>El último paso está en la fila número <code>nrow(e)</code>.</p>
 </div>
-<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="t5_final">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>e<span class="sc">$</span>acumulado[<span class="fu">nrow</span>(e)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="webex-solution">
+<button>Ver solución</button>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>e<span class="sc">$</span>acumulado[<span class="fu">nrow</span>(e)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 31.7</code></pre>
+</div>
+</div>
 <p>El 31,7 %: de cada diez personas que empiezan, solo tres terminan el registro. Quitar pasos que no aporten valor a la persona es la primera hipótesis que habría que probar.</p>
 </div>
-<script type="exercise-check-t5_final-contents">
-eyJhdHRyIjp7ImNoZWNrIjp0cnVlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InQ1X2ZpbmFsIn0sImNvZGUiOiJpZiAoaXNUUlVFKGFsbC5lcXVhbChhcy5udW1lcmljKC5yZXN1bHQpLCAzMS43KSkpIHtcbiAgbGlzdChjb3JyZWN0ID0gVFJVRSwgbWVzc2FnZSA9IFwiQ29ycmVjdG86IGVsIDMxLDcgJSBjb21wbGV0YSBlbCByZWdpc3Ryby5cIilcbn0gZWxzZSB7XG4gIGxpc3QoY29ycmVjdCA9IEZBTFNFLCBtZXNzYWdlID0gXCJVc2EgbGEgY29sdW1uYSBhY3VtdWxhZG8gZW4gbGEgw7psdGltYSBmaWxhLlwiKVxufSJ9
-</script>
 </section>
 </section>
 <section id="lab-t5-embudo" class="level2">
@@ -948,13 +972,13 @@ eyJhdHRyIjp7ImNoZWNrIjp0cnVlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InQ1
 </div>
 <p>Un <strong>embudo</strong> muestra cuántas personas llegan a cada paso de un flujo. Ajusta las cifras del flujo de reserva de una sala de estudio y localiza el paso donde se pierde más gente: es el primero que conviene rediseñar.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="204" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 203;"><span id="cb3-204"><a href="#cb3-204" aria-hidden="true" tabindex="-1"></a>rango <span class="op">=</span> <span class="bu">window</span><span class="op">.</span><span class="at">Lab</span><span class="op">.</span><span class="at">rango</span></span>
-<span id="cb3-205"><a href="#cb3-205" aria-hidden="true" tabindex="-1"></a>pasos_embudo <span class="op">=</span> [<span class="st">"Entran en «Reservar sala»"</span><span class="op">,</span> <span class="st">"Eligen fecha"</span><span class="op">,</span> <span class="st">"Eligen franja horaria"</span><span class="op">,</span> <span class="st">"Se identifican"</span><span class="op">,</span> <span class="st">"Confirman la reserva"</span>]</span>
-<span id="cb3-206"><a href="#cb3-206" aria-hidden="true" tabindex="-1"></a>viewof cifras <span class="op">=</span> {</span>
-<span id="cb3-207"><a href="#cb3-207" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> caja <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;&lt;/div&gt;`</span><span class="op">,</span> ini <span class="op">=</span> [<span class="dv">1000</span><span class="op">,</span> <span class="dv">820</span><span class="op">,</span> <span class="dv">700</span><span class="op">,</span> <span class="dv">360</span><span class="op">,</span> <span class="dv">330</span>]<span class="op">;</span></span>
-<span id="cb3-208"><a href="#cb3-208" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> pasos_embudo<span class="op">.</span><span class="fu">map</span>((t<span class="op">,</span> i) <span class="kw">=&gt;</span> { <span class="kw">const</span> c <span class="op">=</span> <span class="fu">rango</span>(t<span class="op">,</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1000</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> ini[i]})<span class="op">;</span> c<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> e <span class="kw">=&gt;</span> { e<span class="op">.</span><span class="fu">stopPropagation</span>()<span class="op">;</span> caja<span class="op">.</span><span class="at">value</span> <span class="op">=</span> r<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="at">value</span>)<span class="op">;</span> caja<span class="op">.</span><span class="fu">dispatchEvent</span>(<span class="kw">new</span> <span class="bu">Event</span>(<span class="st">"input"</span><span class="op">,</span> {<span class="dt">bubbles</span><span class="op">:</span> <span class="kw">true</span>}))<span class="op">;</span> })<span class="op">;</span> caja<span class="op">.</span><span class="fu">appendChild</span>(c)<span class="op">;</span> <span class="cf">return</span> c<span class="op">;</span> })<span class="op">;</span></span>
-<span id="cb3-209"><a href="#cb3-209" aria-hidden="true" tabindex="-1"></a>  caja<span class="op">.</span><span class="at">value</span> <span class="op">=</span> r<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="at">value</span>)<span class="op">;</span> <span class="cf">return</span> caja<span class="op">;</span></span>
-<span id="cb3-210"><a href="#cb3-210" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="179" data-source-offset="-0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 178;"><span id="cb7-179"><a href="#cb7-179" aria-hidden="true" tabindex="-1"></a>rango <span class="op">=</span> <span class="bu">window</span><span class="op">.</span><span class="at">Lab</span><span class="op">.</span><span class="at">rango</span></span>
+<span id="cb7-180"><a href="#cb7-180" aria-hidden="true" tabindex="-1"></a>pasos_embudo <span class="op">=</span> [<span class="st">"Entran en «Reservar sala»"</span><span class="op">,</span> <span class="st">"Eligen fecha"</span><span class="op">,</span> <span class="st">"Eligen franja horaria"</span><span class="op">,</span> <span class="st">"Se identifican"</span><span class="op">,</span> <span class="st">"Confirman la reserva"</span>]</span>
+<span id="cb7-181"><a href="#cb7-181" aria-hidden="true" tabindex="-1"></a>viewof cifras <span class="op">=</span> {</span>
+<span id="cb7-182"><a href="#cb7-182" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> caja <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div&gt;&lt;/div&gt;`</span><span class="op">,</span> ini <span class="op">=</span> [<span class="dv">1000</span><span class="op">,</span> <span class="dv">820</span><span class="op">,</span> <span class="dv">700</span><span class="op">,</span> <span class="dv">360</span><span class="op">,</span> <span class="dv">330</span>]<span class="op">;</span></span>
+<span id="cb7-183"><a href="#cb7-183" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> r <span class="op">=</span> pasos_embudo<span class="op">.</span><span class="fu">map</span>((t<span class="op">,</span> i) <span class="kw">=&gt;</span> { <span class="kw">const</span> c <span class="op">=</span> <span class="fu">rango</span>(t<span class="op">,</span> [<span class="dv">0</span><span class="op">,</span> <span class="dv">1000</span>]<span class="op">,</span> {<span class="dt">step</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> ini[i]})<span class="op">;</span> c<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> e <span class="kw">=&gt;</span> { e<span class="op">.</span><span class="fu">stopPropagation</span>()<span class="op">;</span> caja<span class="op">.</span><span class="at">value</span> <span class="op">=</span> r<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="at">value</span>)<span class="op">;</span> caja<span class="op">.</span><span class="fu">dispatchEvent</span>(<span class="kw">new</span> <span class="bu">Event</span>(<span class="st">"input"</span><span class="op">,</span> {<span class="dt">bubbles</span><span class="op">:</span> <span class="kw">true</span>}))<span class="op">;</span> })<span class="op">;</span> caja<span class="op">.</span><span class="fu">appendChild</span>(c)<span class="op">;</span> <span class="cf">return</span> c<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb7-184"><a href="#cb7-184" aria-hidden="true" tabindex="-1"></a>  caja<span class="op">.</span><span class="at">value</span> <span class="op">=</span> r<span class="op">.</span><span class="fu">map</span>(x <span class="kw">=&gt;</span> x<span class="op">.</span><span class="at">value</span>)<span class="op">;</span> <span class="cf">return</span> caja<span class="op">;</span></span>
+<span id="cb7-185"><a href="#cb7-185" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <div id="ojs-cell-1-1" data-nodetype="declaration">
@@ -978,18 +1002,18 @@ eyJhdHRyIjp7ImNoZWNrIjp0cnVlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InQ1
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="214" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 213;"><span id="cb4-214"><a href="#cb4-214" aria-hidden="true" tabindex="-1"></a>{</span>
-<span id="cb4-215"><a href="#cb4-215" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> v <span class="op">=</span> cifras<span class="op">.</span><span class="fu">map</span>((x<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(x<span class="op">,</span> i <span class="op">?</span> cifras<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> i)<span class="op">.</span><span class="fu">reduce</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(a<span class="op">,</span> b)) <span class="op">:</span> x))<span class="op">;</span></span>
-<span id="cb4-216"><a href="#cb4-216" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> perdidas <span class="op">=</span> v<span class="op">.</span><span class="fu">map</span>((x<span class="op">,</span> i) <span class="kw">=&gt;</span> i <span class="op">?</span> (v[i <span class="op">-</span> <span class="dv">1</span>] <span class="op">?</span> <span class="dv">1</span> <span class="op">-</span> x <span class="op">/</span> v[i <span class="op">-</span> <span class="dv">1</span>] <span class="op">:</span> <span class="dv">0</span>) <span class="op">:</span> <span class="dv">0</span>)<span class="op">;</span></span>
-<span id="cb4-217"><a href="#cb4-217" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> peor <span class="op">=</span> perdidas<span class="op">.</span><span class="fu">indexOf</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="op">...</span>perdidas))<span class="op">;</span></span>
-<span id="cb4-218"><a href="#cb4-218" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> fmt <span class="op">=</span> <span class="kw">new</span> <span class="bu">Intl</span><span class="op">.</span><span class="fu">NumberFormat</span>(<span class="st">"es-ES"</span>)<span class="op">;</span></span>
-<span id="cb4-219"><a href="#cb4-219" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div role="status"&gt;&lt;table class="table table-sm"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Paso&lt;/th&gt;&lt;th scope="col"&gt;Personas&lt;/th&gt;&lt;th scope="col"&gt;Se pierden&lt;/th&gt;&lt;th scope="col"&gt;&lt;span class="visually-hidden"&gt;Barra&lt;/span&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;</span></span>
-<span id="cb4-220"><a href="#cb4-220" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span>pasos_embudo<span class="op">.</span><span class="fu">map</span>((p<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;tr style="</span><span class="sc">${</span>i <span class="op">===</span> peor <span class="op">&amp;&amp;</span> i <span class="op">?</span> <span class="st">"font-weight:600"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">"&gt;&lt;td&gt;</span><span class="sc">${</span>p<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td style="text-align:right"&gt;</span><span class="sc">${</span>fmt<span class="op">.</span><span class="fu">format</span>(v[i])<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb4-221"><a href="#cb4-221" aria-hidden="true" tabindex="-1"></a><span class="vs">   &lt;td style="text-align:right"&gt;</span><span class="sc">${</span>i <span class="op">?</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span> <span class="op">*</span> perdidas[i]) <span class="op">+</span> <span class="st">" %"</span> <span class="op">:</span> <span class="st">"—"</span><span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
-<span id="cb4-222"><a href="#cb4-222" aria-hidden="true" tabindex="-1"></a><span class="vs">   &lt;td style="width:40%"&gt;&lt;div style="height:.8rem;border-radius:2px;background:</span><span class="sc">${</span>i <span class="op">===</span> peor <span class="op">&amp;&amp;</span> i <span class="op">?</span> <span class="st">"#eb6834"</span> <span class="op">:</span> <span class="st">"#2a78d6"</span><span class="sc">}</span><span class="vs">;width:</span><span class="sc">${</span>v[<span class="dv">0</span>] <span class="op">?</span> <span class="dv">100</span> <span class="op">*</span> v[i] <span class="op">/</span> v[<span class="dv">0</span>] <span class="op">:</span> <span class="dv">0</span><span class="sc">}</span><span class="vs">%"&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/tbody&gt;&lt;/table&gt;</span></span>
-<span id="cb4-223"><a href="#cb4-223" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Conversión total: &lt;strong&gt;</span><span class="sc">${</span>v[<span class="dv">0</span>] <span class="op">?</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span> <span class="op">*</span> v[<span class="dv">4</span>] <span class="op">/</span> v[<span class="dv">0</span>]) <span class="op">:</span> <span class="dv">0</span><span class="sc">}</span><span class="vs"> %&lt;/strong&gt;. </span><span class="sc">${</span>peor <span class="op">?</span> <span class="fu">html</span><span class="vs">`La mayor pérdida está en &lt;strong&gt;«</span><span class="sc">${</span>pasos_embudo[peor]<span class="sc">}</span><span class="vs">»&lt;/strong&gt; (</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span> <span class="op">*</span> perdidas[peor])<span class="sc">}</span><span class="vs"> %).`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/p&gt;</span></span>
-<span id="cb4-224"><a href="#cb4-224" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p class="small"&gt;Un paso no puede tener más personas que el anterior: el laboratorio lo corrige. Con las funciones del libro: &lt;code&gt;embudo()&lt;/code&gt;.&lt;/p&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
-<span id="cb4-225"><a href="#cb4-225" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="189" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 188;"><span id="cb8-189"><a href="#cb8-189" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb8-190"><a href="#cb8-190" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> v <span class="op">=</span> cifras<span class="op">.</span><span class="fu">map</span>((x<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(x<span class="op">,</span> i <span class="op">?</span> cifras<span class="op">.</span><span class="fu">slice</span>(<span class="dv">0</span><span class="op">,</span> i)<span class="op">.</span><span class="fu">reduce</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">min</span>(a<span class="op">,</span> b)) <span class="op">:</span> x))<span class="op">;</span></span>
+<span id="cb8-191"><a href="#cb8-191" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> perdidas <span class="op">=</span> v<span class="op">.</span><span class="fu">map</span>((x<span class="op">,</span> i) <span class="kw">=&gt;</span> i <span class="op">?</span> (v[i <span class="op">-</span> <span class="dv">1</span>] <span class="op">?</span> <span class="dv">1</span> <span class="op">-</span> x <span class="op">/</span> v[i <span class="op">-</span> <span class="dv">1</span>] <span class="op">:</span> <span class="dv">0</span>) <span class="op">:</span> <span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb8-192"><a href="#cb8-192" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> peor <span class="op">=</span> perdidas<span class="op">.</span><span class="fu">indexOf</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">max</span>(<span class="op">...</span>perdidas))<span class="op">;</span></span>
+<span id="cb8-193"><a href="#cb8-193" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> fmt <span class="op">=</span> <span class="kw">new</span> <span class="bu">Intl</span><span class="op">.</span><span class="fu">NumberFormat</span>(<span class="st">"es-ES"</span>)<span class="op">;</span></span>
+<span id="cb8-194"><a href="#cb8-194" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fu">html</span><span class="vs">`&lt;div role="status"&gt;&lt;table class="table table-sm"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Paso&lt;/th&gt;&lt;th scope="col"&gt;Personas&lt;/th&gt;&lt;th scope="col"&gt;Se pierden&lt;/th&gt;&lt;th scope="col"&gt;&lt;span class="visually-hidden"&gt;Barra&lt;/span&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;</span></span>
+<span id="cb8-195"><a href="#cb8-195" aria-hidden="true" tabindex="-1"></a><span class="vs">  </span><span class="sc">${</span>pasos_embudo<span class="op">.</span><span class="fu">map</span>((p<span class="op">,</span> i) <span class="kw">=&gt;</span> <span class="fu">html</span><span class="vs">`&lt;tr style="</span><span class="sc">${</span>i <span class="op">===</span> peor <span class="op">&amp;&amp;</span> i <span class="op">?</span> <span class="st">"font-weight:600"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">"&gt;&lt;td&gt;</span><span class="sc">${</span>p<span class="sc">}</span><span class="vs">&lt;/td&gt;&lt;td style="text-align:right"&gt;</span><span class="sc">${</span>fmt<span class="op">.</span><span class="fu">format</span>(v[i])<span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb8-196"><a href="#cb8-196" aria-hidden="true" tabindex="-1"></a><span class="vs">   &lt;td style="text-align:right"&gt;</span><span class="sc">${</span>i <span class="op">?</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span> <span class="op">*</span> perdidas[i]) <span class="op">+</span> <span class="st">" %"</span> <span class="op">:</span> <span class="st">"—"</span><span class="sc">}</span><span class="vs">&lt;/td&gt;</span></span>
+<span id="cb8-197"><a href="#cb8-197" aria-hidden="true" tabindex="-1"></a><span class="vs">   &lt;td style="width:40%"&gt;&lt;div style="height:.8rem;border-radius:2px;background:</span><span class="sc">${</span>i <span class="op">===</span> peor <span class="op">&amp;&amp;</span> i <span class="op">?</span> <span class="st">"#eb6834"</span> <span class="op">:</span> <span class="st">"#2a78d6"</span><span class="sc">}</span><span class="vs">;width:</span><span class="sc">${</span>v[<span class="dv">0</span>] <span class="op">?</span> <span class="dv">100</span> <span class="op">*</span> v[i] <span class="op">/</span> v[<span class="dv">0</span>] <span class="op">:</span> <span class="dv">0</span><span class="sc">}</span><span class="vs">%"&gt;&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;`</span>)<span class="sc">}</span><span class="vs">&lt;/tbody&gt;&lt;/table&gt;</span></span>
+<span id="cb8-198"><a href="#cb8-198" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p&gt;Conversión total: &lt;strong&gt;</span><span class="sc">${</span>v[<span class="dv">0</span>] <span class="op">?</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span> <span class="op">*</span> v[<span class="dv">4</span>] <span class="op">/</span> v[<span class="dv">0</span>]) <span class="op">:</span> <span class="dv">0</span><span class="sc">}</span><span class="vs"> %&lt;/strong&gt;. </span><span class="sc">${</span>peor <span class="op">?</span> <span class="fu">html</span><span class="vs">`La mayor pérdida está en &lt;strong&gt;«</span><span class="sc">${</span>pasos_embudo[peor]<span class="sc">}</span><span class="vs">»&lt;/strong&gt; (</span><span class="sc">${</span><span class="bu">Math</span><span class="op">.</span><span class="fu">round</span>(<span class="dv">100</span> <span class="op">*</span> perdidas[peor])<span class="sc">}</span><span class="vs"> %).`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/p&gt;</span></span>
+<span id="cb8-199"><a href="#cb8-199" aria-hidden="true" tabindex="-1"></a><span class="vs">  &lt;p class="small"&gt;Un paso no puede tener más personas que el anterior: el laboratorio lo corrige. Con las funciones del libro: &lt;code&gt;embudo()&lt;/code&gt;.&lt;/p&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb8-200"><a href="#cb8-200" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="expression">
 
@@ -1019,6 +1043,24 @@ eyJhdHRyIjp7ImNoZWNrIjp0cnVlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InQ1
 <li><strong>Cancelar</strong> desde la confirmación o desde una notificación.</li>
 </ul>
 <p>Representarlo con un diagrama de flujo (rectángulos para pantallas, rombos para decisiones) revela pantallas que faltan antes de dibujarlas.</p>
+</div>
+</div>
+</section>
+<section id="proyecto-reservasala" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="proyecto-reservasala">Proyecto ReservaSala</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>ReservaSala · paso 5 de 12: Dibujar el flujo
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Reservar una sala parece sencillo, pero tiene bifurcaciones: no hay salas libres, la reserva coincide con otra, la persona no ha iniciado sesión.</p>
+<p><strong>Tu tarea.</strong> Dibuja el flujo de usuario de «reservar una sala para hoy» desde que se abre la aplicación hasta la confirmación, con al menos dos caminos de error. Cuenta las pantallas del camino feliz: si son más de cinco, busca cuáles se pueden unir.</p>
+<p><em>ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.</em></p>
 </div>
 </div>
 </section>
@@ -1137,23 +1179,6 @@ eyJhdHRyIjp7ImNoZWNrIjp0cnVlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InQ1
 </table>
 
 
-<script type="webr-data">
-eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJ3ZWJyLyJ9LCJwYWNrYWdlcyI6eyJwa2dzIjpbImV2YWx1YXRlIiwia25pdHIiLCJodG1sdG9vbHMiXSwicmVwb3MiOlsid2Vici1yZXBvIl19LCJyZW5kZXJfZGYiOiJkZWZhdWx0In0=
-</script>
-<script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC02IiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV82O1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItNiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzYgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici02LWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgLy8gRGVmYXVsdCBleGVyY2lzZSBjb25maWd1cmF0aW9uXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKFxuICAgIHtcbiAgICAgIGlkOiBcIndlYnItNi1jb250ZW50c1wiLFxuICAgICAgZW52aXI6IGBleGVyY2lzZS1lbnYtJHtibG9jay5hdHRyLmV4ZXJjaXNlfWAsXG4gICAgICBlcnJvcjogZmFsc2UsXG4gICAgICBjYXB0aW9uOiAnRXhlcmNpc2UnLFxuICAgIH0sXG4gICAgYmxvY2suYXR0clxuICApO1xuXG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxudmlld29mIF93ZWJyX3ZhbHVlXzYgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzYsIHt9KTtcbl93ZWJyX2ZlZWRiYWNrXzYgPSB7XG4gIGNvbnN0IHsgV2ViUkdyYWRlciB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3QgZW1wdHlGZWVkYmFjayA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO1xuXG4gIGNvbnN0IGdyYWRlciA9IG5ldyBXZWJSR3JhZGVyKF93ZWJyX3ZhbHVlXzYuZXZhbHVhdG9yKTtcbiAgY29uc3QgZmVlZGJhY2sgPSBhd2FpdCBncmFkZXIuZ3JhZGVFeGVyY2lzZSgpO1xuICBpZiAoIWZlZWRiYWNrKSByZXR1cm4gZW1wdHlGZWVkYmFjaztcbiAgcmV0dXJuIGZlZWRiYWNrO1xufVxuIn0seyJjZWxsTmFtZSI6IndlYnItd2lkZ2V0LTMiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ7XG4gIC8vIFdhaXQgZm9yIG91dHB1dCB0byBiZSB3cml0dGVuIHRvIHRoZSBET00sIHRoZW4gdHJpZ2dlciB3aWRnZXQgcmVuZGVyaW5nXG4gIGF3YWl0IF93ZWJyX3ZhbHVlXzM7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0zIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfd2Vicl9lZGl0b3JfMyA9IHtcbiAgY29uc3QgeyBXZWJSRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLTMtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICAvLyBEZWZhdWx0IGV4ZXJjaXNlIGNvbmZpZ3VyYXRpb25cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oXG4gICAge1xuICAgICAgaWQ6IFwid2Vici0zLWNvbnRlbnRzXCIsXG4gICAgICBlbnZpcjogYGV4ZXJjaXNlLWVudi0ke2Jsb2NrLmF0dHIuZXhlcmNpc2V9YCxcbiAgICAgIGVycm9yOiBmYWxzZSxcbiAgICAgIGNhcHRpb246ICdFeGVyY2lzZScsXG4gICAgfSxcbiAgICBibG9jay5hdHRyXG4gICk7XG5cbiAgY29uc3QgZWRpdG9yID0gbmV3IFdlYlJFeGVyY2lzZUVkaXRvcih3ZWJST2pzLndlYlJQcm9taXNlLCBibG9jay5jb2RlLCBvcHRpb25zKTtcbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG52aWV3b2YgX3dlYnJfdmFsdWVfMyA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMywge30pO1xuX3dlYnJfZmVlZGJhY2tfMyA9IHtcbiAgY29uc3QgeyBXZWJSR3JhZGVyIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBlbXB0eUZlZWRiYWNrID0gZG9jdW1lbnQuY3JlYXRlRWxlbWVudCgnZGl2Jyk7XG5cbiAgY29uc3QgZ3JhZGVyID0gbmV3IFdlYlJHcmFkZXIoX3dlYnJfdmFsdWVfMy5ldmFsdWF0b3IpO1xuICBjb25zdCBmZWVkYmFjayA9IGF3YWl0IGdyYWRlci5ncmFkZUV4ZXJjaXNlKCk7XG4gIGlmICghZmVlZGJhY2spIHJldHVybiBlbXB0eUZlZWRiYWNrO1xuICByZXR1cm4gZmVlZGJhY2s7XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtMSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl8xID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMS1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTEtY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfMSA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMSwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItcHJlbHVkZSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IndlYlJPanMgPSB7XG4gIGNvbnN0IHsgV2ViUiwgQ2hhbm5lbFR5cGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWUuV2ViUjtcbiAgY29uc3Qge1xuICAgIFdlYlJFdmFsdWF0b3IsXG4gICAgV2ViUkVudmlyb25tZW50TWFuYWdlcixcbiAgICBzZXR1cFIsXG4gICAgYjY0RGVjb2RlLFxuICAgIGNvbGxhcHNlUGF0aFxuICB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzdGF0dXNDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctc3RhdHVzXCIpO1xuICBjb25zdCBpbmRpY2F0b3JDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctaW5kaWNhdG9yXCIpO1xuICBpbmRpY2F0b3JDb250YWluZXIuY2xhc3NMaXN0LnJlbW92ZShcImQtbm9uZVwiKTtcblxuICBsZXQgc3RhdHVzVGV4dCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIilcbiAgc3RhdHVzVGV4dC5jbGFzc0xpc3QgPSBcImV4ZXJjaXNlLWxvYWRpbmctZGV0YWlsc1wiO1xuICBzdGF0dXNUZXh0ID0gc3RhdHVzQ29udGFpbmVyLmFwcGVuZENoaWxkKHN0YXR1c1RleHQpO1xuICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluaXRpYWxpc2VgO1xuXG4gIC8vIEhvaXN0IGluZGljYXRvciBvdXQgZnJvbSBmaW5hbCBzbGlkZSB3aGVuIHJ1bm5pbmcgdW5kZXIgcmV2ZWFsXG4gIGNvbnN0IHJldmVhbFN0YXR1cyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIucmV2ZWFsIC5leGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaWYgKHJldmVhbFN0YXR1cykge1xuICAgIHJldmVhbFN0YXR1cy5yZW1vdmUoKTtcbiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCA+IC5zbGlkZXNcIikuYXBwZW5kQ2hpbGQocmV2ZWFsU3RhdHVzKTtcbiAgfVxuXG4gIC8vIE1ha2UgYW55IHJldmVhbCBzbGlkZXMgd2l0aCBsaXZlIGNlbGxzIHNjcm9sbGFibGVcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChcIi5yZXZlYWwgLmV4ZXJjaXNlLWNlbGxcIikuZm9yRWFjaCgoZWwpID0+IHtcbiAgICBlbC5jbG9zZXN0KCdzZWN0aW9uLnNsaWRlJykuY2xhc3NMaXN0LmFkZChcInNjcm9sbGFibGVcIik7XG4gIH0pXG5cbiAgLy8gd2ViUiBzdXBwbGVtZW50YWwgZGF0YSBhbmQgb3B0aW9uc1xuICBjb25zdCBkYXRhQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLWRhdGFcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBkYXRhID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZGF0YUNvbnRlbnQpKTtcblxuICAvLyBbTGlicm9dIFBlcm1pdGlyIHJ1dGFzIHJlbGF0aXZhcyBwYXJhIGVsIG1vdG9yIHkgZWwgcmVwb3NpdG9yaW8gZGUgcGFxdWV0ZXNcbiAgLy8gKGF1dG9hbG9qYWRvcyBqdW50byBhbCBsaWJybyksIHJlc29sdmnDqW5kb2xhcyByZXNwZWN0byBhIGxhIHDDoWdpbmEuXG4gIGNvbnN0IGFic29sdXRpemUgPSAodSkgPT4gbmV3IFVSTCh1LCBkb2N1bWVudC5iYXNlVVJJKS5ocmVmO1xuICBpZiAoZGF0YS5vcHRpb25zLmJhc2VVcmwpIGRhdGEub3B0aW9ucy5iYXNlVXJsID0gYWJzb2x1dGl6ZShkYXRhLm9wdGlvbnMuYmFzZVVybCk7XG4gIGRhdGEucGFja2FnZXMucmVwb3MgPSBkYXRhLnBhY2thZ2VzLnJlcG9zLm1hcChhYnNvbHV0aXplKTtcblxuICAvLyBHcmFiIGxpc3Qgb2YgcmVzb3VyY2VzIHRvIGJlIGRvd25sb2FkZWRcbiAgY29uc3QgZmlsZXNDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInZmcy1maWxlXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKGI2NERlY29kZShmaWxlc0NvbnRlbnQpKTtcblxuICAvLyBJbml0aWFsaXNlIHdlYlIgYW5kIHNldHVwIGZvciBSIGNvZGUgZXZhbHVhdGlvblxuICBsZXQgd2ViUlByb21pc2UgPSAoYXN5bmMgKHdlYlIpID0+IHtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHdlYlJgO1xuICAgIGF3YWl0IHdlYlIuaW5pdCgpO1xuXG4gICAgLy8gSW5zdGFsbCBwcm92aWRlZCBsaXN0IG9mIHBhY2thZ2VzXG4gICAgLy8gRW5zdXJlIHdlYlIgZGVmYXVsdCByZXBvIGlzIGluY2x1ZGVkXG4gICAgaWYgKGRhdGEucGFja2FnZXMucmVwb3MubGVuZ3RoID09PSAwKSBkYXRhLnBhY2thZ2VzLnJlcG9zLnB1c2goXCJodHRwczovL3JlcG8uci13YXNtLm9yZ1wiKVxuICAgIGF3YWl0IGRhdGEucGFja2FnZXMucGtncy5tYXAoKHBrZykgPT4gKCkgPT4ge1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiAke3BrZ31gO1xuICAgICAgcmV0dXJuIHdlYlIuZXZhbFJWb2lkKGBcbiAgICAgICAgd2Vicjo6aW5zdGFsbChwa2csIHJlcG9zID0gcmVwb3MpXG4gICAgICAgIGxpYnJhcnkocGtnLCBjaGFyYWN0ZXIub25seSA9IFRSVUUpXG4gICAgICBgLCB7IGVudjoge1xuICAgICAgICBwa2c6IHBrZyxcbiAgICAgICAgcmVwb3M6IGRhdGEucGFja2FnZXMucmVwb3MsXG4gICAgICB9fSk7XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG5cbiAgICAvLyBEb3dubG9hZCBhbmQgaW5zdGFsbCByZXNvdXJjZXNcbiAgICBhd2FpdCBmaWxlcy5tYXAoKGZpbGUpID0+IGFzeW5jICgpID0+IHtcbiAgICAgIGNvbnN0IG5hbWUgPSBmaWxlLnN1YnN0cmluZyhmaWxlLmxhc3RJbmRleE9mKCcvJykgKyAxKTtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcmVzb3VyY2U6ICR7bmFtZX1gO1xuICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChmaWxlKTtcbiAgICAgIGlmICghcmVzcG9uc2Uub2spIHtcbiAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBDYW4ndCBkb3dubG9hZCBcXGAke2ZpbGV9XFxgLiBFcnJvciAke3Jlc3BvbnNlLnN0YXR1c306IFwiJHtyZXNwb25zZS5zdGF0dXNUZXh0fVwiLmApO1xuICAgICAgfVxuICAgICAgY29uc3QgZGF0YSA9IGF3YWl0IHJlc3BvbnNlLmFycmF5QnVmZmVyKCk7XG5cbiAgICAgIC8vIFN0b3JlIFVSTHMgaW4gdGhlIGN3ZCB3aXRob3V0IGFueSBzdWJkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBpZiAoZmlsZS5pbmNsdWRlcyhcIjovL1wiKSkge1xuICAgICAgICBmaWxlID0gbmFtZTtcbiAgICAgIH1cblxuICAgICAgLy8gQ29sbGFwc2UgaGlnaGVyIGRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGZpbGUgPSBjb2xsYXBzZVBhdGgoZmlsZSk7XG5cbiAgICAgIC8vIENyZWF0ZSBkaXJlY3RvcnkgdHJlZSwgaWdub3JpbmcgXCJkaXJlY3RvcnkgZXhpc3RzXCIgVkZTIGVycm9yc1xuICAgICAgY29uc3QgcGFydHMgPSBmaWxlLnNwbGl0KCcvJykuc2xpY2UoMCwgLTEpO1xuICAgICAgbGV0IHBhdGggPSAnJztcbiAgICAgIHdoaWxlIChwYXJ0cy5sZW5ndGggPiAwKSB7XG4gICAgICAgIHBhdGggKz0gcGFydHMuc2hpZnQoKSArICcvJztcbiAgICAgICAgY29uc3QgYW5hbHlzaXMgPSBhd2FpdCB3ZWJSLkZTLmFuYWx5emVQYXRoKHBhdGgpO1xuICAgICAgICBpZiAoIWFuYWx5c2lzLmV4aXN0cykge1xuICAgICAgICAgIHRyeSB7XG4gICAgICAgICAgICBhd2FpdCB3ZWJSLkZTLm1rZGlyKHBhdGgpO1xuICAgICAgICAgIH0gY2F0Y2ggKGUpIHtcbiAgICAgICAgICAgIHRocm93IG5ldyBFcnJvcihgRmlsZXN5c3RlbSBFcnJvcjogXCIke2UubWVzc2FnZX1cIi5gKTtcbiAgICAgICAgICB9XG4gICAgICAgIH1cbiAgICAgIH1cblxuICAgICAgLy8gV3JpdGUgdGhpcyBmaWxlIHRvIHRoZSBWRlNcbiAgICAgIHJldHVybiBhd2FpdCB3ZWJSLkZTLndyaXRlRmlsZShmaWxlLCBuZXcgVWludDhBcnJheShkYXRhKSk7XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG5cbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluc3RhbGxpbmcgd2ViUiBzaGltc2A7XG4gICAgYXdhaXQgd2ViUi5ldmFsUlZvaWQoYHdlYnI6OnNoaW1faW5zdGFsbCgpYCk7XG5cbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYFdlYlIgZW52aXJvbm1lbnQgc2V0dXBgO1xuICAgIGF3YWl0IHNldHVwUih3ZWJSLCBkYXRhKTtcblxuICAgIHN0YXR1c1RleHQucmVtb3ZlKCk7XG4gICAgaWYgKHN0YXR1c0NvbnRhaW5lci5jaGlsZHJlbi5sZW5ndGggPT0gMCkge1xuICAgICAgc3RhdHVzQ29udGFpbmVyLnBhcmVudE5vZGUucmVtb3ZlKCk7XG4gICAgfVxuICAgIHJldHVybiB3ZWJSO1xuICB9KShuZXcgV2ViUihkYXRhLm9wdGlvbnMpKTtcblxuICAvLyBLZWVwIHRyYWNrIG9mIGluaXRpYWwgT0pTIGJsb2NrIHJlbmRlclxuICBjb25zdCByZW5kZXJlZE9qcyA9IHt9O1xuXG4gIGNvbnN0IHByb2Nlc3MgPSBhc3luYyAoY29udGV4dCwgaW5wdXRzKSA9PiB7XG4gICAgY29uc3Qgd2ViUiA9IGF3YWl0IHdlYlJQcm9taXNlO1xuICAgIGNvbnN0IGV2YWx1YXRvciA9IG5ldyBXZWJSRXZhbHVhdG9yKHdlYlIsIGNvbnRleHQpXG4gICAgYXdhaXQgZXZhbHVhdG9yLnByb2Nlc3MoaW5wdXRzKTtcbiAgICByZXR1cm4gZXZhbHVhdG9yLmNvbnRhaW5lcjtcbiAgfVxuXG4gIHJldHVybiB7XG4gICAgcHJvY2VzcyxcbiAgICB3ZWJSUHJvbWlzZSxcbiAgICByZW5kZXJlZE9qcyxcbiAgfTtcbn1cbiJ9XX0=
-</script>
-<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
-<div id="exercise-loading-status" class="d-flex gap-2">
-
-</div>
-<div class="spinner-grow spinner-grow-sm">
-
-</div>
-</div>
-<script type="vfs-file">
-WyJkYXRvcy9mdW5jaW9uZXNfdXguUiJd
-</script>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-nielsennormangroupsfb" class="csl-entry" role="listitem">
 Nielsen Norman Group. (s.&nbsp;f.-a). <em><span>Task analysis: Support users in achieving their goals</span></em>. Cómo descomponer una tarea. Recuperado <a href="https://www.nngroup.com/articles/task-analysis/">https://www.nngroup.com/articles/task-analysis/</a>
@@ -1168,6 +1193,64 @@ Nielsen Norman Group. (s.&nbsp;f.-c). <em><span>Wireflows: A UX deliverable for 
 </section>
 
 </main> <!-- /main -->
+<style>
+/* Ficha del tema */
+.ficha-tema{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.2rem 0 1.2rem;padding:.55rem .85rem;border-radius:.4rem;
+  background:rgba(127,127,127,.08);font-size:.9rem;color:var(--bs-secondary-color,#555)}
+.ficha-item{white-space:nowrap}
+.ficha-item .bi{color:var(--bs-primary);margin-right:.15rem}
+/* Ejercicios de huecos en código */
+.huecos{border:1px solid var(--bs-border-color);border-left:4px solid var(--bs-primary);border-radius:.4rem;padding:.4rem .6rem .1rem;margin:1rem 0}
+.huecos-etiqueta{font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--bs-secondary-color);margin-bottom:.2rem}
+.huecos pre{background:transparent;border:0;margin:0;padding:.2rem 0;white-space:pre-wrap}
+.huecos input.hueco-codigo{font-family:var(--bs-font-monospace);font-size:.95em;padding:0 .25rem;border:1px dashed var(--bs-secondary-color);
+  border-radius:.25rem;background:var(--bs-body-bg);color:var(--bs-body-color)}
+.huecos input.hueco-codigo.webex-correct{border-style:solid;border-color:#198754;background:rgba(25,135,84,.12)}
+/* Modo clase: para proyectar */
+.boton-modo-clase{background:none;border:0;padding:0 .3rem;color:inherit;opacity:.8}
+.boton-modo-clase:hover,.boton-modo-clase:focus-visible{opacity:1}
+body.modo-clase{font-size:1.32rem}
+body.modo-clase #quarto-sidebar,body.modo-clase #quarto-margin-sidebar,body.modo-clase .progreso-capitulo,
+body.modo-clase .quarto-secondary-nav,body.modo-clase nav.page-navigation{display:none!important}
+body.modo-clase #quarto-content{grid-template-columns:[screen-start] 1.5em [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start] minmax(0,1fr) [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset] 1.5em [screen-end]!important}
+body.modo-clase main.content{max-width:62rem;margin:0 auto}
+body.modo-clase h1{font-size:2.6rem}
+.salir-modo-clase{position:fixed;top:.8rem;right:.8rem;z-index:2000;display:none}
+body.modo-clase .salir-modo-clase{display:inline-block}
+@media print{.ficha-tema,.boton-modo-clase{display:none}}
+</style>
+<script>
+/* Modo clase: letra grande y sin barras laterales, para proyectar en el aula.
+   Se activa con el botón de la barra lateral o con la tecla «c»; Esc lo cierra. */
+(function () {
+  var en = (document.documentElement.lang || "es").indexOf("en") === 0;
+  var T = en ? { on: "Classroom mode (large text for projecting)", off: "Exit classroom mode" }
+             : { on: "Modo clase (letra grande para proyectar)", off: "Salir del modo clase" };
+  function poner(v) {
+    document.body.classList.toggle("modo-clase", v);
+    try { sessionStorage.setItem("modo-clase", v ? "1" : "0"); } catch (e) {}
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var tools = document.querySelector(".sidebar-tools-main") || document.querySelector(".quarto-navbar-tools");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "boton-modo-clase quarto-navigation-tool"; b.title = T.on; b.setAttribute("aria-label", T.on);
+    b.innerHTML = '<i class="bi bi-easel" aria-hidden="true"></i>';
+    b.addEventListener("click", function () { poner(true); });
+    if (tools) tools.appendChild(b);
+    var s = document.createElement("button");
+    s.type = "button"; s.className = "salir-modo-clase btn btn-sm btn-outline-secondary"; s.textContent = T.off;
+    s.addEventListener("click", function () { poner(false); });
+    document.body.appendChild(s);
+    try { if (sessionStorage.getItem("modo-clase") === "1") poner(true); } catch (e) {}
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("modo-clase")) poner(false);
+      var t = e.target.tagName;
+      if (e.key === "c" && !e.ctrlKey && !e.metaKey && !e.altKey && t !== "INPUT" && t !== "TEXTAREA" && !e.target.isContentEditable && !e.target.closest(".cm-editor"))
+        poner(!document.body.classList.contains("modo-clase"));
+    });
+  });
+})();
+</script>
 <script>
 /* Mejoras de accesibilidad del libro:
    - nombre accesible para los editores de código de quarto-live (CodeMirror),
@@ -1239,6 +1322,11 @@ Nielsen Norman Group. (s.&nbsp;f.-c). <em><span>Wireflows: A UX deliverable for 
         if (d.attr && d.attr.exercise && !d.attr.setup && !d.attr.check) m[s.type.replace('-contents', '')] = d.attr.exercise;
       } catch (e) {}
     });
+    // Ejercicios de huecos en el código (sin webR)
+    document.querySelectorAll('.huecos').forEach(function (h, i) {
+      if (!h.id) h.id = 'huecos-' + (i + 1);
+      m[h.id] = h.id;
+    });
     return m;
   }
   function preguntas() {
@@ -1297,6 +1385,18 @@ Nielsen Norman Group. (s.&nbsp;f.-c). <em><span>Wireflows: A UX deliverable for 
         d[pagina] = r; guardar(d); pintar(caja, nombres.length, lista.length, nIa);
       }
     }
+
+    // Ejercicios de huecos: resueltos cuando todas sus casillas están bien
+    var revisarHuecos = function (e) {
+      var h = e.target.closest && e.target.closest('.huecos');
+      if (!h) return;
+      setTimeout(function () {
+        var c = h.querySelectorAll('input');
+        if (c.length && Array.prototype.every.call(c, function (x) { return x.classList.contains('webex-correct'); })) anotar('ej', h.id);
+      }, 0);
+    };
+    document.addEventListener('keyup', revisarHuecos);
+    document.addEventListener('change', revisarHuecos);
 
     // Ejercicios de webR: un aviso verde de quarto-live dentro de la celda del ejercicio
     new MutationObserver(function () {
@@ -1359,8 +1459,7 @@ Nielsen Norman Group. (s.&nbsp;f.-c). <em><span>Wireflows: A UX deliverable for 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
 
-/* Uso sin conexión: un service worker guarda el libro, webR y sus paquetes
-   la primera vez que se visitan. */
+/* Uso sin conexión: un service worker guarda el libro la primera vez que se visita. */
 (function () {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {
@@ -1820,9 +1919,9 @@ window._ojs.runtime.interpretFromScriptTags();
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/edit/main/05-flujos.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/blob/main/05-flujos.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Universidad Carlos III de Madrid · Hecho con <a href="https://quarto.org">Quarto</a> y <a href="https://docs.r-wasm.org/webr/latest/">webR</a></p>
+<p>Universidad Carlos III de Madrid · Hecho con <a href="https://quarto.org">Quarto</a> y <a href="https://www.r-project.org">R</a></p>
 </div>
   </div>
 </footer>

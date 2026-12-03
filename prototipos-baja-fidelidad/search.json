@@ -84,7 +84,7 @@
     "href": "00-r-en-el-libro.html",
     "title": "Usar R en este libro",
     "section": "",
-    "text": "Cómo funcionan las celdas\nEn algunos temas hay ejercicios cortos de R que se ejecutan en tu navegador, sin instalar nada. Este capítulo explica lo imprescindible en quince minutos. Si nunca has programado, no te preocupes: los ejercicios son de completar huecos y todos tienen pista y solución.\nCada bloque de código tiene un botón Run Code. Puedes cambiar el código y volver a ejecutarlo tantas veces como quieras; Start Over recupera la versión original. La primera vez que abres una página, el navegador descarga el motor de R (unos segundos); después queda guardado.\nCon &lt;- se guarda un valor en un objeto. Un vector reúne varios valores con c(), y muchas funciones trabajan con él de una vez:\nLa media se dispara por la persona que tardó 120 segundos. Volverás a esto en el Tema 4.",
+    "text": "Cómo funcionan las celdas\nEn algunos temas hay ejercicios cortos de R. No necesitas instalar nada para hacerlos: el código y sus resultados aparecen ya calculados en el libro, y los ejercicios se resuelven escribiendo lo que falta en los huecos del código, que se corrigen al momento. Este capítulo explica lo imprescindible en quince minutos. Si nunca has programado, no te preocupes: los ejercicios son de completar huecos y todos tienen pista y solución.\nLos bloques de código muestran debajo el resultado que produce R. En los ejercicios, cada hueco es una casilla: escribe lo que falta y la casilla se pone en verde cuando es correcto. Ver solución muestra el código completo con su resultado. Si quieres experimentar, cada tema tiene un script descargable (en Recursos complementarios) para abrirlo en RStudio, Positron o Posit Cloud, sin instalar nada en este último caso.\n2 + 3\n\n[1] 5\n\nparticipantes &lt;- 5\nexitos &lt;- 4\nexitos / participantes\n\n[1] 0.8\nCon &lt;- se guarda un valor en un objeto. Un vector reúne varios valores con c(), y muchas funciones trabajan con él de una vez:\ntiempos &lt;- c(32, 41, 38, 45, 120)   # segundos que tardó cada participante en una tarea\nmean(tiempos)                        # media\n\n[1] 55.2\n\nmedian(tiempos)                      # mediana\n\n[1] 41\n\nlength(tiempos)                      # cuántos valores hay\n\n[1] 5\nLa media se dispara por la persona que tardó 120 segundos. Volverás a esto en el Tema 4.",
     "crumbs": [
       "Usar R en este libro"
     ]
@@ -94,7 +94,7 @@
     "href": "00-r-en-el-libro.html#cómo-funcionan-las-celdas",
     "title": "Usar R en este libro",
     "section": "",
-    "text": "Ejercicio 1\nEn una prueba, 7 de 9 participantes completaron la tarea de reservar una sala. Calcula la proporción de éxito.\n\n\n\n\n\n\n\nSustituye el hueco por el número total de participantes.\n\n\nexitos &lt;- 7\nparticipantes &lt;- 9\nexitos / participantes\nUn 78 % aproximadamente. Con tan pocas personas, esa cifra tiene mucha incertidumbre: lo verás en el Tema 4.",
+    "text": "Ejercicio 1\nEn una prueba, 7 de 9 participantes completaron la tarea de reservar una sala. Calcula la proporción de éxito.\nCompleta el código · se corrige al escribirexitos &lt;- 7\nparticipantes &lt;- \nexitos / participantes\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nSustituye el hueco por el número total de participantes.\n\n\n\n\nVer solución\n\nexitos &lt;- 7\nparticipantes &lt;- 9\nexitos / participantes\n\n[1] 0.7777778\n\n\nUn 78 % aproximadamente. Con tan pocas personas, esa cifra tiene mucha incertidumbre: lo verás en el Tema 4.",
     "crumbs": [
       "Usar R en este libro"
     ]
@@ -104,7 +104,7 @@
     "href": "00-r-en-el-libro.html#las-funciones-del-libro",
     "title": "Usar R en este libro",
     "section": "Las funciones del libro",
-    "text": "Las funciones del libro\nLas funciones propias de este libro están en el fichero funciones_ux.R. Dentro del libro se cargan con source(\"datos/funciones_ux.R\"); para usarlas en tu ordenador, descárgalo (lo explica el Apéndice A). Por ejemplo, contraste() calcula la relación de contraste entre dos colores según las WCAG:\n\n\n\n\n\n\n\nEjercicio 2\nLas WCAG piden un contraste mínimo de 4,5:1 para el texto normal. Completa el código para comprobar si el gris #999999 sobre blanco lo cumple.\n\n\n\n\n\n\n\n\nEscribe el umbral como número, con punto decimal: 4.5.\n\n\ncontraste(\"#999999\", \"#ffffff\") &gt;= 4.5\nFALSE: su contraste es 2,85:1. Ese gris, tan habitual en los textos de ayuda, no es legible para muchas personas.\n\n\n\n\nEjercicio 3\nLas tablas de datos (data.frame) tienen filas y columnas. sesiones_prueba reúne los resultados simulados de una prueba con prototipos. Completa el código para ver cuántas filas tiene.\n\n\n\n\n\n\n\n\nLa función que cuenta filas se llama como en inglés number of rows: nrow().\n\n\nhead(sesiones_prueba, 3)\nnrow(sesiones_prueba)\n48 filas: 8 participantes × 3 tareas × 2 prototipos.",
+    "text": "Las funciones del libro\nLas funciones propias de este libro están en el fichero funciones_ux.R. Dentro del libro se cargan con source(\"datos/funciones_ux.R\"); para usarlas en tu ordenador, descárgalo (lo explica el Apéndice A). Por ejemplo, contraste() calcula la relación de contraste entre dos colores según las WCAG:\n\nsource(\"datos/funciones_ux.R\")\ncontraste(\"#767676\", \"#ffffff\")   # gris sobre blanco\n\n[1] 4.542225\n\ncontraste(\"#999999\", \"#ffffff\")\n\n[1] 2.849028\n\n\n\nEjercicio 2\nLas WCAG piden un contraste mínimo de 4,5:1 para el texto normal. Completa el código para comprobar si el gris #999999 sobre blanco lo cumple.\nCompleta el código · se corrige al escribircontraste(\"#999999\", \"#ffffff\") &gt;= \n\n\n\n\n\n\nTipPista\n\n\n\n\n\nEscribe el umbral como número, con punto decimal: 4.5.\n\n\n\n\nVer solución\n\ncontraste(\"#999999\", \"#ffffff\") &gt;= 4.5\n\n[1] FALSE\n\n\nFALSE: su contraste es 2,85:1. Ese gris, tan habitual en los textos de ayuda, no es legible para muchas personas.\n\n\n\nEjercicio 3\nLas tablas de datos (data.frame) tienen filas y columnas. sesiones_prueba reúne los resultados simulados de una prueba con prototipos. Completa el código para ver cuántas filas tiene.\nCompleta el código · se corrige al escribirhead(sesiones_prueba, 3)\n(sesiones_prueba)\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLa función que cuenta filas se llama como en inglés number of rows: nrow().\n\n\n\n\nVer solución\n\nhead(sesiones_prueba, 3)\n\n  participante prototipo           tarea exito tiempo_s errores\n1          P01     papel Buscar un libro FALSE       42       4\n2          P02     papel Buscar un libro  TRUE       52       1\n3          P03     papel Buscar un libro FALSE       40       0\n\nnrow(sesiones_prueba)\n\n[1] 48\n\n\n48 filas: 8 participantes × 3 tareas × 2 prototipos.",
     "crumbs": [
       "Usar R en este libro"
     ]
@@ -124,7 +124,7 @@
     "href": "00-r-en-el-libro.html#autoevaluación",
     "title": "Usar R en este libro",
     "section": "Autoevaluación",
-    "text": "Autoevaluación\nResponde a todas las preguntas y pulsa Mostrar respuestas: verás en verde las acertadas, en rojo las falladas y tu recuento. Puedes corregir y volver a comprobar. No cuenta para la nota.\n\n\nEn R, x &lt;- c(2, 4, 6) crea un vector de tres elementos. VERDADEROFALSO\nPara quedarte con la columna tiempo_s de la tabla sesiones_prueba escribes sesiones_prueba seguido del símbolo \n¿Qué función cuenta las filas de una tabla? length()nrow()sum()table()\nLos ejercicios de este libro necesitan instalar R en el ordenador. VERDADEROFALSO\nCon los tiempos 32, 41, 38, 45 y 120 segundos, ¿qué resumen se ve más afectado por el valor extremo? La mediaLa medianaEl número de valores\n\n\n\nVer explicaciones\n\nc() combina valores en un vector; aquí, tres.\n$ selecciona una columna por su nombre.\nnrow() cuenta filas; length() cuenta los elementos de un vector.\nR se ejecuta en el navegador mediante webR; instalarlo solo hace falta para trabajar fuera del libro.\nLa media (55,2 s) sube mucho por los 120 s; la mediana (41 s) apenas cambia.",
+    "text": "Autoevaluación\nResponde a todas las preguntas y pulsa Mostrar respuestas: verás en verde las acertadas, en rojo las falladas y tu recuento. Puedes corregir y volver a comprobar. No cuenta para la nota.\n\n\nEn R, x &lt;- c(2, 4, 6) crea un vector de tres elementos. VERDADEROFALSO\nPara quedarte con la columna tiempo_s de la tabla sesiones_prueba escribes sesiones_prueba seguido del símbolo \n¿Qué función cuenta las filas de una tabla? length()nrow()sum()table()\nLos ejercicios de este libro necesitan instalar R en el ordenador. VERDADEROFALSO\nCon los tiempos 32, 41, 38, 45 y 120 segundos, ¿qué resumen se ve más afectado por el valor extremo? La mediaLa medianaEl número de valores\n\n\n\nVer explicaciones\n\nc() combina valores en un vector; aquí, tres.\n$ selecciona una columna por su nombre.\nnrow() cuenta filas; length() cuenta los elementos de un vector.\nLos resultados del libro se calculan con R al publicarlo; para cambiar el código y probar, usa el script descargable del tema.\nLa media (55,2 s) sube mucho por los 120 s; la mediana (41 s) apenas cambia.",
     "crumbs": [
       "Usar R en este libro"
     ]
@@ -218,6 +218,17 @@
     ]
   },
   {
+    "objectID": "01-fundamentos.html#proyecto-reservasala",
+    "href": "01-fundamentos.html#proyecto-reservasala",
+    "title": "Tema 1. Fundamentos del prototipado de baja fidelidad",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 1 de 12: Elegir la fidelidad adecuada\n\n\n\nLa biblioteca quiere que el alumnado reserve salas de estudio desde el móvil. Hoy se hace en el mostrador y por correo, y en época de exámenes hay colas y salas vacías reservadas por quien no se presenta.\nTu tarea. Antes de dibujar nada, decide qué preguntas tiene que responder el primer prototipo (¿se entiende el proceso?, ¿qué datos pide?) y qué fidelidad necesitas para cada una. Anota tres preguntas y, al lado, si se responden con papel, con un esquema digital o con un prototipo navegable.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Tema 1. Fundamentos del prototipado de baja fidelidad</span>"
+    ]
+  },
+  {
     "objectID": "01-fundamentos.html#ejercicios-graduados",
     "href": "01-fundamentos.html#ejercicios-graduados",
     "title": "Tema 1. Fundamentos del prototipado de baja fidelidad",
@@ -266,7 +277,7 @@
     "href": "01-fundamentos.html#recursos-complementarios",
     "title": "Tema 1. Fundamentos del prototipado de baja fidelidad",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – UX prototypes: low fidelity vs. high fidelity\nResumen práctico de cuándo usar cada fidelidad\n\n\nInteraction Design Foundation – Prototyping\nIntroducción y ejemplos\n\n\nKo, A. J. – Design Methods: Prototyping\nCapítulo abierto sobre prototipado\n\n\nISO 9241-210:2019\nNorma de diseño centrado en las personas\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBuxton, W. (2007). Sketching user experiences. Elsevier.\n\n\nHoude, S., y Hill, C. (1997). What do prototypes prototype? En Handbook of Human-Computer Interaction (pp. 367-381). Elsevier. https://doi.org/10.1016/B978-044481862-1.50082-0\n\n\nLim, Y.-K., Stolterman, E., y Tenenberg, J. (2008). The anatomy of prototypes. ACM Transactions on Computer-Human Interaction, 15(2), 1-27. https://doi.org/10.1145/1375761.1375762\n\n\nRudd, J., Stern, K., y Isensee, S. (1996). Low vs. high-fidelity prototyping debate. Interactions, 3(1), 76-85. https://doi.org/10.1145/223500.223514\n\n\nVirzi, R. A., Sokolov, J. L., y Karis, D. (1996). Usability problem identification using both low- and high-fidelity prototypes. En CHI ’96 (pp. 236-243). ACM. https://doi.org/10.1145/238386.238516\n\n\nWalker, M., Takayama, L., y Landay, J. A. (2002). High-fidelity or low-fidelity, paper or computer? Proceedings of the Human Factors and Ergonomics Society Annual Meeting, 46(5), 661-665. https://doi.org/10.1177/154193120204600513",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – UX prototypes: low fidelity vs. high fidelity\nResumen práctico de cuándo usar cada fidelidad\n\n\nInteraction Design Foundation – Prototyping\nIntroducción y ejemplos\n\n\nKo, A. J. – Design Methods: Prototyping\nCapítulo abierto sobre prototipado\n\n\nISO 9241-210:2019\nNorma de diseño centrado en las personas\n\n\n\n\n\n\n\nBuxton, W. (2007). Sketching user experiences. Elsevier.\n\n\nHoude, S., y Hill, C. (1997). What do prototypes prototype? En Handbook of Human-Computer Interaction (pp. 367-381). Elsevier. https://doi.org/10.1016/B978-044481862-1.50082-0\n\n\nLim, Y.-K., Stolterman, E., y Tenenberg, J. (2008). The anatomy of prototypes. ACM Transactions on Computer-Human Interaction, 15(2), 1-27. https://doi.org/10.1145/1375761.1375762\n\n\nRudd, J., Stern, K., y Isensee, S. (1996). Low vs. high-fidelity prototyping debate. Interactions, 3(1), 76-85. https://doi.org/10.1145/223500.223514\n\n\nVirzi, R. A., Sokolov, J. L., y Karis, D. (1996). Usability problem identification using both low- and high-fidelity prototypes. En CHI ’96 (pp. 236-243). ACM. https://doi.org/10.1145/238386.238516\n\n\nWalker, M., Takayama, L., y Landay, J. A. (2002). High-fidelity or low-fidelity, paper or computer? Proceedings of the Human Factors and Ergonomics Society Annual Meeting, 46(5), 661-665. https://doi.org/10.1177/154193120204600513",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Tema 1. Fundamentos del prototipado de baja fidelidad</span>"
@@ -365,7 +376,7 @@
     "href": "02-investigacion.html#práctica-en-r-priorizar-los-hallazgos-de-una-revisión-heurística",
     "title": "Tema 2. La investigación como base del concepto creativo",
     "section": "Práctica en R: priorizar los hallazgos de una revisión heurística",
-    "text": "Práctica en R: priorizar los hallazgos de una revisión heurística\nTres evaluadores han revisado una aplicación de biblioteca. La tabla hallazgos_heuristicos (datos simulados) recoge cada problema, la heurística afectada y la severidad que le da cada evaluador.\n\n\n\n\n\n\nLa función priorizar_hallazgos() agrupa por problema, calcula la severidad media y cuántos evaluadores lo detectaron, y ordena:\n\n\n\n\n\n\n\nEjercicio 2.1\n¿Cuántos problemas tienen prioridad alta? Completa el código.\n\n\n\n\n\n\n\n\nLas categorías son «alta», «media» y «baja», en minúsculas.\n\n\np &lt;- priorizar_hallazgos(hallazgos_heuristicos)\nsum(p$prioridad == \"alta\")\nDos: el botón «Atrás» que borra el formulario y los mensajes de error genéricos. Son los primeros que hay que resolver en el siguiente esquema.\n\n\n\n\nEjercicio 2.2\nUn problema detectado por un solo evaluador puede ser una opinión personal; uno detectado por todos, casi seguro un problema real. ¿Qué problema detectaron menos evaluadores y a la vez tiene la menor severidad media? Escribe el código que lo muestra.\n\n\n\n\n\n\n\n\nLa tabla está ordenada de mayor a menor severidad: el último es el de la fila número nrow(p).\n\n\np$problema[nrow(p)]\nLa tipografía de 12 px en los avisos legales: dos evaluadores, severidad media 1,5. No se ignora (el Tema 12 explica por qué el tamaño de letra importa), pero va al final de la lista.",
+    "text": "Práctica en R: priorizar los hallazgos de una revisión heurística\nTres evaluadores han revisado una aplicación de biblioteca. La tabla hallazgos_heuristicos (datos simulados) recoge cada problema, la heurística afectada y la severidad que le da cada evaluador.\n\nsource(\"datos/funciones_ux.R\")\nhallazgos_heuristicos\n\n                                                problema heuristica evaluador\n1                   El botón «Atrás» borra el formulario          3        E1\n2                   El botón «Atrás» borra el formulario          3        E2\n3                   El botón «Atrás» borra el formulario          3        E3\n4  No se indica en qué paso del registro está el usuario          1        E1\n5  No se indica en qué paso del registro está el usuario          1        E2\n6  No se indica en qué paso del registro está el usuario          1        E3\n7               Iconos sin etiqueta en la barra inferior          6        E1\n8               Iconos sin etiqueta en la barra inferior          6        E2\n9               Iconos sin etiqueta en la barra inferior          6        E3\n10              Mensajes de error genéricos («Error 42»)          9        E1\n11              Mensajes de error genéricos («Error 42»)          9        E2\n12              Mensajes de error genéricos («Error 42»)          9        E3\n13                          La búsqueda no tolera tildes          5        E1\n14                          La búsqueda no tolera tildes          5        E2\n15             Tipografía de 12 px en los avisos legales          8        E1\n16             Tipografía de 12 px en los avisos legales          8        E2\n   severidad\n1          4\n2          3\n3          4\n4          3\n5          3\n6          2\n7          2\n8          3\n9          2\n10         3\n11         4\n12         3\n13         2\n14         2\n15         1\n16         2\n\n\nLa función priorizar_hallazgos() agrupa por problema, calcula la severidad media y cuántos evaluadores lo detectaron, y ordena:\n\npriorizar_hallazgos(hallazgos_heuristicos)\n\n                                               problema severidad_media\n1                  El botón «Atrás» borra el formulario            3.67\n4              Mensajes de error genéricos («Error 42»)            3.33\n5 No se indica en qué paso del registro está el usuario            2.67\n2              Iconos sin etiqueta en la barra inferior            2.33\n3                          La búsqueda no tolera tildes            2.00\n6             Tipografía de 12 px en los avisos legales            1.50\n  evaluadores prioridad\n1           3      alta\n4           3      alta\n5           3     media\n2           3     media\n3           2     media\n6           2      baja\n\n\n\nEjercicio 2.1\n¿Cuántos problemas tienen prioridad alta? Completa el código.\nCompleta el código · se corrige al escribirp &lt;- priorizar_hallazgos(hallazgos_heuristicos)\nsum(p$prioridad == \"\")\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLas categorías son «alta», «media» y «baja», en minúsculas.\n\n\n\n\nVer solución\n\np &lt;- priorizar_hallazgos(hallazgos_heuristicos)\nsum(p$prioridad == \"alta\")\n\n[1] 2\n\n\nDos: el botón «Atrás» que borra el formulario y los mensajes de error genéricos. Son los primeros que hay que resolver en el siguiente esquema.\n\n\n\nEjercicio 2.2\nUn problema detectado por un solo evaluador puede ser una opinión personal; uno detectado por todos, casi seguro un problema real. ¿Qué problema detectaron menos evaluadores y a la vez tiene la menor severidad media? Escribe el código que lo muestra.\nCompleta el código · se corrige al escribirp$problema[nrow()]\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLa tabla está ordenada de mayor a menor severidad: el último es el de la fila número nrow(p).\n\n\n\n\nVer solución\n\np$problema[nrow(p)]\n\n[1] \"Tipografía de 12 px en los avisos legales\"\n\n\nLa tipografía de 12 px en los avisos legales: dos evaluadores, severidad media 1,5. No se ignora (el Tema 12 explica por qué el tamaño de letra importa), pero va al final de la lista.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tema 2. La investigación como base del concepto creativo</span>"
@@ -388,6 +399,17 @@
     "title": "Tema 2. La investigación como base del concepto creativo",
     "section": "Caso práctico resuelto",
     "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaDe las entrevistas al concepto\n\n\n\nSe entrevista a ocho estudiantes sobre cómo buscan sitio para estudiar. Proceso de síntesis:\n\nTranscribir citas relevantes en notas (una idea por nota): «Voy a la biblioteca y doy vueltas buscando una sala libre», «En época de exámenes no hay nada a partir de las 10».\nMapa de afinidad: agrupar las notas por temas emergentes: incertidumbre sobre la disponibilidad, picos de demanda, trabajo en grupo.\nInsights: «Los estudiantes pierden tiempo porque no saben qué salas están libres antes de llegar».\nConcepto creativo: «Saber antes de salir de casa dónde vas a estudiar».\n\nEl concepto orienta todo el diseño posterior: la información de disponibilidad debe ser lo primero que se ve.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tema 2. La investigación como base del concepto creativo</span>"
+    ]
+  },
+  {
+    "objectID": "02-investigacion.html#proyecto-reservasala",
+    "href": "02-investigacion.html#proyecto-reservasala",
+    "title": "Tema 2. La investigación como base del concepto creativo",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 2 de 12: Investigar antes de diseñar\n\n\n\nCon la pregunta clara, toca conocer a quienes reservan. Tienes acceso a las estadísticas de uso de las salas y puedes observar el mostrador durante una mañana.\nTu tarea. Redacta un plan de investigación de media página: dos métodos (por ejemplo, observación y análisis de los registros de reservas), qué quieres averiguar con cada uno y qué evidencia te haría cambiar de idea. Añade una revisión heurística del formulario de reserva actual con el laboratorio de este tema.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tema 2. La investigación como base del concepto creativo</span>"
@@ -442,7 +464,7 @@
     "href": "02-investigacion.html#recursos-complementarios",
     "title": "Tema 2. La investigación como base del concepto creativo",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – 10 usability heuristics\nLas heurísticas con ejemplos actuales\n\n\nNielsen Norman Group – Which UX research methods\nEl mapa de métodos\n\n\nInteraction Design Foundation – User research\nIntroducción a los métodos\n\n\nHanington, B.; Martin, B. (2022). The pocket universal methods of design. Quarto\nFichas breves de métodos (bibliografía complementaria)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNielsen, J. (1994). Enhancing the explanatory power of usability heuristics. En CHI ’94 (pp. 152-158). ACM. https://doi.org/10.1145/191666.191729\n\n\nNielsen, J., y Molich, R. (1990). Heuristic evaluation of user interfaces. En Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI ’90) (pp. 249-256). ACM. https://doi.org/10.1145/97243.97281\n\n\nRohrer, C. (2022). When to use which user-experience research methods. Nielsen Norman Group. https://www.nngroup.com/articles/which-ux-research-methods/\n\n\nSharp, H., Rogers, Y., y Preece, J. (2023). Interaction design: Beyond human-computer interaction. Wiley.",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – 10 usability heuristics\nLas heurísticas con ejemplos actuales\n\n\nNielsen Norman Group – Which UX research methods\nEl mapa de métodos\n\n\nInteraction Design Foundation – User research\nIntroducción a los métodos\n\n\nHanington, B.; Martin, B. (2022). The pocket universal methods of design. Quarto\nFichas breves de métodos (bibliografía complementaria)\n\n\n\n\n\n\n\nNielsen, J. (1994). Enhancing the explanatory power of usability heuristics. En CHI ’94 (pp. 152-158). ACM. https://doi.org/10.1145/191666.191729\n\n\nNielsen, J., y Molich, R. (1990). Heuristic evaluation of user interfaces. En Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI ’90) (pp. 249-256). ACM. https://doi.org/10.1145/97243.97281\n\n\nRohrer, C. (2022). When to use which user-experience research methods. Nielsen Norman Group. https://www.nngroup.com/articles/which-ux-research-methods/\n\n\nSharp, H., Rogers, Y., y Preece, J. (2023). Interaction design: Beyond human-computer interaction. Wiley.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Tema 2. La investigación como base del concepto creativo</span>"
@@ -548,6 +570,17 @@
     ]
   },
   {
+    "objectID": "03-problema.html#proyecto-reservasala",
+    "href": "03-problema.html#proyecto-reservasala",
+    "title": "Tema 3. Definir el problema de diseño",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 3 de 12: Definir el problema\n\n\n\nLa investigación muestra dos grupos: quien estudia en grupo y planifica con días de antelación, y quien busca una sala libre «ahora» entre clases.\nTu tarea. Escribe una frase de problema para cada grupo con la estructura del tema («[Persona] necesita [necesidad] porque [hallazgo]») y una pregunta «¿Cómo podríamos…?» por cada una. Elige una para el resto del proyecto y justifica por qué.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tema 3. Definir el problema de diseño</span>"
+    ]
+  },
+  {
     "objectID": "03-problema.html#ejercicios-graduados",
     "href": "03-problema.html#ejercicios-graduados",
     "title": "Tema 3. Definir el problema de diseño",
@@ -596,7 +629,7 @@
     "href": "03-problema.html#recursos-complementarios",
     "title": "Tema 3. Definir el problema de diseño",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nInteraction Design Foundation – Problem statements\nCómo redactar el enunciado del problema\n\n\nNielsen Norman Group – Using «How might we» questions\nDel problema a las oportunidades de diseño\n\n\nDesign Council – Framework for innovation\nEl doble diamante: divergir y converger en el problema y en la solución\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nDorst, K. (2011). The core of ’design thinking’ and its application. Design Studies, 32(6), 521-532. https://doi.org/10.1016/j.destud.2011.07.006\n\n\nGoodwin, K. (2009). Designing for the digital age. Wiley.\n\n\nRittel, H. W. J., y Webber, M. M. (1973). Dilemmas in a general theory of planning. Policy Sciences, 4(2), 155-169. https://doi.org/10.1007/BF01405730",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nInteraction Design Foundation – Problem statements\nCómo redactar el enunciado del problema\n\n\nNielsen Norman Group – Using «How might we» questions\nDel problema a las oportunidades de diseño\n\n\nDesign Council – Framework for innovation\nEl doble diamante: divergir y converger en el problema y en la solución\n\n\n\n\n\n\n\nDorst, K. (2011). The core of ’design thinking’ and its application. Design Studies, 32(6), 521-532. https://doi.org/10.1016/j.destud.2011.07.006\n\n\nGoodwin, K. (2009). Designing for the digital age. Wiley.\n\n\nRittel, H. W. J., y Webber, M. M. (1973). Dilemmas in a general theory of planning. Policy Sciences, 4(2), 155-169. https://doi.org/10.1007/BF01405730",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Tema 3. Definir el problema de diseño</span>"
@@ -673,7 +706,7 @@
     "href": "04-metricas.html#práctica-en-r-medir-una-prueba-pequeña",
     "title": "Tema 4. Hitos, objetivos y métricas",
     "section": "Práctica en R: medir una prueba pequeña",
-    "text": "Práctica en R: medir una prueba pequeña\ntasa_exito() calcula la tasa con su intervalo; tiempo_tipico(), la media geométrica; puntuacion_sus(), el SUS de cada participante.\n\n\n\n\n\n\n\nEjercicio 4.1\nEn la prueba con el prototipo en papel, 3 de 8 participantes reservaron la sala sin ayuda. Calcula el límite superior del intervalo de confianza: ¿es probable que la tasa real llegue al 70 %?\n\n\n\n\n\n\n\n\nn es el número total de participantes.\n\n\nt &lt;- tasa_exito(exitos = 3, n = 8)\nt[\"superior\"]\nEl límite superior es 0,70 (0,696): aun en el mejor caso razonable, la tasa real apenas llegaría al 70 %. Con solo ocho personas ya sabemos lo importante: la tarea necesita cambios antes de seguir.\n\n\n\n\nEjercicio 4.2\nrespuestas_sus contiene las respuestas de 12 participantes a un prototipo navegable. Calcula la mediana de sus puntuaciones SUS.\n\n\n\n\n\n\n\n\nLa función de la mediana es median().\n\n\nsus &lt;- puntuacion_sus(respuestas_sus[, -1])\nmedian(sus)\n75: por encima del umbral de 70 que Bangor et al. consideran aceptable. Con aceptabilidad_sus(sus) puedes ver la categoría de cada participante.\n\n\n\n\n\n\n\n\nFigura 2: El marco HEART (Rodden, Hutchinson y Fu, 2010): cinco categorías para elegir las métricas de una experiencia.",
+    "text": "Práctica en R: medir una prueba pequeña\ntasa_exito() calcula la tasa con su intervalo; tiempo_tipico(), la media geométrica; puntuacion_sus(), el SUS de cada participante.\n\nsource(\"datos/funciones_ux.R\")\ntasa_exito(exitos = 4, n = 5)\n\n     tasa  inferior  superior \n0.8000000 0.3596312 0.9796794 \n\ntiempos &lt;- c(32, 41, 38, 45, 120)\nc(media = mean(tiempos), media_geometrica = tiempo_tipico(tiempos))\n\n           media media_geometrica \n        55.20000         48.53134 \n\n\n\nEjercicio 4.1\nEn la prueba con el prototipo en papel, 3 de 8 participantes reservaron la sala sin ayuda. Calcula el límite superior del intervalo de confianza: ¿es probable que la tasa real llegue al 70 %?\nCompleta el código · se corrige al escribirt &lt;- tasa_exito(exitos = 3, n = )\nt[\"superior\"]\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nn es el número total de participantes.\n\n\n\n\nVer solución\n\nt &lt;- tasa_exito(exitos = 3, n = 8)\nt[\"superior\"]\n\n superior \n0.6962435 \n\n\nEl límite superior es 0,70 (0,696): aun en el mejor caso razonable, la tasa real apenas llegaría al 70 %. Con solo ocho personas ya sabemos lo importante: la tarea necesita cambios antes de seguir.\n\n\n\nEjercicio 4.2\nrespuestas_sus contiene las respuestas de 12 participantes a un prototipo navegable. Calcula la mediana de sus puntuaciones SUS.\nCompleta el código · se corrige al escribirsus &lt;- puntuacion_sus(respuestas_sus[, -1])   # [, -1] quita la columna del participante\n(sus)\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLa función de la mediana es median().\n\n\n\n\nVer solución\n\nsus &lt;- puntuacion_sus(respuestas_sus[, -1])\nmedian(sus)\n\n[1] 75\n\n\n75: por encima del umbral de 70 que Bangor et al. consideran aceptable. Con aceptabilidad_sus(sus) puedes ver la categoría de cada participante.\n\n\n\n\n\n\n\nFigura 2: El marco HEART (Rodden, Hutchinson y Fu, 2010): cinco categorías para elegir las métricas de una experiencia.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tema 4. Hitos, objetivos y métricas</span>"
@@ -707,6 +740,17 @@
     "title": "Tema 4. Hitos, objetivos y métricas",
     "section": "Caso práctico resuelto",
     "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaMétricas con el marco HEART\n\n\n\nLa biblioteca quiere saber si ReservaSala funciona. Con el marco HEART (Google):\n\n\n\n\n\n\n\n\n\nDimensión\nObjetivo\nSeñal\nMétrica\n\n\n\n\nHappiness\nQue la app guste\nValoración tras reservar\nSatisfacción media (1-5)\n\n\nEngagement\nQue se use a menudo\nReservas por usuario\nReservas por estudiante y mes\n\n\nAdoption\nQue la usen estudiantes nuevos\nPrimera reserva\n% de estudiantes que reservan al menos una vez\n\n\nRetention\nQue vuelvan\nReservas en meses sucesivos\n% de usuarios activos al mes siguiente\n\n\nTask success\nQue reservar sea fácil\nReservas completadas\nTasa de finalización y tiempo medio de reserva\n\n\n\nAdemás, una métrica propia del problema: % de reservas no presentadas, que debería bajar.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tema 4. Hitos, objetivos y métricas</span>"
+    ]
+  },
+  {
+    "objectID": "04-metricas.html#proyecto-reservasala",
+    "href": "04-metricas.html#proyecto-reservasala",
+    "title": "Tema 4. Hitos, objetivos y métricas",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 4 de 12: Fijar objetivos medibles\n\n\n\nEl equipo de la biblioteca pregunta cómo sabrán si ReservaSala funciona.\nTu tarea. Elige una métrica del marco HEART para el éxito en la tarea («reservar una sala para hoy») y fija un objetivo SMART. Decide cuántas personas participarán en la primera prueba y qué podrás concluir con ese número (usa el laboratorio del intervalo de confianza).\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tema 4. Hitos, objetivos y métricas</span>"
@@ -761,7 +805,7 @@
     "href": "04-metricas.html#recursos-complementarios",
     "title": "Tema 4. Hitos, objetivos y métricas",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nMeasuringU – Calculadoras de Jeff Sauro\nIntervalos y comparaciones para muestras pequeñas\n\n\nNielsen Norman Group – Success rate: the simplest usability metric\nCómo medir el éxito en la tarea\n\n\nUsability.gov – System Usability Scale\nEl cuestionario SUS y su cálculo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBangor, A., Kortum, P. T., y Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. International Journal of Human-Computer Interaction, 24(6), 574-594. https://doi.org/10.1080/10447310802205776\n\n\nDoran, G. T. (1981). There’s a S.M.A.R.T. way to write management’s goals and objectives. Management Review, 70(11), 35-36.\n\n\nSauro, J., y Lewis, J. R. (2016). Quantifying the user experience: Practical statistics for user research (2.ª ed.). Morgan Kaufmann.",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nMeasuringU – Calculadoras de Jeff Sauro\nIntervalos y comparaciones para muestras pequeñas\n\n\nNielsen Norman Group – Success rate: the simplest usability metric\nCómo medir el éxito en la tarea\n\n\nUsability.gov – System Usability Scale\nEl cuestionario SUS y su cálculo\n\n\n\n\n\n\n\nBangor, A., Kortum, P. T., y Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. International Journal of Human-Computer Interaction, 24(6), 574-594. https://doi.org/10.1080/10447310802205776\n\n\nDoran, G. T. (1981). There’s a S.M.A.R.T. way to write management’s goals and objectives. Management Review, 70(11), 35-36.\n\n\nSauro, J., y Lewis, J. R. (2016). Quantifying the user experience: Practical statistics for user research (2.ª ed.). Morgan Kaufmann.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Tema 4. Hitos, objetivos y métricas</span>"
@@ -860,7 +904,7 @@
     "href": "05-flujos.html#práctica-en-r-el-embudo-de-un-flujo-de-registro",
     "title": "Tema 5. Flujos de usuario: modelado y representación",
     "section": "Práctica en R: el embudo de un flujo de registro",
-    "text": "Práctica en R: el embudo de un flujo de registro\nflujo_registro contiene los usuarios que llegan a cada paso del registro en una aplicación de biblioteca (datos simulados). La función embudo() calcula la continuidad:\n\n\n\n\n\n\n\nEjercicio 5.1\n¿En qué paso continúan menos personas respecto al paso anterior? Completa el código con la columna adecuada.\n\n\n\n\n\n\n\n\nLa columna que compara con el paso anterior se llama continua.\n\n\ne$paso[which.min(e$continua)]\n«Crear cuenta»: solo continúa el 70 % de quienes llegan a la pantalla de inicio. Es un punto clásico de abandono. Antes de rediseñarlo, conviene averiguar por qué: ¿hace falta una cuenta para lo que la persona quería hacer?\n\n\n\n\nEjercicio 5.2\n¿Qué porcentaje de quienes llegan a la pantalla de inicio termina con la cuenta activa?\n\n\n\n\n\n\n\n\nEl último paso está en la fila número nrow(e).\n\n\ne$acumulado[nrow(e)]\nEl 31,7 %: de cada diez personas que empiezan, solo tres terminan el registro. Quitar pasos que no aporten valor a la persona es la primera hipótesis que habría que probar.",
+    "text": "Práctica en R: el embudo de un flujo de registro\nflujo_registro contiene los usuarios que llegan a cada paso del registro en una aplicación de biblioteca (datos simulados). La función embudo() calcula la continuidad:\n\nsource(\"datos/funciones_ux.R\")\ne &lt;- embudo(flujo_registro$paso, flujo_registro$usuarios)\ne\n\n                paso usuarios continua acumulado\n1 Pantalla de inicio     1200    100.0     100.0\n2       Crear cuenta      840     70.0      70.0\n3   Datos personales      610     72.6      50.8\n4   Verificar correo      430     70.5      35.8\n5   Elegir intereses      395     91.9      32.9\n6      Cuenta activa      380     96.2      31.7\n\n\n\nEjercicio 5.1\n¿En qué paso continúan menos personas respecto al paso anterior? Completa el código con la columna adecuada.\nCompleta el código · se corrige al escribire$paso[which.min(e$)]\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLa columna que compara con el paso anterior se llama continua.\n\n\n\n\nVer solución\n\ne$paso[which.min(e$continua)]\n\n[1] \"Crear cuenta\"\n\n\n«Crear cuenta»: solo continúa el 70 % de quienes llegan a la pantalla de inicio. Es un punto clásico de abandono. Antes de rediseñarlo, conviene averiguar por qué: ¿hace falta una cuenta para lo que la persona quería hacer?\n\n\n\nEjercicio 5.2\n¿Qué porcentaje de quienes llegan a la pantalla de inicio termina con la cuenta activa?\nCompleta el código · se corrige al escribire$acumulado[nrow()]\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nEl último paso está en la fila número nrow(e).\n\n\n\n\nVer solución\n\ne$acumulado[nrow(e)]\n\n[1] 31.7\n\n\nEl 31,7 %: de cada diez personas que empiezan, solo tres terminan el registro. Quitar pasos que no aporten valor a la persona es la primera hipótesis que habría que probar.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tema 5. Flujos de usuario: modelado y representación</span>"
@@ -883,6 +927,17 @@
     "title": "Tema 5. Flujos de usuario: modelado y representación",
     "section": "Caso práctico resuelto",
     "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaUn flujo de reserva con caminos alternativos\n\n\n\nFlujo principal (happy path): abrir la app → elegir franja → ver salas libres → elegir sala → confirmar → recibir confirmación.\nCaminos alternativos que el esquema debe contemplar:\n\nNo hay salas libres en la franja: proponer franjas cercanas o lista de espera.\nGrupo grande: filtrar por capacidad antes de mostrar salas.\nSesión caducada al confirmar: volver al paso de confirmación sin perder la selección.\nCancelar desde la confirmación o desde una notificación.\n\nRepresentarlo con un diagrama de flujo (rectángulos para pantallas, rombos para decisiones) revela pantallas que faltan antes de dibujarlas.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tema 5. Flujos de usuario: modelado y representación</span>"
+    ]
+  },
+  {
+    "objectID": "05-flujos.html#proyecto-reservasala",
+    "href": "05-flujos.html#proyecto-reservasala",
+    "title": "Tema 5. Flujos de usuario: modelado y representación",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 5 de 12: Dibujar el flujo\n\n\n\nReservar una sala parece sencillo, pero tiene bifurcaciones: no hay salas libres, la reserva coincide con otra, la persona no ha iniciado sesión.\nTu tarea. Dibuja el flujo de usuario de «reservar una sala para hoy» desde que se abre la aplicación hasta la confirmación, con al menos dos caminos de error. Cuenta las pantallas del camino feliz: si son más de cinco, busca cuáles se pueden unir.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tema 5. Flujos de usuario: modelado y representación</span>"
@@ -937,7 +992,7 @@
     "href": "05-flujos.html#recursos-complementarios",
     "title": "Tema 5. Flujos de usuario: modelado y representación",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – User journeys vs. user flows\nDiferencias entre artefactos\n\n\nNielsen Norman Group – Wireflows\nFlujos con esquemas de página\n\n\nNielsen Norman Group – Task analysis\nDescomponer tareas\n\n\nFigma Community\nPlantillas de diagramas de flujo\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNielsen Norman Group. (s. f.-a). Task analysis: Support users in achieving their goals. Cómo descomponer una tarea. Recuperado https://www.nngroup.com/articles/task-analysis/\n\n\nNielsen Norman Group. (s. f.-b). User journeys vs. user flows. Recuperado https://www.nngroup.com/articles/user-journeys-vs-user-flows/\n\n\nNielsen Norman Group. (s. f.-c). Wireflows: A UX deliverable for workflows and apps. Recuperado https://www.nngroup.com/articles/wireflows/",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – User journeys vs. user flows\nDiferencias entre artefactos\n\n\nNielsen Norman Group – Wireflows\nFlujos con esquemas de página\n\n\nNielsen Norman Group – Task analysis\nDescomponer tareas\n\n\nFigma Community\nPlantillas de diagramas de flujo\n\n\n\n\n\n\n\nNielsen Norman Group. (s. f.-a). Task analysis: Support users in achieving their goals. Cómo descomponer una tarea. Recuperado https://www.nngroup.com/articles/task-analysis/\n\n\nNielsen Norman Group. (s. f.-b). User journeys vs. user flows. Recuperado https://www.nngroup.com/articles/user-journeys-vs-user-flows/\n\n\nNielsen Norman Group. (s. f.-c). Wireflows: A UX deliverable for workflows and apps. Recuperado https://www.nngroup.com/articles/wireflows/",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Tema 5. Flujos de usuario: modelado y representación</span>"
@@ -1043,6 +1098,17 @@
     ]
   },
   {
+    "objectID": "06-storyboards.html#proyecto-reservasala",
+    "href": "06-storyboards.html#proyecto-reservasala",
+    "title": "Tema 6. Storyboards en el diseño de interacción",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 6 de 12: Contar el contexto de uso\n\n\n\nEl flujo no dice dónde ni cuándo se reserva: en el pasillo, con el móvil, con cinco minutos entre clases.\nTu tarea. Dibuja un storyboard de seis viñetas de una estudiante que necesita una sala «ahora». Después haz unos crazy 8s de la pantalla de inicio y elige dos ideas para el tema siguiente.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tema 6. *Storyboards* en el diseño de interacción</span>"
+    ]
+  },
+  {
     "objectID": "06-storyboards.html#ejercicios-graduados",
     "href": "06-storyboards.html#ejercicios-graduados",
     "title": "Tema 6. Storyboards en el diseño de interacción",
@@ -1091,7 +1157,7 @@
     "href": "06-storyboards.html#recursos-complementarios",
     "title": "Tema 6. Storyboards en el diseño de interacción",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – Storyboards help visualize UX ideas\nPasos y ejemplos\n\n\nInteraction Design Foundation – Storyboards\nIntroducción y técnicas\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBuxton, W. (2007). Sketching user experiences. Elsevier.\n\n\nNielsen Norman Group. (s. f.). Storyboards help visualize UX ideas. Guía práctica con ejemplos. Recuperado https://www.nngroup.com/articles/storyboards-visualize-ideas/",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – Storyboards help visualize UX ideas\nPasos y ejemplos\n\n\nInteraction Design Foundation – Storyboards\nIntroducción y técnicas\n\n\n\n\n\n\n\nBuxton, W. (2007). Sketching user experiences. Elsevier.\n\n\nNielsen Norman Group. (s. f.). Storyboards help visualize UX ideas. Guía práctica con ejemplos. Recuperado https://www.nngroup.com/articles/storyboards-visualize-ideas/",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Tema 6. *Storyboards* en el diseño de interacción</span>"
@@ -1212,7 +1278,7 @@
     "href": "07-wireframes.html#práctica-en-r-calcular-una-rejilla",
     "title": "Tema 7. Esquemas de página en papel y en pantalla",
     "section": "Práctica en R: calcular una rejilla",
-    "text": "Práctica en R: calcular una rejilla\nrejilla() calcula la posición de cada columna; ancho_bloque(), el ancho de un bloque que ocupa varias columnas; y caracteres_por_linea(), cuántos caracteres caben en una línea (la longitud cómoda de lectura está entre 45 y 75).\n\n\n\n\n\n\n\nEjercicio 7.1\nEn móvil se usan 4 columnas sobre 375 px, con 16 px de medianil y 16 px de margen. ¿Cuánto mide cada columna?\n\n\n\n\n\n\n\n\nLa rejilla de móvil del enunciado tiene 4 columnas.\n\n\nr &lt;- rejilla(ancho = 375, columnas = 4, medianil = 16, margen = 16)\nattr(r, \"ancho_columna\")\n(375 − 32 − 48) / 4 = 73,75 px.",
+    "text": "Práctica en R: calcular una rejilla\nrejilla() calcula la posición de cada columna; ancho_bloque(), el ancho de un bloque que ocupa varias columnas; y caracteres_por_linea(), cuántos caracteres caben en una línea (la longitud cómoda de lectura está entre 45 y 75).\n\nsource(\"datos/funciones_ux.R\")\nr &lt;- rejilla(ancho = 1440, columnas = 12, medianil = 24, margen = 80)\nattr(r, \"ancho_columna\")\n\n[1] 84.66667\n\nancho_bloque(8)                               # el contenido de la figura\n\n[1] 845.3333\n\ncaracteres_por_linea(ancho_bloque(8), tamano = 18)\n\n[1] 93\n\n\n\nEjercicio 7.1\nEn móvil se usan 4 columnas sobre 375 px, con 16 px de medianil y 16 px de margen. ¿Cuánto mide cada columna?\nCompleta el código · se corrige al escribirr &lt;- rejilla(ancho = 375, columnas = , medianil = 16, margen = 16)\nattr(r, \"ancho_columna\")\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLa rejilla de móvil del enunciado tiene 4 columnas.\n\n\n\n\nVer solución\n\nr &lt;- rejilla(ancho = 375, columnas = 4, medianil = 16, margen = 16)\nattr(r, \"ancho_columna\")\n\n[1] 73.75\n\n\n(375 − 32 − 48) / 4 = 73,75 px.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Tema 7. Esquemas de página en papel y en pantalla</span>"
@@ -1257,6 +1323,17 @@
     "title": "Tema 7. Esquemas de página en papel y en pantalla",
     "section": "Caso práctico resuelto",
     "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaEsquema de la lista de salas, revisado\n\n\n\nPrimera versión: una lista con foto grande de cada sala. Problemas detectados en revisión: solo caben dos salas en pantalla y la información clave (hora libre, capacidad) queda abajo.\nSegunda versión:\n\nCabecera fija con la franja horaria seleccionada y un filtro de capacidad.\nCada sala como fila compacta: nombre, capacidad, planta y horas libres, con la acción «Reservar» a la derecha.\nFoto solo en el detalle de la sala.\n\nResultado: seis salas visibles por pantalla y la comparación es inmediata. Las anotaciones del esquema explican el comportamiento (qué pasa al pulsar, qué se ordena primero).",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Tema 7. Esquemas de página en papel y en pantalla</span>"
+    ]
+  },
+  {
+    "objectID": "07-wireframes.html#proyecto-reservasala",
+    "href": "07-wireframes.html#proyecto-reservasala",
+    "title": "Tema 7. Esquemas de página en papel y en pantalla",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 7 de 12: Esquemas de las pantallas clave\n\n\n\nYa sabes qué pantallas hay y en qué contexto se usan. Es el momento de decidir qué contiene cada una y en qué orden.\nTu tarea. Dibuja en papel las tres pantallas del camino feliz y pásalas a digital con el editor de esquemas, que trae ReservaSala como ejemplo. Comprueba la jerarquía con la prueba de los cinco segundos de este tema.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Tema 7. Esquemas de página en papel y en pantalla</span>"
@@ -1311,7 +1388,7 @@
     "href": "07-wireframes.html#recursos-complementarios",
     "title": "Tema 7. Esquemas de página en papel y en pantalla",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – Using grids in interface designs\nRejillas en interfaces\n\n\nNielsen Norman Group – F-shaped pattern\nPatrones de lectura en pantalla\n\n\nFigma Community\nKits de esquemas de página\n\n\nInteraction Design Foundation – Wireframes\nIntroducción y ejemplos\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGarrett, J. J. (2011). The elements of user experience: User-centered design for the web and beyond (2.ª ed.). New Riders.\n\n\nKrug, S. (2006). Don’t make me think! New Riders.\n\n\nNielsen Norman Group. (s. f.-a). F-shaped pattern for reading web content. Recuperado https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/\n\n\nNielsen Norman Group. (s. f.-b). Using grids in interface designs. Recuperado https://www.nngroup.com/articles/using-grids-in-interface-designs/",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – Using grids in interface designs\nRejillas en interfaces\n\n\nNielsen Norman Group – F-shaped pattern\nPatrones de lectura en pantalla\n\n\nFigma Community\nKits de esquemas de página\n\n\nInteraction Design Foundation – Wireframes\nIntroducción y ejemplos\n\n\n\n\n\n\n\nGarrett, J. J. (2011). The elements of user experience: User-centered design for the web and beyond (2.ª ed.). New Riders.\n\n\nKrug, S. (2006). Don’t make me think! New Riders.\n\n\nNielsen Norman Group. (s. f.-a). F-shaped pattern for reading web content. Recuperado https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/\n\n\nNielsen Norman Group. (s. f.-b). Using grids in interface designs. Recuperado https://www.nngroup.com/articles/using-grids-in-interface-designs/",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Tema 7. Esquemas de página en papel y en pantalla</span>"
@@ -1417,6 +1494,17 @@
     ]
   },
   {
+    "objectID": "08-estados.html#proyecto-reservasala",
+    "href": "08-estados.html#proyecto-reservasala",
+    "title": "Tema 8. Estados y transiciones en los esquemas",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 8 de 12: Diseñar los estados\n\n\n\nLas pantallas del tema anterior muestran el caso ideal. En la vida real, la lista de salas puede estar vacía, cargando o fallar.\nTu tarea. Dibuja los cinco estados (vacío, cargando, parcial, error e ideal) de la lista de salas disponibles, y el mensaje exacto de cada uno. Revisa que todos ofrezcan una salida.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Tema 8. Estados y transiciones en los esquemas</span>"
+    ]
+  },
+  {
     "objectID": "08-estados.html#ejercicios-graduados",
     "href": "08-estados.html#ejercicios-graduados",
     "title": "Tema 8. Estados y transiciones en los esquemas",
@@ -1465,7 +1553,7 @@
     "href": "08-estados.html#recursos-complementarios",
     "title": "Tema 8. Estados y transiciones en los esquemas",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – Wireflows\nEstados y transiciones con esquemas\n\n\nW3C – Understanding SC 2.4.7: Focus visible\nPor qué el foco debe verse\n\n\nFigma – Guide to prototyping\nEnlazar pantallas y estados\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCooper, A. (2014). About face: The essentials of interaction design. Wiley.\n\n\nHarel, D. (1987). Statecharts: A visual formalism for complex systems. https://doi.org/10.1016/0167-6423(87\n\n\nNielsen Norman Group. (s. f.). Wireflows. Recuperado https://www.nngroup.com/articles/wireflows/",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – Wireflows\nEstados y transiciones con esquemas\n\n\nW3C – Understanding SC 2.4.7: Focus visible\nPor qué el foco debe verse\n\n\nFigma – Guide to prototyping\nEnlazar pantallas y estados\n\n\n\n\n\n\n\nCooper, A. (2014). About face: The essentials of interaction design. Wiley.\n\n\nHarel, D. (1987). Statecharts: A visual formalism for complex systems. https://doi.org/10.1016/0167-6423(87\n\n\nNielsen Norman Group. (s. f.). Wireflows. Recuperado https://www.nngroup.com/articles/wireflows/",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Tema 8. Estados y transiciones en los esquemas</span>"
@@ -1553,7 +1641,7 @@
     "href": "09-prototipos-papel.html#práctica-en-r-comparar-dos-prototipos",
     "title": "Tema 9. Prototipos en papel: técnicas y validación temprana",
     "section": "Práctica en R: comparar dos prototipos",
-    "text": "Práctica en R: comparar dos prototipos\nsesiones_prueba (datos simulados) recoge, para 8 participantes, si completaron cada tarea con un prototipo en papel y con uno digital de baja fidelidad.\n\n\n\n\n\n\n\nEjercicio 9.1\nCalcula la tasa de éxito con intervalo de confianza de la tarea «Reservar una sala» con el prototipo digital.\n\n\n\n\n\n\n\n\nLos valores de la columna prototipo son «papel» y «digital».\n\n\nd &lt;- subset(sesiones_prueba, prototipo == \"digital\" & tarea == \"Reservar una sala\")\ntasa_exito(sum(d$exito), nrow(d))\n5 de 8 (62,5 %), con un intervalo aproximado del 30 % al 87 %. El intervalo es tan ancho que no permite afirmar que el digital sea mejor que el papel (37,5 %): los dos intervalos se solapan. Lo que sí dicen los datos es que la tarea tiene problemas en los dos.\n\n\n\n\nEjercicio 9.2\nCalcula el tiempo típico (media geométrica) de la tarea «Renovar un préstamo» con el prototipo en papel.\n\n\n\n\n\n\n\n\nLa función del libro para la media geométrica es tiempo_tipico().\n\n\nd &lt;- subset(sesiones_prueba, prototipo == \"papel\" & tarea == \"Renovar un préstamo\")\ntiempo_tipico(d$tiempo_s)\nUnos 65 segundos. En papel los tiempos son orientativos, porque dependen de la rapidez del «ordenador humano»: sirven más para comparar tareas que para fijar objetivos.",
+    "text": "Práctica en R: comparar dos prototipos\nsesiones_prueba (datos simulados) recoge, para 8 participantes, si completaron cada tarea con un prototipo en papel y con uno digital de baja fidelidad.\n\nsource(\"datos/funciones_ux.R\")\naggregate(exito ~ prototipo + tarea, data = sesiones_prueba, FUN = sum)\n\n  prototipo               tarea exito\n1   digital     Buscar un libro     8\n2     papel     Buscar un libro     6\n3   digital Renovar un préstamo     7\n4     papel Renovar un préstamo     5\n5   digital   Reservar una sala     5\n6     papel   Reservar una sala     3\n\n\n\nEjercicio 9.1\nCalcula la tasa de éxito con intervalo de confianza de la tarea «Reservar una sala» con el prototipo digital.\nCompleta el código · se corrige al escribird &lt;- subset(sesiones_prueba, prototipo == \"\" & tarea == \"Reservar una sala\")\ntasa_exito(sum(d$exito), nrow(d))\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLos valores de la columna prototipo son «papel» y «digital».\n\n\n\n\nVer solución\n\nd &lt;- subset(sesiones_prueba, prototipo == \"digital\" & tarea == \"Reservar una sala\")\ntasa_exito(sum(d$exito), nrow(d))\n\n     tasa  inferior  superior \n0.6250000 0.3037565 0.8651416 \n\n\n5 de 8 (62,5 %), con un intervalo aproximado del 30 % al 87 %. El intervalo es tan ancho que no permite afirmar que el digital sea mejor que el papel (37,5 %): los dos intervalos se solapan. Lo que sí dicen los datos es que la tarea tiene problemas en los dos.\n\n\n\nEjercicio 9.2\nCalcula el tiempo típico (media geométrica) de la tarea «Renovar un préstamo» con el prototipo en papel.\nCompleta el código · se corrige al escribird &lt;- subset(sesiones_prueba, prototipo == \"papel\" & tarea == \"Renovar un préstamo\")\n(d$tiempo_s)\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLa función del libro para la media geométrica es tiempo_tipico().\n\n\n\n\nVer solución\n\nd &lt;- subset(sesiones_prueba, prototipo == \"papel\" & tarea == \"Renovar un préstamo\")\ntiempo_tipico(d$tiempo_s)\n\n[1] 64.72588\n\n\nUnos 65 segundos. En papel los tiempos son orientativos, porque dependen de la rapidez del «ordenador humano»: sirven más para comparar tareas que para fijar objetivos.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Tema 9. Prototipos en papel: técnicas y validación temprana</span>"
@@ -1565,6 +1653,17 @@
     "title": "Tema 9. Prototipos en papel: técnicas y validación temprana",
     "section": "Caso práctico resuelto",
     "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaUna prueba con prototipo en papel\n\n\n\nSe recortan las pantallas en papel y se prueba con cinco estudiantes. Roles: facilitador (da la tarea y anima a pensar en voz alta), «ordenador» (cambia las pantallas sin hablar) y observador (anota).\nTarea: «Reserva una sala para tu grupo de cuatro mañana de 16 a 18 h».\nHallazgos: tres de cinco no vieron el filtro de capacidad; dos pensaron que el botón «Reservar» ya confirmaba la reserva. Cambios: mover el filtro junto a la franja y añadir una pantalla de confirmación con resumen. Coste del cambio: diez minutos de dibujo.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Tema 9. Prototipos en papel: técnicas y validación temprana</span>"
+    ]
+  },
+  {
+    "objectID": "09-prototipos-papel.html#proyecto-reservasala",
+    "href": "09-prototipos-papel.html#proyecto-reservasala",
+    "title": "Tema 9. Prototipos en papel: técnicas y validación temprana",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 9 de 12: Probar con un prototipo en papel\n\n\n\nTienes pantallas y estados: puedes construir un prototipo en papel y probarlo antes de escribir una línea de código.\nTu tarea. Prepara el prototipo en papel de las tres pantallas y sus estados, y un guion de prueba con dos tareas (reservar para hoy; cambiar una reserva). Prueba con cinco personas, anota la tasa de éxito y los tres problemas más frecuentes.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Tema 9. Prototipos en papel: técnicas y validación temprana</span>"
@@ -1619,7 +1718,7 @@
     "href": "09-prototipos-papel.html#recursos-complementarios",
     "title": "Tema 9. Prototipos en papel: técnicas y validación temprana",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – Paper prototyping\nGuía y vídeo\n\n\nNielsen Norman Group – Thinking aloud\nLa técnica del pensamiento en voz alta\n\n\nNielsen Norman Group – Why you only need to test with 5 users\nEl argumento de las rondas pequeñas\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nNielsen, J., y Landauer, T. K. (1993). A mathematical model of the finding of usability problems. En CHI ’93 (pp. 206-213). ACM. https://doi.org/10.1145/169059.169166\n\n\nNielsen Norman Group. (s. f.). Paper prototyping: Getting user data before you code. Guía práctica. Recuperado https://www.nngroup.com/articles/paper-prototyping/\n\n\nRettig, M. (1994). Prototyping for tiny fingers. Communications of the ACM, 37(4), 21-27. https://doi.org/10.1145/175276.175288\n\n\nVirzi, R. A., Sokolov, J. L., y Karis, D. (1996). Usability problem identification using both low- and high-fidelity prototypes. En CHI ’96 (pp. 236-243). ACM. https://doi.org/10.1145/238386.238516",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nNielsen Norman Group – Paper prototyping\nGuía y vídeo\n\n\nNielsen Norman Group – Thinking aloud\nLa técnica del pensamiento en voz alta\n\n\nNielsen Norman Group – Why you only need to test with 5 users\nEl argumento de las rondas pequeñas\n\n\n\n\n\n\n\nNielsen, J., y Landauer, T. K. (1993). A mathematical model of the finding of usability problems. En CHI ’93 (pp. 206-213). ACM. https://doi.org/10.1145/169059.169166\n\n\nNielsen Norman Group. (s. f.). Paper prototyping: Getting user data before you code. Guía práctica. Recuperado https://www.nngroup.com/articles/paper-prototyping/\n\n\nRettig, M. (1994). Prototyping for tiny fingers. Communications of the ACM, 37(4), 21-27. https://doi.org/10.1145/175276.175288\n\n\nVirzi, R. A., Sokolov, J. L., y Karis, D. (1996). Usability problem identification using both low- and high-fidelity prototypes. En CHI ’96 (pp. 236-243). ACM. https://doi.org/10.1145/238386.238516",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>9</span>  <span class='chapter-title'>Tema 9. Prototipos en papel: técnicas y validación temprana</span>"
@@ -1696,7 +1795,7 @@
     "href": "10-sesgos.html#práctica-en-r-dos-taxonomías",
     "title": "Tema 10. Sesgos cognitivos y patrones engañosos",
     "section": "Práctica en R: dos taxonomías",
-    "text": "Práctica en R: dos taxonomías\npatrones_enganosos reúne las categorías de Gray et al. (2018) y Mathur et al. (2019), con un ejemplo inventado de cada una.\n\n\n\n\n\n\n\nEjercicio 10.1\n¿Qué categorías aparecen en las dos taxonomías? intersect() devuelve los elementos comunes a dos vectores.\n\n\n\n\n\n\n\n\nCopia el valor exacto de la columna fuente para el segundo estudio, con el año entre paréntesis.\n\n\ngray   &lt;- g$categoria[g$fuente == \"Gray et al. (2018)\"]\nmathur &lt;- g$categoria[g$fuente == \"Mathur et al. (2019)\"]\nintersect(gray, mathur)\nOcultación, obstrucción y acción forzada. Son los patrones más estables en la literatura; los de urgencia, escasez y prueba social son más propios del comercio electrónico.",
+    "text": "Práctica en R: dos taxonomías\npatrones_enganosos reúne las categorías de Gray et al. (2018) y Mathur et al. (2019), con un ejemplo inventado de cada una.\n\nsource(\"datos/funciones_ux.R\")\npatrones_enganosos[, c(\"fuente\", \"categoria\", \"original\")]\n\n                 fuente                    categoria               original\n1    Gray et al. (2018)                  Insistencia                Nagging\n2    Gray et al. (2018)                  Obstrucción            Obstruction\n3    Gray et al. (2018)                   Ocultación               Sneaking\n4    Gray et al. (2018) Interferencia en la interfaz Interface Interference\n5    Gray et al. (2018)               Acción forzada          Forced Action\n6  Mathur et al. (2019)                   Ocultación               Sneaking\n7  Mathur et al. (2019)                     Urgencia                Urgency\n8  Mathur et al. (2019)                       Desvío           Misdirection\n9  Mathur et al. (2019)                Prueba social           Social Proof\n10 Mathur et al. (2019)                      Escasez               Scarcity\n11 Mathur et al. (2019)                  Obstrucción            Obstruction\n12 Mathur et al. (2019)               Acción forzada          Forced Action\n\n\n\nEjercicio 10.1\n¿Qué categorías aparecen en las dos taxonomías? intersect() devuelve los elementos comunes a dos vectores.\nCompleta el código · se corrige al escribirgray   &lt;- g$categoria[g$fuente == \"Gray et al. (2018)\"]\nmathur &lt;- g$categoria[g$fuente == \"\"]\nintersect(gray, mathur)\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nCopia el valor exacto de la columna fuente para el segundo estudio, con el año entre paréntesis.\n\n\n\n\nVer solución\n\ngray   &lt;- g$categoria[g$fuente == \"Gray et al. (2018)\"]\nmathur &lt;- g$categoria[g$fuente == \"Mathur et al. (2019)\"]\nintersect(gray, mathur)\n\n[1] \"Obstrucción\"    \"Ocultación\"     \"Acción forzada\"\n\n\nOcultación, obstrucción y acción forzada. Son los patrones más estables en la literatura; los de urgencia, escasez y prueba social son más propios del comercio electrónico.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Tema 10. Sesgos cognitivos y patrones engañosos</span>"
@@ -1708,6 +1807,17 @@
     "title": "Tema 10. Sesgos cognitivos y patrones engañosos",
     "section": "Caso práctico resuelto",
     "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaDetectar y corregir un patrón engañoso\n\n\n\nPropuesta de un compañero: al cancelar, mostrar «¿Seguro? Perderás tu prioridad para siempre» y un botón grande «Mantener reserva» y otro diminuto gris «Cancelar».\nAnálisis: combina culpa (confirmshaming) e interferencia en la interfaz (jerarquía visual que empuja una opción). Además, la «pérdida de prioridad para siempre» es falsa.\nAlternativa ética: «¿Cancelar la reserva de la sala 2.3 para mañana a las 16:00? La sala quedará libre para otros estudiantes». Dos botones con el mismo peso: «Cancelar reserva» y «Volver». El objetivo de la biblioteca (que se cancele lo que no se usa) coincide con el del usuario.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Tema 10. Sesgos cognitivos y patrones engañosos</span>"
+    ]
+  },
+  {
+    "objectID": "10-sesgos.html#proyecto-reservasala",
+    "href": "10-sesgos.html#proyecto-reservasala",
+    "title": "Tema 10. Sesgos cognitivos y patrones engañosos",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 10 de 12: Revisar sesgos y patrones engañosos\n\n\n\nLa biblioteca propone mostrar «¡Solo quedan 2 salas!» para que la gente reserve antes y una casilla premarcada para recibir el boletín.\nTu tarea. Analiza las dos propuestas con lo visto en el tema: ¿son urgencia falsa o información útil? ¿Es aceptable la casilla premarcada? Reescribe ambas de forma honesta y justifica la decisión en un párrafo.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Tema 10. Sesgos cognitivos y patrones engañosos</span>"
@@ -1762,7 +1872,7 @@
     "href": "10-sesgos.html#recursos-complementarios",
     "title": "Tema 10. Sesgos cognitivos y patrones engañosos",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nDeceptive Design\nCatálogo de tipos y casos (antes Dark Patterns)\n\n\nComité Europeo de Protección de Datos – Directrices 03/2022\nPatrones engañosos y consentimiento\n\n\nReglamento (UE) 2022/2065 de Servicios Digitales\nArt. 25: diseño de las interfaces\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nComité Europeo de Protección de Datos. (2023). Directrices 03/2022 sobre patrones de diseño engañosos en interfaces de redes sociales. https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en\n\n\nGray, C. M., Kou, Y., Battles, B., Hoggatt, J., y Toombs, A. L. (2018). The dark (patterns) side of UX design. En Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems (pp. 1-14). ACM. https://doi.org/10.1145/3173574.3174108\n\n\nMathur, A., Acar, G., Friedman, M. J., Lucherini, E., Mayer, J., Chetty, M., y Narayanan, A. (2019). Dark patterns at scale: Findings from a crawl of 11K shopping websites. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW), 1-32. https://doi.org/10.1145/3359183\n\n\nTversky, A., y Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124-1131. https://doi.org/10.1126/science.185.4157.1124",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nDeceptive Design\nCatálogo de tipos y casos (antes Dark Patterns)\n\n\nComité Europeo de Protección de Datos – Directrices 03/2022\nPatrones engañosos y consentimiento\n\n\nReglamento (UE) 2022/2065 de Servicios Digitales\nArt. 25: diseño de las interfaces\n\n\n\n\n\n\n\nComité Europeo de Protección de Datos. (2023). Directrices 03/2022 sobre patrones de diseño engañosos en interfaces de redes sociales. https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en\n\n\nGray, C. M., Kou, Y., Battles, B., Hoggatt, J., y Toombs, A. L. (2018). The dark (patterns) side of UX design. En Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems (pp. 1-14). ACM. https://doi.org/10.1145/3173574.3174108\n\n\nMathur, A., Acar, G., Friedman, M. J., Lucherini, E., Mayer, J., Chetty, M., y Narayanan, A. (2019). Dark patterns at scale: Findings from a crawl of 11K shopping websites. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW), 1-32. https://doi.org/10.1145/3359183\n\n\nTversky, A., y Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124-1131. https://doi.org/10.1126/science.185.4157.1124",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>10</span>  <span class='chapter-title'>Tema 10. Sesgos cognitivos y patrones engañosos</span>"
@@ -1868,6 +1978,17 @@
     ]
   },
   {
+    "objectID": "11-atencion.html#proyecto-reservasala",
+    "href": "11-atencion.html#proyecto-reservasala",
+    "title": "Tema 11. Economía de la atención y bienestar digital",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 11 de 12: Cuidar la atención\n\n\n\nLas notificaciones podrían recordar la reserva… o convertirse en ruido.\nTu tarea. Define la política de notificaciones de ReservaSala: cuáles se envían, cuándo y cómo se desactivan. Limítala a lo que ayuda a la tarea (por ejemplo, un aviso 15 minutos antes) y explica qué descartas y por qué.\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>Tema 11. Economía de la atención y bienestar digital</span>"
+    ]
+  },
+  {
     "objectID": "11-atencion.html#ejercicios-graduados",
     "href": "11-atencion.html#ejercicios-graduados",
     "title": "Tema 11. Economía de la atención y bienestar digital",
@@ -1916,7 +2037,7 @@
     "href": "11-atencion.html#recursos-complementarios",
     "title": "Tema 11. Economía de la atención y bienestar digital",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nWilliams, J. (2018), en acceso abierto\nLa lectura obligatoria\n\n\nCenter for Humane Technology\nGuías de diseño que respeta la atención\n\n\nReglamento (UE) 2022/2065 de Servicios Digitales\nRiesgos sistémicos y protección de menores\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nCenter for Humane Technology. (s. f.). Recursos para tecnología humana. Recuperado https://www.humanetech.com/\n\n\nMathur, A. et al. (2019). Dark patterns at scale. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW). https://doi.org/10.1145/3359183\n\n\nWilliams, J. (2018). Stand out of our light: Freedom and resistance in the attention economy. Cambridge University Press. https://doi.org/10.1017/9781108453004",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nWilliams, J. (2018), en acceso abierto\nLa lectura obligatoria\n\n\nCenter for Humane Technology\nGuías de diseño que respeta la atención\n\n\nReglamento (UE) 2022/2065 de Servicios Digitales\nRiesgos sistémicos y protección de menores\n\n\n\n\n\n\n\nCenter for Humane Technology. (s. f.). Recursos para tecnología humana. Recuperado https://www.humanetech.com/\n\n\nMathur, A. et al. (2019). Dark patterns at scale. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW). https://doi.org/10.1145/3359183\n\n\nWilliams, J. (2018). Stand out of our light: Freedom and resistance in the attention economy. Cambridge University Press. https://doi.org/10.1017/9781108453004",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>11</span>  <span class='chapter-title'>Tema 11. Economía de la atención y bienestar digital</span>"
@@ -2004,7 +2125,7 @@
     "href": "12-inclusivo.html#práctica-en-r-comprobar-los-colores",
     "title": "Tema 12. Diseño equitativo, inclusivo y accesible",
     "section": "Práctica en R: comprobar los colores",
-    "text": "Práctica en R: comprobar los colores\n\n\n\n\n\n\n\nEjercicio 12.1\nEl color de acento #f29900 no cumple el contraste para texto sobre blanco. ¿Cumple al menos el mínimo de 3:1 para componentes (un icono, el borde de un campo)?\n\n\n\n\n\n\n\n\nLos tipos posibles son «normal», «grande» y «componente».\n\n\ncumple_wcag(\"#f29900\", \"#ffffff\", tipo = \"componente\")\nFALSE: su contraste es 2,25:1. Ni siquiera sirve como único indicador visual de un control; habría que oscurecerlo o acompañarlo de un borde con más contraste.\n\n\n\n\nEjercicio 12.2\nSimula cómo ve los colores de error y éxito una persona con deuteranopía y calcula la diferencia de luminosidad entre ellos con distinguibles(). Un valor cercano a 1 significa que no se distinguen por luminosidad.\n\n\n\n\n\n\n\n\nLos tipos son «protan», «deutan» y «tritan».\n\n\nd &lt;- simular_daltonismo(paleta_ejemplo[c(\"error\", \"exito\")], tipo = \"deutan\")\nd\ndistinguibles(d[1], d[2])\nAlrededor de 1,3: con deuteranopía, el rojo de error y el verde de éxito se convierten en dos marrones oliva casi iguales, muy lejos del 3:1 que se pide para distinguir componentes. Los mensajes deben llevar icono y texto.",
+    "text": "Práctica en R: comprobar los colores\n\nsource(\"datos/funciones_ux.R\")\nrevisar_paleta(paleta_ejemplo)[, c(\"nombre\", \"contraste\", \"texto_normal_AA\", \"componente_AA\")]\n\n            nombre contraste texto_normal_AA componente_AA\n1         primario      4.51            TRUE          TRUE\n2  primario_oscuro      7.85            TRUE          TRUE\n3           acento      2.25           FALSE         FALSE\n4            exito      5.02            TRUE          TRUE\n5            error      4.77            TRUE          TRUE\n6            texto     16.10            TRUE          TRUE\n7 texto_secundario      6.05            TRUE          TRUE\n8            borde      1.37           FALSE         FALSE\n9            fondo      1.00           FALSE         FALSE\n\n\n\nEjercicio 12.1\nEl color de acento #f29900 no cumple el contraste para texto sobre blanco. ¿Cumple al menos el mínimo de 3:1 para componentes (un icono, el borde de un campo)?\nCompleta el código · se corrige al escribircumple_wcag(\"#f29900\", \"#ffffff\", tipo = \"\")\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLos tipos posibles son «normal», «grande» y «componente».\n\n\n\n\nVer solución\n\ncumple_wcag(\"#f29900\", \"#ffffff\", tipo = \"componente\")\n\n[1] FALSE\n\n\nFALSE: su contraste es 2,25:1. Ni siquiera sirve como único indicador visual de un control; habría que oscurecerlo o acompañarlo de un borde con más contraste.\n\n\n\nEjercicio 12.2\nSimula cómo ve los colores de error y éxito una persona con deuteranopía y calcula la diferencia de luminosidad entre ellos con distinguibles(). Un valor cercano a 1 significa que no se distinguen por luminosidad.\nCompleta el código · se corrige al escribird &lt;- simular_daltonismo(paleta_ejemplo[c(\"error\", \"exito\")], tipo = \"\")\nd\ndistinguibles(d[1], d[2])\n\n\n\n\n\n\nTipPista\n\n\n\n\n\nLos tipos son «protan», «deutan» y «tritan».\n\n\n\n\nVer solución\n\nd &lt;- simular_daltonismo(paleta_ejemplo[c(\"error\", \"exito\")], tipo = \"deutan\")\nd\n\n    error     exito \n\"#8F801B\" \"#766C3E\" \n\ndistinguibles(d[1], d[2])\n\n[1] 1.322851\n\n\nAlrededor de 1,3: con deuteranopía, el rojo de error y el verde de éxito se convierten en dos marrones oliva casi iguales, muy lejos del 3:1 que se pide para distinguir componentes. Los mensajes deben llevar icono y texto.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Tema 12. Diseño equitativo, inclusivo y accesible</span>"
@@ -2027,6 +2148,17 @@
     "title": "Tema 12. Diseño equitativo, inclusivo y accesible",
     "section": "Caso práctico resuelto",
     "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaRevisión de accesibilidad de un esquema\n\n\n\nRevisión del esquema de reserva con criterios WCAG antes de pasar a alta fidelidad:\n\nInformación no solo por color: las salas ocupadas no se distinguen solo en gris; llevan el texto «Ocupada».\nObjetivos táctiles de al menos 44 × 44 px para los botones de franja.\nOrden de lectura y foco anotados en el esquema: cabecera, filtros, lista, acción.\nEtiquetas visibles en los campos (no solo marcadores de posición).\nLenguaje claro y alternativas: el mapa del edificio tiene una vista en lista equivalente para lectores de pantalla.",
+    "crumbs": [
+      "Temas",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Tema 12. Diseño equitativo, inclusivo y accesible</span>"
+    ]
+  },
+  {
+    "objectID": "12-inclusivo.html#proyecto-reservasala",
+    "href": "12-inclusivo.html#proyecto-reservasala",
+    "title": "Tema 12. Diseño equitativo, inclusivo y accesible",
+    "section": "Proyecto ReservaSala",
+    "text": "Proyecto ReservaSala\n\n\n\n\n\n\nNotaReservaSala · paso 12 de 12: Diseñar para todas las personas\n\n\n\nEl servicio lo usarán personas con lector de pantalla, con baja visión o que no dominan el español.\nTu tarea. Revisa tus esquemas con la lista del tema: contraste, tamaño de las zonas táctiles, orden de lectura, etiquetas de los campos y lenguaje claro. Anota tres cambios y vuelve a probar una tarea con una persona que use otra forma de acceso (por ejemplo, solo teclado o el zoom al 200 %).\nReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Tema 12. Diseño equitativo, inclusivo y accesible</span>"
@@ -2081,7 +2213,7 @@
     "href": "12-inclusivo.html#recursos-complementarios",
     "title": "Tema 12. Diseño equitativo, inclusivo y accesible",
     "section": "Recursos complementarios",
-    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nW3C – WCAG 2.2\nLa norma\n\n\nW3C WAI – Estándares y pautas\nIntroducción a las WCAG\n\n\nGenderMag\nMateriales del método\n\n\nMicrosoft Inclusive Design\nEspectro de personas y kit\n\n\nInclusive Design Toolkit (Cambridge)\nEstimar la exclusión\n\n\nReal Decreto 1112/2018\nAccesibilidad del sector público\n\n\nDirectiva (UE) 2019/882\nActa Europea de Accesibilidad\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBurnett, M., Stumpf, S., Macbeth, J., Makri, S., Beckwith, L., Kwan, I., Peters, A., y Jernigan, W. (2016). GenderMag: A method for evaluating software’s gender inclusiveness. Interacting with Computers, 28(6), 760-787. https://doi.org/10.1093/iwc/iwv046\n\n\nMicrosoft. (s. f.). Inclusive Design. Recuperado https://inclusive.microsoft.design/\n\n\nUniversity of Cambridge. (s. f.). Inclusive Design Toolkit. Recuperado https://www.inclusivedesigntoolkit.com/\n\n\nW3C. (2023). Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2. https://www.w3.org/TR/WCAG22/",
+    "text": "Recursos complementarios\n\n\n\nRecurso\nPara qué sirve\n\n\n\n\nW3C – WCAG 2.2\nLa norma\n\n\nW3C WAI – Estándares y pautas\nIntroducción a las WCAG\n\n\nGenderMag\nMateriales del método\n\n\nMicrosoft Inclusive Design\nEspectro de personas y kit\n\n\nInclusive Design Toolkit (Cambridge)\nEstimar la exclusión\n\n\nReal Decreto 1112/2018\nAccesibilidad del sector público\n\n\nDirectiva (UE) 2019/882\nActa Europea de Accesibilidad\n\n\n\n\n\n\n\nBurnett, M., Stumpf, S., Macbeth, J., Makri, S., Beckwith, L., Kwan, I., Peters, A., y Jernigan, W. (2016). GenderMag: A method for evaluating software’s gender inclusiveness. Interacting with Computers, 28(6), 760-787. https://doi.org/10.1093/iwc/iwv046\n\n\nMicrosoft. (s. f.). Inclusive Design. Recuperado https://inclusive.microsoft.design/\n\n\nUniversity of Cambridge. (s. f.). Inclusive Design Toolkit. Recuperado https://www.inclusivedesigntoolkit.com/\n\n\nW3C. (2023). Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2. https://www.w3.org/TR/WCAG22/",
     "crumbs": [
       "Temas",
       "<span class='chapter-number'>12</span>  <span class='chapter-title'>Tema 12. Diseño equitativo, inclusivo y accesible</span>"
@@ -2352,278 +2484,311 @@
     ]
   },
   {
+    "objectID": "97-editor-esquemas.html",
+    "href": "97-editor-esquemas.html",
+    "title": "Apéndice E — Taller: editor de esquemas de página",
+    "section": "",
+    "text": "Ejercicios guiados\nEn este taller dibujas esquemas de página directamente en el navegador, con los mismos bloques que usarías en papel o en Figma: cabecera, buscador, listas, tarjetas, campos y botones. El editor revisa algunos problemas frecuentes mientras trabajas y te deja descargar el resultado en SVG (para editarlo después en Figma, Penpot o Inkscape) o en PNG (para pegarlo en un informe o una presentación).",
+    "crumbs": [
+      "Apéndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Taller: editor de esquemas de página</span>"
+    ]
+  },
+  {
+    "objectID": "97-editor-esquemas.html#ejercicios-guiados",
+    "href": "97-editor-esquemas.html#ejercicios-guiados",
+    "title": "Apéndice E — Taller: editor de esquemas de página",
+    "section": "",
+    "text": "Ejercicio 1 · Reservar una sala en el móvil\nPulsa Cargar ejemplo. Es la pantalla de ReservaSala, el servicio que usamos como hilo conductor del libro.\n\nCambia el texto del botón principal por un verbo más preciso («Reservar sala»).\nLa lista ocupa casi toda la pantalla. Redúcela y añade un campo «Fecha» y otro «Número de personas» encima: ¿qué se gana y qué se pierde?\nAñade un aviso para el estado «No hay salas libres a esa hora» (consulta el Tema 8 sobre estados).\nDescarga el PNG y compáralo con la primera versión.\n\n\n\nEjercicio 2 · La misma pantalla en escritorio\nCambia el lienzo a escritorio y redistribuye los bloques en la retícula de 12 columnas: filtros a la izquierda (3 columnas) y resultados a la derecha (9 columnas). La barra de pestañas del móvil ya no tiene sentido: sustitúyela por la cabecera con menú.\n\n\nEjercicio 3 · Tres alternativas en diez minutos\nComo en los crazy 8s del Tema 6, dibuja tres versiones distintas de la pantalla de inicio de ReservaSala y descarga cada una en SVG. No busques la buena: busca que sean diferentes (por ejemplo, una centrada en la búsqueda, otra en la próxima reserva y otra en las salas favoritas).\n\n\n\n\n\n\nTipPara el reto\n\n\n\nLos SVG descargados se abren en Figma o Penpot como capas editables: puedes empezar el esquema aquí y terminarlo allí. En la entrega, explica en dos líneas qué problema de la revisión resolviste y cómo.",
+    "crumbs": [
+      "Apéndices",
+      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Taller: editor de esquemas de página</span>"
+    ]
+  },
+  {
     "objectID": "90-uxlearn.html",
     "href": "90-uxlearn.html",
-    "title": "Apéndice E — Las funciones del libro",
+    "title": "Apéndice F — Las funciones del libro",
     "section": "",
     "text": "Funciones\nEl fichero funciones_ux.R reúne las funciones y los datos simulados de este libro y de su continuación, Diseño e interacción en prototipos de alta fidelidad. Sirve para comprobar y medir lo que se diseña: no sustituye a las herramientas de diseño.\nDentro del libro se carga con source(\"datos/funciones_ux.R\"). Para usarlo en tu ordenador, con RStudio o Positron, descárgalo en la carpeta de tu proyecto y cárgalo igual; no hace falta instalar nada:\nDescargar funciones_ux.R",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Las funciones del libro</span>"
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Las funciones del libro</span>"
     ]
   },
   {
     "objectID": "90-uxlearn.html#funciones",
     "href": "90-uxlearn.html#funciones",
-    "title": "Apéndice E — Las funciones del libro",
+    "title": "Apéndice F — Las funciones del libro",
     "section": "",
     "text": "Para…\nFunción\nTema\n\n\n\n\nRelación de contraste entre dos colores (WCAG)\ncontraste()\n12\n\n\n¿Cumple el contraste mínimo AA o AAA?\ncumple_wcag()\n12\n\n\nRevisar todos los colores de una paleta\nrevisar_paleta()\n12\n\n\nSimular protanopía, deuteranopía o tritanopía\nsimular_daltonismo()\n12\n\n\n¿Se distinguen dos colores por luminosidad?\ndistinguibles()\n12\n\n\nCalcular una rejilla de columnas\nrejilla(), ancho_bloque()\n7\n\n\nCaracteres por línea\ncaracteres_por_linea()\n7\n\n\nEscala tipográfica modular\nescala_tipografica()\nAlta fidelidad\n\n\nPuntuación SUS y su aceptabilidad\npuntuacion_sus(), aceptabilidad_sus()\n4\n\n\nTasa de éxito con intervalo de confianza\ntasa_exito()\n4, 9\n\n\nTiempo típico (media geométrica)\ntiempo_tipico()\n4, 9\n\n\nAbandono en cada paso de un flujo\nembudo()\n5\n\n\nPriorizar los hallazgos de una revisión heurística\npriorizar_hallazgos()\n2",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Las funciones del libro</span>"
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Las funciones del libro</span>"
     ]
   },
   {
     "objectID": "90-uxlearn.html#datos-todos-simulados-salvo-las-taxonomías",
     "href": "90-uxlearn.html#datos-todos-simulados-salvo-las-taxonomías",
-    "title": "Apéndice E — Las funciones del libro",
+    "title": "Apéndice F — Las funciones del libro",
     "section": "Datos (todos simulados, salvo las taxonomías)",
-    "text": "Datos (todos simulados, salvo las taxonomías)\n\n\n\nObjeto\nContenido\n\n\n\n\nrespuestas_sus\nRespuestas al SUS de 12 participantes\n\n\nsesiones_prueba\n8 participantes × 3 tareas × prototipo en papel y digital\n\n\nflujo_registro\nUsuarios en cada paso de un registro\n\n\nhallazgos_heuristicos\n6 problemas valorados por 3 evaluadores\n\n\nheuristicas_nielsen\nLas diez heurísticas de Nielsen\n\n\npatrones_enganosos\nCategorías de Gray et al. (2018) y Mathur et al. (2019)\n\n\npaleta_ejemplo\nNueve colores de un sistema de diseño\n\n\n\nPrueba aquí cualquier función:",
+    "text": "Datos (todos simulados, salvo las taxonomías)\n\n\n\nObjeto\nContenido\n\n\n\n\nrespuestas_sus\nRespuestas al SUS de 12 participantes\n\n\nsesiones_prueba\n8 participantes × 3 tareas × prototipo en papel y digital\n\n\nflujo_registro\nUsuarios en cada paso de un registro\n\n\nhallazgos_heuristicos\n6 problemas valorados por 3 evaluadores\n\n\nheuristicas_nielsen\nLas diez heurísticas de Nielsen\n\n\npatrones_enganosos\nCategorías de Gray et al. (2018) y Mathur et al. (2019)\n\n\npaleta_ejemplo\nNueve colores de un sistema de diseño\n\n\n\nPrueba aquí cualquier función:\n\nsource(\"datos/funciones_ux.R\")\nrevisar_paleta(c(marca = \"#000e78\", aviso = \"#c2410c\", gris = \"#6b7280\"))\n\n  nombre   color contraste texto_normal_AA texto_grande_AA componente_AA\n1  marca #000e78     15.74            TRUE            TRUE          TRUE\n2  aviso #c2410c      5.18            TRUE            TRUE          TRUE\n3   gris #6b7280      4.83            TRUE            TRUE          TRUE",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Las funciones del libro</span>"
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Las funciones del libro</span>"
     ]
   },
   {
     "objectID": "90-uxlearn.html#referencias-de-los-métodos",
     "href": "90-uxlearn.html#referencias-de-los-métodos",
-    "title": "Apéndice E — Las funciones del libro",
+    "title": "Apéndice F — Las funciones del libro",
     "section": "Referencias de los métodos",
-    "text": "Referencias de los métodos\n\nBangor, A.; Kortum, P. T.; Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. International Journal of Human-Computer Interaction, 24(6), 574-594.\nBrooke, J. (1996). SUS: A «quick and dirty» usability scale. En P. W. Jordan et al. (eds.), Usability evaluation in industry (pp. 189-194). Taylor & Francis.\nMachado, G. M.; Oliveira, M. M.; Fernandes, L. A. F. (2009). A physiologically-based model for simulation of color vision deficiency. IEEE Transactions on Visualization and Computer Graphics, 15(6), 1291-1298.\nSauro, J.; Lewis, J. R. (2016). Quantifying the user experience (2.ª ed.). Morgan Kaufmann.\nW3C (2023) — Web Content Accessibility Guidelines (WCAG) 2.2.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nGray, C. M., Kou, Y., Battles, B., Hoggatt, J., y Toombs, A. L. (2018). The dark (patterns) side of UX design. En Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems (pp. 1-14). ACM. https://doi.org/10.1145/3173574.3174108\n\n\nMathur, A., Acar, G., Friedman, M. J., Lucherini, E., Mayer, J., Chetty, M., y Narayanan, A. (2019). Dark patterns at scale: Findings from a crawl of 11K shopping websites. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW), 1-32. https://doi.org/10.1145/3359183\n\n\nW3C. (2023). Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2. https://www.w3.org/TR/WCAG22/",
+    "text": "Referencias de los métodos\n\nBangor, A.; Kortum, P. T.; Miller, J. T. (2008). An empirical evaluation of the System Usability Scale. International Journal of Human-Computer Interaction, 24(6), 574-594.\nBrooke, J. (1996). SUS: A «quick and dirty» usability scale. En P. W. Jordan et al. (eds.), Usability evaluation in industry (pp. 189-194). Taylor & Francis.\nMachado, G. M.; Oliveira, M. M.; Fernandes, L. A. F. (2009). A physiologically-based model for simulation of color vision deficiency. IEEE Transactions on Visualization and Computer Graphics, 15(6), 1291-1298.\nSauro, J.; Lewis, J. R. (2016). Quantifying the user experience (2.ª ed.). Morgan Kaufmann.\nW3C (2023) — Web Content Accessibility Guidelines (WCAG) 2.2.\n\n\n\n\n\nGray, C. M., Kou, Y., Battles, B., Hoggatt, J., y Toombs, A. L. (2018). The dark (patterns) side of UX design. En Proceedings of the 2018 CHI Conference on Human Factors in Computing Systems (pp. 1-14). ACM. https://doi.org/10.1145/3173574.3174108\n\n\nMathur, A., Acar, G., Friedman, M. J., Lucherini, E., Mayer, J., Chetty, M., y Narayanan, A. (2019). Dark patterns at scale: Findings from a crawl of 11K shopping websites. Proceedings of the ACM on Human-Computer Interaction, 3(CSCW), 1-32. https://doi.org/10.1145/3359183\n\n\nW3C. (2023). Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2. https://www.w3.org/TR/WCAG22/",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>E</span>  <span class='chapter-title'>Las funciones del libro</span>"
+      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Las funciones del libro</span>"
     ]
   },
   {
     "objectID": "91-guia-docente.html",
     "href": "91-guia-docente.html",
-    "title": "Apéndice F — Guía para el profesorado",
+    "title": "Apéndice G — Guía para el profesorado",
     "section": "",
     "text": "Correspondencia con la ficha de la asignatura\nEsta guía explica cómo está pensado el libro para la docencia de la asignatura y cómo mantenerlo.\nLos doce temas siguen, en el mismo orden, los contenidos de la ficha oficial de Esquemas de página y prototipos de baja fidelidad (19945). Los objetivos de cada tema concretan los objetivos específicos de la ficha.",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Guía para el profesorado</span>"
     ]
   },
   {
     "objectID": "91-guia-docente.html#correspondencia-con-la-ficha-de-la-asignatura",
     "href": "91-guia-docente.html#correspondencia-con-la-ficha-de-la-asignatura",
-    "title": "Apéndice F — Guía para el profesorado",
+    "title": "Apéndice G — Guía para el profesorado",
     "section": "",
     "text": "Actividad de evaluación (ficha)\nPeso\nApoyo en el libro\n\n\n\n\nExamen final\n50 %\nContenidos y lecturas obligatorias de los doce temas; las autoevaluaciones sirven de práctica\n\n\nActividades en Aula Global\n25 %\nRetos evaluables (uno por tema) y banco de preguntas en Moodle XML\n\n\nProyecto final en equipo\n25 %\nLos retos 3 a 9 son los pasos del proyecto: brief, métricas, flujos, storyboards, esquemas, prototipo navegable y prueba",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Guía para el profesorado</span>"
     ]
   },
   {
     "objectID": "91-guia-docente.html#retos-evaluables",
     "href": "91-guia-docente.html#retos-evaluables",
-    "title": "Apéndice F — Guía para el profesorado",
+    "title": "Apéndice G — Guía para el profesorado",
     "section": "Retos evaluables",
     "text": "Retos evaluables\nCada tema termina con un reto sin pista, solución ni corrección automática. Cada estudiante trabaja con un servicio o un proyecto elegido por él, lo que dificulta copiar. Se entrega con la plantilla entrega_reto.qmd, que lleva una rúbrica común: comprensión del tema (20 %), calidad del trabajo de diseño (30 %), justificación de las decisiones (20 %), ética, inclusión y accesibilidad (15 %) y presentación (15 %). La plantilla genera un HTML con las imágenes dentro, de modo que la entrega es un único fichero. No hace falta saber R para usarla.\nLas soluciones de referencia y los criterios de corrección de los retos no están en el repositorio público.",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Guía para el profesorado</span>"
     ]
   },
   {
     "objectID": "91-guia-docente.html#autoevaluación-en-aula-global",
     "href": "91-guia-docente.html#autoevaluación-en-aula-global",
-    "title": "Apéndice F — Guía para el profesorado",
+    "title": "Apéndice G — Guía para el profesorado",
     "section": "Autoevaluación en Aula Global",
     "text": "Autoevaluación en Aula Global\nLas preguntas de autoevaluación de cada tema están exportadas a Moodle XML en la carpeta moodle/ del repositorio: un fichero por tema y uno con todo el banco. Se importan desde Banco de preguntas → Importar → Formato Moodle XML. Cada pregunta conserva su explicación como retroalimentación general.\nDescarga el banco de preguntas: todo el libro (Moodle XML) · por capítulo: 00 · 01 · 02 · 03 · 04 · 05 · 06 · 07 · 08 · 09 · 10 · 11 · 12",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Guía para el profesorado</span>"
     ]
   },
   {
     "objectID": "91-guia-docente.html#el-papel-de-r",
     "href": "91-guia-docente.html#el-papel-de-r",
-    "title": "Apéndice F — Guía para el profesorado",
+    "title": "Apéndice G — Guía para el profesorado",
     "section": "El papel de R",
     "text": "El papel de R\nEl libro usa R lo imprescindible: cinco temas tienen ejercicios breves de completar huecos con funciones del libro (métricas, embudos, priorización de hallazgos, rejillas y color). El capítulo Usar R en este libro basta como preparación. Ningún reto exige programar.",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Guía para el profesorado</span>"
     ]
   },
   {
     "objectID": "91-guia-docente.html#actividades-interactivas-y-laboratorios",
     "href": "91-guia-docente.html#actividades-interactivas-y-laboratorios",
-    "title": "Apéndice F — Guía para el profesorado",
+    "title": "Apéndice G — Guía para el profesorado",
     "section": "Actividades interactivas y laboratorios",
     "text": "Actividades interactivas y laboratorios\nAdemás de los ejercicios de R y la autoevaluación, cada tema tiene actividades de corrección inmediata (ordenar, clasificar, señalar zonas sobre una pantalla y escenarios con decisiones) y varios laboratorios que se usan sin programar: ordenación de tarjetas con una matriz de similitud, escala SUS, intervalo de confianza de una tasa de éxito, embudo de un flujo, calculadora de rejilla, prueba de los cinco segundos, prueba de árbol, mapa de calor simulado y comprobador de contraste con simulación de daltonismo. Todo se ejecuta en el navegador del estudiante, sin conexión a servicios externos, y los datos de los laboratorios son simulados. En el PDF y el EPUB las actividades aparecen en papel, con su solución.\nLas actividades están escritas en Markdown con la extensión interactivos (_extensions/interactivos/interactivos.lua), así que se pueden añadir o cambiar sin programar.\n\nDiapositivas de clase: cada tema tiene unas diapositivas con los objetivos, las figuras, las tablas principales, la lectura, preguntas para debatir y el reto, en diapositivas/ (F, pantalla completa; S, notas).",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Guía para el profesorado</span>"
     ]
   },
   {
     "objectID": "91-guia-docente.html#funciones-del-libro",
     "href": "91-guia-docente.html#funciones-del-libro",
-    "title": "Apéndice F — Guía para el profesorado",
+    "title": "Apéndice G — Guía para el profesorado",
     "section": "Funciones del libro",
-    "text": "Funciones del libro\n\nProgreso del estudiante: cada capítulo muestra los ejercicios resueltos y las preguntas acertadas; la presentación resume todos. Se guarda solo en el navegador del estudiante (localStorage): el profesorado no lo ve. Sirve para la autorregulación, no para evaluar.\nUso sin conexión: un service worker (sw.js) guarda las páginas, webR y sus paquetes tras la primera visita.\nModo claro y oscuro, con auditoría de accesibilidad (WCAG 2.1 AA) en los dos.\nPDF y EPUB generados con python3 herramientas/pdf.py.",
+    "text": "Funciones del libro\n\nProgreso del estudiante: cada capítulo muestra los ejercicios resueltos y las preguntas acertadas; la presentación resume todos. Se guarda solo en el navegador del estudiante (localStorage): el profesorado no lo ve. Sirve para la autorregulación, no para evaluar.\nUso sin conexión: un service worker (sw.js) guarda las páginas tras la primera visita. El libro no carga ningún motor de R en el navegador: las páginas pesan poco y funcionan sin conexión.\nModo claro y oscuro, con auditoría de accesibilidad (WCAG 2.1 AA) en los dos.\nPDF y EPUB generados con python3 herramientas/pdf.py.",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Guía para el profesorado</span>"
     ]
   },
   {
     "objectID": "91-guia-docente.html#mantenimiento",
     "href": "91-guia-docente.html#mantenimiento",
-    "title": "Apéndice F — Guía para el profesorado",
+    "title": "Apéndice G — Guía para el profesorado",
     "section": "Mantenimiento",
     "text": "Mantenimiento\nDesde la raíz del repositorio:\npython3 herramientas/preparar.py        # sw.js y flujo de integración continua\npython3 herramientas/extraer_r.py       # scripts .R de cada capítulo\npython3 herramientas/moodle.py          # banco de preguntas\npython3 herramientas/figuras.py         # figuras y plantillas en PDF\npython3 herramientas/pdf.py             # PDF y EPUB\nquarto render\npython3 herramientas/diapositivas.py    # diapositivas de clase\nEl flujo .github/workflows/comprobar.yml renderiza el libro y comprueba en un navegador real todos los ejercicios, las preguntas y la accesibilidad en modo claro y oscuro. Al publicar una versión nueva, actualiza version en CITATION.cff y vuelve a ejecutar preparar.py para que los navegadores renueven su copia.\nLos datos de todos los ejercicios son simulados; no hay datos de personas reales.",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>F</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+    ]
+  },
+  {
+    "objectID": "91-guia-docente.html#editar-y-ampliar-el-libro",
+    "href": "91-guia-docente.html#editar-y-ampliar-el-libro",
+    "title": "Apéndice G — Guía para el profesorado",
+    "section": "Editar y ampliar el libro",
+    "text": "Editar y ampliar el libro\nCada página tiene el enlace Editar esta página (columna derecha): abre el capítulo en GitHub, donde puedes cambiarlo y guardarlo. La web se actualiza sola en unos 30 minutos. La guía Cómo editar y ampliar el libro explica dónde está cada cosa y cómo crear actividades nuevas (ordenar, clasificar, zonas, escenarios, preguntas y ejercicios de código con huecos) copiando y adaptando ejemplos.",
+    "crumbs": [
+      "Apéndices",
+      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Guía para el profesorado</span>"
     ]
   },
   {
     "objectID": "92-glosario.html",
     "href": "92-glosario.html",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "",
     "text": "Tema 1. Fundamentos\nTérminos del libro ordenados por tema. Cada entrada enlaza con el tema donde se explica.",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-1.-fundamentos",
     "href": "92-glosario.html#tema-1.-fundamentos",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "",
     "text": "Prototipo\nRepresentación de un diseño que se construye para aprender algo sobre él antes de desarrollarlo. → Tema 1\n\n\nFidelidad\nGrado en que un prototipo se parece al producto final. Tiene varias dimensiones independientes: apariencia, datos, funcionalidad, interactividad y estructura espacial. → Tema 1\n\n\nBoceto\nDibujo rápido, barato y ambiguo que sirve para explorar y generar alternativas, no para especificar. → Tema 1\n\n\nEsquema de página\nWireframe. Representación de la estructura de una pantalla: qué elementos contiene, dónde están y qué importancia tienen, sin estilo visual. → Tema 7\n\n\nDiseño centrado en las personas\nEnfoque, descrito en la norma ISO 9241-210, que repite un ciclo de cuatro actividades: entender el contexto de uso, especificar requisitos, producir soluciones y evaluarlas. → Tema 1\n\n\nIteración\nCada vuelta del ciclo de diseño y evaluación. → Tema 1",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-2.-investigación",
     "href": "92-glosario.html#tema-2.-investigación",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 2. Investigación",
     "text": "Tema 2. Investigación\n\nInvestigación con usuarios\nConjunto de métodos para entender quién usará un producto, qué intenta conseguir, en qué contexto y qué se lo impide. → Tema 2\n\n\nMétodo actitudinal\nMétodo que recoge lo que las personas dicen: opiniones, intenciones, preferencias. → Tema 2\n\n\nMétodo comportamental\nMétodo que observa lo que las personas hacen. → Tema 2\n\n\nEvaluación heurística\nInspección de una interfaz por varios evaluadores con una lista breve de principios (heurísticas), sin participación de usuarios. → Tema 2\n\n\nSeveridad\nGravedad de un problema de usabilidad, de 0 (no es un problema) a 4 (catástrofe) en la escala de Nielsen. → Tema 2\n\n\nDiagrama de afinidad\nTécnica de análisis que agrupa observaciones escritas en notas según su similitud hasta que emergen temas. → Tema 2\n\n\nHallazgo\nObservación de la investigación con su evidencia. Se distingue de la conclusión (insight), que la interpreta. → Tema 2\n\n\n«¿Cómo podríamos…?»\nHow might we. Forma de convertir una conclusión de la investigación en una oportunidad de diseño abierta a varias soluciones. → Tema 2",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-3.-definir-el-problema",
     "href": "92-glosario.html#tema-3.-definir-el-problema",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 3. Definir el problema",
     "text": "Tema 3. Definir el problema\n\nEnunciado del problema\nFrase que describe a quién afecta el problema, qué necesita y por qué, sin incluir una solución. → Tema 3\n\n\nHipótesis de diseño\nAfirmación comprobable sobre el efecto de un cambio de diseño, con la señal que permitirá saber si se cumple. → Tema 3\n\n\nAlcance\nLo que entra y, sobre todo, lo que no entra en un proyecto. → Tema 3\n\n\nProblema retorcido\nWicked problem. Problema sin formulación definitiva en el que entenderlo y resolverlo ocurren a la vez (Rittel y Webber, 1973). → Tema 3\n\n\nEncuadre\nManera de mirar una situación que abre soluciones nuevas; según Dorst (2011), el núcleo del pensamiento de diseño. → Tema 3\n\n\nBrief de diseño\nDocumento breve que reúne el problema, las personas usuarias, las hipótesis, el alcance, las restricciones y los criterios de éxito. → Tema 3",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-4.-métricas",
     "href": "92-glosario.html#tema-4.-métricas",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 4. Métricas",
     "text": "Tema 4. Métricas\n\nObjetivo SMART\nObjetivo específico, medible, alcanzable, relevante y con plazo. → Tema 4\n\n\nHito\nPunto del proyecto definido por un resultado comprobable. → Tema 4\n\n\nMarco HEART\nAgrupación de métricas de experiencia en satisfacción, implicación, adopción, retención y éxito en la tarea (Rodden et al., 2010). → Tema 4\n\n\nTasa de éxito\nProporción de participantes que completan una tarea. → Tema 4\n\n\nIntervalo de confianza\nRango de valores entre los que está probablemente el valor real de una métrica. Con muestras pequeñas es ancho. → Tema 4\n\n\nMedia geométrica\nMedia de los logaritmos devuelta a la escala original; representa mejor el tiempo típico cuando hay valores muy altos. → Tema 4\n\n\nSUS\nSystem Usability Scale. Cuestionario de diez afirmaciones que da una puntuación de usabilidad percibida de 0 a 100, que no es un porcentaje. → Tema 4",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-5.-flujos",
     "href": "92-glosario.html#tema-5.-flujos",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 5. Flujos",
     "text": "Tema 5. Flujos\n\nFlujo de usuario\nRecorrido por el sistema para completar una tarea, con sus pantallas y decisiones. → Tema 5\n\n\nAnálisis de tareas\nDescomposición de un objetivo en subtareas y pasos. → Tema 5\n\n\nMapa de tareas\nRepresentación ordenada de todas las tareas de un servicio, sin entrar en pantallas. → Tema 5\n\n\nWireflow\nFlujo dibujado con miniaturas de los esquemas de cada pantalla. → Tema 5\n\n\nFlujo de error\nCamino que sigue la persona cuando algo falla. → Tema 5\n\n\nCallejón sin salida\nPunto de un flujo desde el que no se puede continuar, volver ni salir. → Tema 5\n\n\nEmbudo\nRecuento de las personas que llegan a cada paso de un flujo, que muestra dónde se pierden. → Tema 5",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-6.-storyboards",
     "href": "92-glosario.html#tema-6.-storyboards",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 6. Storyboards",
     "text": "Tema 6. Storyboards\n\nStoryboard\nSecuencia de viñetas que cuenta cómo una persona usa un producto en una situación concreta. → Tema 6\n\n\nEscenario\nHistoria escrita de una persona concreta que persigue un objetivo en un contexto; sirve de guion al storyboard. → Tema 6\n\n\nContexto de uso\nEntorno físico, social y técnico en el que se usa un producto. → Tema 6\n\n\nMomento clave\nInstante de la historia en el que el producto marca la diferencia. → Tema 6\n\n\nViñeta\nCada uno de los cuadros de un storyboard. → Tema 6",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-7.-esquemas-de-página",
     "href": "92-glosario.html#tema-7.-esquemas-de-página",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 7. Esquemas de página",
     "text": "Tema 7. Esquemas de página\n\nJerarquía visual\nOrden de importancia de los elementos, comunicado con el tamaño, la posición, la agrupación y el contraste. → Tema 7\n\n\nRejilla\nDivisión del ancho de la pantalla en columnas, medianiles y márgenes para alinear los elementos. → Tema 7\n\n\nMedianil\nGutter. Separación entre las columnas de una rejilla. → Tema 7\n\n\nÁrea de contenido\nZona de la pantalla que se repite en todas las páginas: cabecera, navegación, contenido, lateral, pie. → Tema 7\n\n\nConvención\nSolución de interfaz que la mayoría de los sitios resuelve igual y que las personas ya esperan. → Tema 7\n\n\nAnotación\nNota numerada en un esquema que explica un comportamiento que el dibujo no muestra. → Tema 7",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-8.-estados-y-transiciones",
     "href": "92-glosario.html#tema-8.-estados-y-transiciones",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 8. Estados y transiciones",
     "text": "Tema 8. Estados y transiciones\n\nEstado\nCada situación distinta en la que puede estar un componente o una pantalla. → Tema 8\n\n\nTransición\nPaso de un estado a otro, provocado por un evento. → Tema 8\n\n\nDiagrama de estados\nRepresentación de los estados de un sistema y de las transiciones entre ellos, basada en los statecharts de Harel (1987). → Tema 8\n\n\nEstado vacío\nEstado de una pantalla cuando no hay contenido que mostrar. → Tema 8\n\n\nFoco\nEstado del elemento al que se ha llegado con el teclado; debe ser siempre visible. → Tema 8\n\n\nPrototipo navegable\nConjunto de pantallas enlazadas que se puede recorrer como si fuera el producto. → Tema 8",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-9.-prototipos-en-papel",
     "href": "92-glosario.html#tema-9.-prototipos-en-papel",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 9. Prototipos en papel",
     "text": "Tema 9. Prototipos en papel\n\nPrototipo en papel\nPrototipo hecho con hojas y piezas de papel que se manipulan durante una prueba. → Tema 9\n\n\nFacilitador\nPersona que dirige una sesión de prueba, lee las tareas y mantiene la neutralidad. → Tema 9\n\n\n«Ordenador humano»\nPersona que, en una prueba en papel, cambia las hojas según lo que hace el participante, como lo haría el sistema. → Tema 9\n\n\nPensamiento en voz alta\nTécnica en la que el participante dice lo que busca, espera y le sorprende mientras usa el prototipo. → Tema 9\n\n\nEscenario de tarea\nSituación realista que da un objetivo al participante sin decirle cómo conseguirlo. → Tema 9\n\n\nPrueba de usabilidad\nSesión en la que personas representativas realizan tareas con un producto o prototipo mientras se observa qué ocurre. → Tema 9",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-10.-sesgos-y-patrones-engañosos",
     "href": "92-glosario.html#tema-10.-sesgos-y-patrones-engañosos",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 10. Sesgos y patrones engañosos",
     "text": "Tema 10. Sesgos y patrones engañosos\n\nSesgo cognitivo\nError sistemático en el juicio que se produce al usar atajos mentales. → Tema 10\n\n\nHeurístico\nAtajo mental para decidir con incertidumbre (Tversky y Kahneman, 1974). No confundir con las heurísticas de usabilidad. → Tema 10\n\n\nEfecto de anclaje\nTendencia a que la primera cifra vista condicione la valoración de las siguientes. → Tema 10\n\n\nOpción por defecto\nLa opción que viene marcada; tendemos a no cambiarla. → Tema 10\n\n\nPatrón engañoso\nDark pattern o diseño engañoso. Solución de interfaz que engaña, presiona o dificulta decidir libremente. → Tema 10\n\n\nSesgo de confirmación\nTendencia a buscar y valorar más los datos que confirman la idea propia. → Tema 10\n\n\nArquitectura de la decisión\nForma en que se presentan las opciones, que influye en lo que se elige. → Tema 10",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-11.-economía-de-la-atención",
     "href": "92-glosario.html#tema-11.-economía-de-la-atención",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 11. Economía de la atención",
     "text": "Tema 11. Economía de la atención\n\nEconomía de la atención\nModelo económico en el que la atención de las personas es el recurso que se capta y se vende, sobre todo a anunciantes. → Tema 11\n\n\nMétrica de implicación\nMedida de la intensidad de uso (tiempo, sesiones, desplazamiento) que no indica por sí sola si el producto ayuda a la persona. → Tema 11\n\n\nRefuerzo intermitente\nRecompensa que llega de forma impredecible; es el patrón que más cuesta abandonar. → Tema 11\n\n\nDesplazamiento infinito\nLista que carga contenido sin fin al llegar abajo, sin un punto natural para parar. → Tema 11\n\n\nSeñal de parada\nElemento de diseño que marca un final natural (un final de lista, un resumen). → Tema 11\n\n\nBienestar digital\nRelación con la tecnología alineada con los objetivos y la salud de las personas. → Tema 11",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   },
   {
     "objectID": "92-glosario.html#tema-12.-diseño-inclusivo-y-accesible",
     "href": "92-glosario.html#tema-12.-diseño-inclusivo-y-accesible",
-    "title": "Apéndice G — Glosario",
+    "title": "Apéndice H — Glosario",
     "section": "Tema 12. Diseño inclusivo y accesible",
-    "text": "Tema 12. Diseño inclusivo y accesible\n\nDiseño inclusivo\nDiseño que tiene en cuenta toda la diversidad humana en lugar de un usuario medio. → Tema 12\n\n\nAccesibilidad\nCondición de un producto que pueden percibir, entender, navegar y usar las personas con discapacidad. → Tema 12\n\n\nWCAG\nPautas de Accesibilidad para el Contenido Web del W3C; la versión actual es la 2.2 (2023). → Tema 12\n\n\nEspectro de personas\nIdea de que una limitación puede ser permanente, temporal o situacional. → Tema 12\n\n\nGenderMag\nMétodo de inspección que detecta sesgos de género con personajes que varían en cinco facetas cognitivas (Burnett et al., 2016). → Tema 12\n\n\nContraste\nRelación entre la luminancia de dos colores, de 1:1 a 21:1. → Tema 12\n\n\nDaltonismo\nDeficiencia en la visión de los colores; la más frecuente afecta al eje rojo-verde. → Tema 12\n\n\nOrden de foco\nSecuencia en la que el teclado recorre los elementos interactivos de una pantalla. → Tema 12\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBurnett, M., Stumpf, S., Macbeth, J., Makri, S., Beckwith, L., Kwan, I., Peters, A., y Jernigan, W. (2016). GenderMag: A method for evaluating software’s gender inclusiveness. Interacting with Computers, 28(6), 760-787. https://doi.org/10.1093/iwc/iwv046\n\n\nDorst, K. (2011). The core of ’design thinking’ and its application. Design Studies, 32(6), 521-532. https://doi.org/10.1016/j.destud.2011.07.006\n\n\nHarel, D. (1987). Statecharts: A visual formalism for complex systems. https://doi.org/10.1016/0167-6423(87\n\n\nRittel, H. W. J., y Webber, M. M. (1973). Dilemmas in a general theory of planning. Policy Sciences, 4(2), 155-169. https://doi.org/10.1007/BF01405730\n\n\nRodden, K., Hutchinson, H., y Fu, X. (2010). Measuring the user experience on a large scale: User-centered metrics for web applications. En Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI ’10) (pp. 2395-2398). ACM. https://doi.org/10.1145/1753326.1753687\n\n\nTversky, A., y Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124-1131. https://doi.org/10.1126/science.185.4157.1124",
+    "text": "Tema 12. Diseño inclusivo y accesible\n\nDiseño inclusivo\nDiseño que tiene en cuenta toda la diversidad humana en lugar de un usuario medio. → Tema 12\n\n\nAccesibilidad\nCondición de un producto que pueden percibir, entender, navegar y usar las personas con discapacidad. → Tema 12\n\n\nWCAG\nPautas de Accesibilidad para el Contenido Web del W3C; la versión actual es la 2.2 (2023). → Tema 12\n\n\nEspectro de personas\nIdea de que una limitación puede ser permanente, temporal o situacional. → Tema 12\n\n\nGenderMag\nMétodo de inspección que detecta sesgos de género con personajes que varían en cinco facetas cognitivas (Burnett et al., 2016). → Tema 12\n\n\nContraste\nRelación entre la luminancia de dos colores, de 1:1 a 21:1. → Tema 12\n\n\nDaltonismo\nDeficiencia en la visión de los colores; la más frecuente afecta al eje rojo-verde. → Tema 12\n\n\nOrden de foco\nSecuencia en la que el teclado recorre los elementos interactivos de una pantalla. → Tema 12\n\n\n\n\nBurnett, M., Stumpf, S., Macbeth, J., Makri, S., Beckwith, L., Kwan, I., Peters, A., y Jernigan, W. (2016). GenderMag: A method for evaluating software’s gender inclusiveness. Interacting with Computers, 28(6), 760-787. https://doi.org/10.1093/iwc/iwv046\n\n\nDorst, K. (2011). The core of ’design thinking’ and its application. Design Studies, 32(6), 521-532. https://doi.org/10.1016/j.destud.2011.07.006\n\n\nHarel, D. (1987). Statecharts: A visual formalism for complex systems. https://doi.org/10.1016/0167-6423(87\n\n\nRittel, H. W. J., y Webber, M. M. (1973). Dilemmas in a general theory of planning. Policy Sciences, 4(2), 155-169. https://doi.org/10.1007/BF01405730\n\n\nRodden, K., Hutchinson, H., y Fu, X. (2010). Measuring the user experience on a large scale: User-centered metrics for web applications. En Proceedings of the SIGCHI Conference on Human Factors in Computing Systems (CHI ’10) (pp. 2395-2398). ACM. https://doi.org/10.1145/1753326.1753687\n\n\nTversky, A., y Kahneman, D. (1974). Judgment under uncertainty: Heuristics and biases. Science, 185(4157), 1124-1131. https://doi.org/10.1126/science.185.4157.1124",
     "crumbs": [
       "Apéndices",
-      "<span class='chapter-number'>G</span>  <span class='chapter-title'>Glosario</span>"
+      "<span class='chapter-number'>H</span>  <span class='chapter-title'>Glosario</span>"
     ]
   }
 ]

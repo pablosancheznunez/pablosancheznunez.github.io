@@ -102,8 +102,6 @@ div.csl-indent {
 <link href="site_libs/bootstrap/bootstrap-13f2b1ef5666e9677370826827e4cef0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-53833bc5b35067eba47ba8ce7f3b7b58.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-13f2b1ef5666e9677370826827e4cef0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
-<link href="site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/webex-1.2.0/webex.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/interactivos-1.0.0/interactivos.js"></script>
 <link href="site_libs/quarto-contrib/interactivos-1.0.0/interactivos.css" rel="stylesheet">
@@ -135,8 +133,6 @@ div.csl-indent {
   }
 }</script>
 <script src="laboratorio.js"></script>
-<script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
-<link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="fuentes/fuentes.css">
@@ -338,7 +334,7 @@ div.csl-indent {
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Esquemas de página y prototipos de baja fidelidad</a> 
-        <div class="sidebar-tools-main">
+        <div class="sidebar-tools-main tools-wide">
     <div class="dropdown">
       <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-download"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
@@ -354,6 +350,7 @@ div.csl-indent {
           </li>
       </ul>
     </div>
+    <a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
 </div>
     </div>
@@ -479,6 +476,11 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./97-editor-esquemas.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Taller: editor de esquemas de página</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./90-uxlearn.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Las funciones del libro</span></a>
   </div>
 </li>
@@ -517,13 +519,14 @@ div.csl-indent {
   <li><a href="#ejercicio-10.1" id="toc-ejercicio-10.1" class="nav-link" data-scroll-target="#ejercicio-10.1">Ejercicio 10.1</a></li>
   </ul></li>
   <li><a href="#caso-práctico-resuelto" id="toc-caso-práctico-resuelto" class="nav-link" data-scroll-target="#caso-práctico-resuelto">Caso práctico resuelto</a></li>
+  <li><a href="#proyecto-reservasala" id="toc-proyecto-reservasala" class="nav-link" data-scroll-target="#proyecto-reservasala">Proyecto ReservaSala</a></li>
   <li><a href="#ejercicios-graduados" id="toc-ejercicios-graduados" class="nav-link" data-scroll-target="#ejercicios-graduados">Ejercicios graduados</a></li>
   <li><a href="#actividades" id="toc-actividades" class="nav-link" data-scroll-target="#actividades">Actividades</a></li>
   <li><a href="#reto-t10" id="toc-reto-t10" class="nav-link" data-scroll-target="#reto-t10">Reto evaluable</a></li>
   <li><a href="#autoevaluación" id="toc-autoevaluación" class="nav-link" data-scroll-target="#autoevaluación">Autoevaluación</a></li>
   <li><a href="#recursos-complementarios" id="toc-recursos-complementarios" class="nav-link" data-scroll-target="#recursos-complementarios">Recursos complementarios</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/edit/main/10-sesgos.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/blob/main/10-sesgos.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -548,6 +551,7 @@ div.csl-indent {
 </header>
 
 
+<div class="ficha-tema" role="note" aria-label="Ficha del tema"><span class="ficha-item"><i class="bi bi-clock" aria-hidden="true"></i> Lectura: unos 10 min</span><span class="ficha-item"><i class="bi bi-puzzle" aria-hidden="true"></i> 3 actividades</span><span class="ficha-item"><i class="bi bi-code-slash" aria-hidden="true"></i> 1 ejercicio de código</span><span class="ficha-item"><i class="bi bi-patch-question" aria-hidden="true"></i> 7 preguntas de autoevaluación</span><span class="ficha-item"><i class="bi bi-trophy" aria-hidden="true"></i> reto evaluable</span></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -703,40 +707,59 @@ div.csl-indent {
 <section id="práctica-en-r-dos-taxonomías" class="level2">
 <h2 class="anchored" data-anchor-id="práctica-en-r-dos-taxonomías">Práctica en R: dos taxonomías</h2>
 <p><code>patrones_enganosos</code> reúne las categorías de <span class="citation" data-cites="gray2018">Gray et&nbsp;al. (<a href="#ref-gray2018" role="doc-biblioref">2018</a>)</span> y <span class="citation" data-cites="mathur2019">Mathur et&nbsp;al. (<a href="#ref-mathur2019" role="doc-biblioref">2019</a>)</span>, con un ejemplo inventado de cada una.</p>
-<div>
-<div id="webr-1" class="exercise-cell">
-
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"datos/funciones_ux.R"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>patrones_enganosos[, <span class="fu">c</span>(<span class="st">"fuente"</span>, <span class="st">"categoria"</span>, <span class="st">"original"</span>)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>                 fuente                    categoria               original
+1    Gray et al. (2018)                  Insistencia                Nagging
+2    Gray et al. (2018)                  Obstrucción            Obstruction
+3    Gray et al. (2018)                   Ocultación               Sneaking
+4    Gray et al. (2018) Interferencia en la interfaz Interface Interference
+5    Gray et al. (2018)               Acción forzada          Forced Action
+6  Mathur et al. (2019)                   Ocultación               Sneaking
+7  Mathur et al. (2019)                     Urgencia                Urgency
+8  Mathur et al. (2019)                       Desvío           Misdirection
+9  Mathur et al. (2019)                Prueba social           Social Proof
+10 Mathur et al. (2019)                      Escasez               Scarcity
+11 Mathur et al. (2019)                  Obstrucción            Obstruction
+12 Mathur et al. (2019)               Acción forzada          Forced Action</code></pre>
 </div>
-<script type="webr-1-contents">
-eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoic291cmNlKFwiZGF0b3MvZnVuY2lvbmVzX3V4LlJcIilcbnBhdHJvbmVzX2VuZ2Fub3Nvc1ssIGMoXCJmdWVudGVcIiwgXCJjYXRlZ29yaWFcIiwgXCJvcmlnaW5hbFwiKV0ifQ==
-</script>
 </div>
 <section id="ejercicio-10.1" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="ejercicio-10.1">Ejercicio 10.1</h3>
 <p>¿Qué categorías aparecen en <strong>las dos</strong> taxonomías? <code>intersect()</code> devuelve los elementos comunes a dos vectores.</p>
-<script type="exercise-setup-t10_comunes-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoidDEwX2NvbXVuZXMiLCJzZXR1cCI6dHJ1ZX0sImNvZGUiOiJzb3VyY2UoXCJkYXRvcy9mdW5jaW9uZXNfdXguUlwiKVxuZyA8LSBwYXRyb25lc19lbmdhbm9zb3MifQ==
-</script>
-<div>
-<div id="webr-3" class="exercise-cell">
-
+<div class="code-copy-outer-scaffold"><div class="huecos"><div class="huecos-etiqueta">Completa el código · se corrige al escribir</div><pre class="sourceCode r code-with-copy"><code class="sourceCode r">gray   &lt;- g$categoria[g$fuente == "Gray et al. (2018)"]
+mathur &lt;- g$categoria[g$fuente == "<input class="webex-solveme nospaces hueco-codigo" size="21" aria-label="Hueco 1: escribe el código que falta" data-answer="[&quot;Mathur et al. (2019)&quot;]">"]
+intersect(gray, mathur)</code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-simple callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<script type="webr-3-contents">
-eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWUsImV4ZXJjaXNlIjoidDEwX2NvbXVuZXMifSwiY29kZSI6ImdyYXkgICA8LSBnJGNhdGVnb3JpYVtnJGZ1ZW50ZSA9PSBcIkdyYXkgZXQgYWwuICgyMDE4KVwiXVxubWF0aHVyIDwtIGckY2F0ZWdvcmlhW2ckZnVlbnRlID09IFwiX19fX19fXCJdXG5pbnRlcnNlY3QoZ3JheSwgbWF0aHVyKSJ9
-</script>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Pista
 </div>
-<div class="hint webr-ojs-exercise exercise-hint d-none" data-exercise="t10_comunes">
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <p>Copia el valor exacto de la columna <code>fuente</code> para el segundo estudio, con el año entre paréntesis.</p>
 </div>
-<div class="webr-ojs-exercise exercise-solution d-none" data-exercise="t10_comunes">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>gray   <span class="ot">&lt;-</span> g<span class="sc">$</span>categoria[g<span class="sc">$</span>fuente <span class="sc">==</span> <span class="st">"Gray et al. (2018)"</span>]</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>mathur <span class="ot">&lt;-</span> g<span class="sc">$</span>categoria[g<span class="sc">$</span>fuente <span class="sc">==</span> <span class="st">"Mathur et al. (2019)"</span>]</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">intersect</span>(gray, mathur)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="webex-solution">
+<button>Ver solución</button>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>gray   <span class="ot">&lt;-</span> g<span class="sc">$</span>categoria[g<span class="sc">$</span>fuente <span class="sc">==</span> <span class="st">"Gray et al. (2018)"</span>]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>mathur <span class="ot">&lt;-</span> g<span class="sc">$</span>categoria[g<span class="sc">$</span>fuente <span class="sc">==</span> <span class="st">"Mathur et al. (2019)"</span>]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">intersect</span>(gray, mathur)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "Obstrucción"    "Ocultación"     "Acción forzada"</code></pre>
+</div>
+</div>
 <p>Ocultación, obstrucción y acción forzada. Son los patrones más estables en la literatura; los de urgencia, escasez y prueba social son más propios del comercio electrónico.</p>
 </div>
-<script type="exercise-check-t10_comunes-contents">
-eyJhdHRyIjp7ImNoZWNrIjp0cnVlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InQxMF9jb211bmVzIn0sImNvZGUiOiJpZiAoc2V0ZXF1YWwoYXMuY2hhcmFjdGVyKC5yZXN1bHQpLCBjKFwiT2JzdHJ1Y2Npw7NuXCIsIFwiT2N1bHRhY2nDs25cIiwgXCJBY2Npw7NuIGZvcnphZGFcIikpKSB7XG4gIGxpc3QoY29ycmVjdCA9IFRSVUUsIG1lc3NhZ2UgPSBcIkNvcnJlY3RvOiBvYnN0cnVjY2nDs24sIG9jdWx0YWNpw7NuIHkgYWNjacOzbiBmb3J6YWRhLlwiKVxufSBlbHNlIHtcbiAgbGlzdChjb3JyZWN0ID0gRkFMU0UsIG1lc3NhZ2UgPSBcIkVzY3JpYmUgXFxcIk1hdGh1ciBldCBhbC4gKDIwMTkpXFxcIiBleGFjdGFtZW50ZS5cIilcbn0ifQ==
-</script>
 </section>
 </section>
 <section id="caso-práctico-resuelto" class="level2">
@@ -754,6 +777,24 @@ eyJhdHRyIjp7ImNoZWNrIjp0cnVlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InQx
 <p>Propuesta de un compañero: al cancelar, mostrar «¿Seguro? Perderás tu prioridad para siempre» y un botón grande «Mantener reserva» y otro diminuto gris «Cancelar».</p>
 <p>Análisis: combina <strong>culpa</strong> (<em>confirmshaming</em>) e <strong>interferencia en la interfaz</strong> (<a href="92-glosario.html#gl-jerarquia" class="glos" data-def="Orden de importancia de los elementos, comunicado con el tamaño, la posición, la agrupación y el contraste.">jerarquía visual</a> que empuja una opción). Además, la «pérdida de prioridad para siempre» es falsa.</p>
 <p>Alternativa ética: «¿Cancelar la reserva de la sala 2.3 para mañana a las 16:00? La sala quedará libre para otros estudiantes». Dos botones con el mismo peso: «Cancelar reserva» y «Volver». El objetivo de la biblioteca (que se cancele lo que no se usa) coincide con el del usuario.</p>
+</div>
+</div>
+</section>
+<section id="proyecto-reservasala" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="proyecto-reservasala">Proyecto ReservaSala</h2>
+<div class="callout callout-style-default callout-note no-icon callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>ReservaSala · paso 10 de 12: Revisar sesgos y patrones engañosos
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>La biblioteca propone mostrar «¡Solo quedan 2 salas!» para que la gente reserve antes y una casilla premarcada para recibir el boletín.</p>
+<p><strong>Tu tarea.</strong> Analiza las dos propuestas con lo visto en el tema: ¿son urgencia falsa o información útil? ¿Es aceptable la casilla premarcada? Reescribe ambas de forma honesta y justifica la decisión en un párrafo.</p>
+<p><em>ReservaSala es el proyecto que recorre todo el libro: cada tema añade una pieza, y al final tienes un caso completo para tu portafolio.</em></p>
 </div>
 </div>
 </section>
@@ -855,23 +896,6 @@ eyJhdHRyIjp7ImNoZWNrIjp0cnVlLCJlZGl0Ijp0cnVlLCJldmFsIjp0cnVlLCJleGVyY2lzZSI6InQx
 </table>
 
 
-<script type="webr-data">
-eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJ3ZWJyLyJ9LCJwYWNrYWdlcyI6eyJwa2dzIjpbImV2YWx1YXRlIiwia25pdHIiLCJodG1sdG9vbHMiXSwicmVwb3MiOlsid2Vici1yZXBvIl19LCJyZW5kZXJfZGYiOiJkZWZhdWx0In0=
-</script>
-<script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0zIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV8zO1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItMyIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzMgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici0zLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgLy8gRGVmYXVsdCBleGVyY2lzZSBjb25maWd1cmF0aW9uXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKFxuICAgIHtcbiAgICAgIGlkOiBcIndlYnItMy1jb250ZW50c1wiLFxuICAgICAgZW52aXI6IGBleGVyY2lzZS1lbnYtJHtibG9jay5hdHRyLmV4ZXJjaXNlfWAsXG4gICAgICBlcnJvcjogZmFsc2UsXG4gICAgICBjYXB0aW9uOiAnRXhlcmNpc2UnLFxuICAgIH0sXG4gICAgYmxvY2suYXR0clxuICApO1xuXG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxudmlld29mIF93ZWJyX3ZhbHVlXzMgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzMsIHt9KTtcbl93ZWJyX2ZlZWRiYWNrXzMgPSB7XG4gIGNvbnN0IHsgV2ViUkdyYWRlciB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3QgZW1wdHlGZWVkYmFjayA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoJ2RpdicpO1xuXG4gIGNvbnN0IGdyYWRlciA9IG5ldyBXZWJSR3JhZGVyKF93ZWJyX3ZhbHVlXzMuZXZhbHVhdG9yKTtcbiAgY29uc3QgZmVlZGJhY2sgPSBhd2FpdCBncmFkZXIuZ3JhZGVFeGVyY2lzZSgpO1xuICBpZiAoIWZlZWRiYWNrKSByZXR1cm4gZW1wdHlGZWVkYmFjaztcbiAgcmV0dXJuIGZlZWRiYWNrO1xufVxuIn0seyJjZWxsTmFtZSI6IndlYnItd2lkZ2V0LTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ7XG4gIC8vIFdhaXQgZm9yIG91dHB1dCB0byBiZSB3cml0dGVuIHRvIHRoZSBET00sIHRoZW4gdHJpZ2dlciB3aWRnZXQgcmVuZGVyaW5nXG4gIGF3YWl0IF93ZWJyX3ZhbHVlXzE7XG4gIGlmICh3aW5kb3cuSFRNTFdpZGdldHMpIHtcbiAgICB3aW5kb3cuSFRNTFdpZGdldHMuc3RhdGljUmVuZGVyKCk7XG4gIH1cbiAgaWYgKHdpbmRvdy5QYWdlZFRhYmxlRG9jKSB7XG4gICAgd2luZG93LlBhZ2VkVGFibGVEb2MuaW5pdEFsbCgpO1xuICB9XG59XG4ifSx7ImNlbGxOYW1lIjoid2Vici0xIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldCIsInNvdXJjZSI6InZpZXdvZiBfd2Vicl9lZGl0b3JfMSA9IHtcbiAgY29uc3QgeyBXZWJSRXhlcmNpc2VFZGl0b3IsIGI2NERlY29kZSB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcbiAgY29uc3Qgc2NyaXB0Q29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLTEtY29udGVudHNcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBibG9jayA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKHNjcmlwdENvbnRlbnQpKTtcblxuICBjb25zdCBvcHRpb25zID0gT2JqZWN0LmFzc2lnbih7IGlkOiBgd2Vici0xLWNvbnRlbnRzYCB9LCBibG9jay5hdHRyKTtcbiAgY29uc3QgZWRpdG9yID0gbmV3IFdlYlJFeGVyY2lzZUVkaXRvcih3ZWJST2pzLndlYlJQcm9taXNlLCBibG9jay5jb2RlLCBvcHRpb25zKTtcblxuICByZXR1cm4gZWRpdG9yLmNvbnRhaW5lcjtcbn1cbl93ZWJyX3ZhbHVlXzEgPSB3ZWJST2pzLnByb2Nlc3MoX3dlYnJfZWRpdG9yXzEsIHt9KTtcbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLXByZWx1ZGUiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJ3ZWJST2pzID0ge1xuICBjb25zdCB7IFdlYlIsIENoYW5uZWxUeXBlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lLldlYlI7XG4gIGNvbnN0IHtcbiAgICBXZWJSRXZhbHVhdG9yLFxuICAgIFdlYlJFbnZpcm9ubWVudE1hbmFnZXIsXG4gICAgc2V0dXBSLFxuICAgIGI2NERlY29kZSxcbiAgICBjb2xsYXBzZVBhdGhcbiAgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG5cbiAgY29uc3Qgc3RhdHVzQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLXN0YXR1c1wiKTtcbiAgY29uc3QgaW5kaWNhdG9yQ29udGFpbmVyID0gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoXCJleGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaW5kaWNhdG9yQ29udGFpbmVyLmNsYXNzTGlzdC5yZW1vdmUoXCJkLW5vbmVcIik7XG5cbiAgbGV0IHN0YXR1c1RleHQgPSBkb2N1bWVudC5jcmVhdGVFbGVtZW50KFwiZGl2XCIpXG4gIHN0YXR1c1RleHQuY2xhc3NMaXN0ID0gXCJleGVyY2lzZS1sb2FkaW5nLWRldGFpbHNcIjtcbiAgc3RhdHVzVGV4dCA9IHN0YXR1c0NvbnRhaW5lci5hcHBlbmRDaGlsZChzdGF0dXNUZXh0KTtcbiAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBJbml0aWFsaXNlYDtcblxuICAvLyBIb2lzdCBpbmRpY2F0b3Igb3V0IGZyb20gZmluYWwgc2xpZGUgd2hlbiBydW5uaW5nIHVuZGVyIHJldmVhbFxuICBjb25zdCByZXZlYWxTdGF0dXMgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCAuZXhlcmNpc2UtbG9hZGluZy1pbmRpY2F0b3JcIik7XG4gIGlmIChyZXZlYWxTdGF0dXMpIHtcbiAgICByZXZlYWxTdGF0dXMucmVtb3ZlKCk7XG4gICAgZG9jdW1lbnQucXVlcnlTZWxlY3RvcihcIi5yZXZlYWwgPiAuc2xpZGVzXCIpLmFwcGVuZENoaWxkKHJldmVhbFN0YXR1cyk7XG4gIH1cblxuICAvLyBNYWtlIGFueSByZXZlYWwgc2xpZGVzIHdpdGggbGl2ZSBjZWxscyBzY3JvbGxhYmxlXG4gIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoXCIucmV2ZWFsIC5leGVyY2lzZS1jZWxsXCIpLmZvckVhY2goKGVsKSA9PiB7XG4gICAgZWwuY2xvc2VzdCgnc2VjdGlvbi5zbGlkZScpLmNsYXNzTGlzdC5hZGQoXCJzY3JvbGxhYmxlXCIpO1xuICB9KVxuXG4gIC8vIHdlYlIgc3VwcGxlbWVudGFsIGRhdGEgYW5kIG9wdGlvbnNcbiAgY29uc3QgZGF0YUNvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici1kYXRhXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZGF0YSA9IEpTT04ucGFyc2UoYjY0RGVjb2RlKGRhdGFDb250ZW50KSk7XG5cbiAgLy8gW0xpYnJvXSBQZXJtaXRpciBydXRhcyByZWxhdGl2YXMgcGFyYSBlbCBtb3RvciB5IGVsIHJlcG9zaXRvcmlvIGRlIHBhcXVldGVzXG4gIC8vIChhdXRvYWxvamFkb3MganVudG8gYWwgbGlicm8pLCByZXNvbHZpw6luZG9sYXMgcmVzcGVjdG8gYSBsYSBww6FnaW5hLlxuICBjb25zdCBhYnNvbHV0aXplID0gKHUpID0+IG5ldyBVUkwodSwgZG9jdW1lbnQuYmFzZVVSSSkuaHJlZjtcbiAgaWYgKGRhdGEub3B0aW9ucy5iYXNlVXJsKSBkYXRhLm9wdGlvbnMuYmFzZVVybCA9IGFic29sdXRpemUoZGF0YS5vcHRpb25zLmJhc2VVcmwpO1xuICBkYXRhLnBhY2thZ2VzLnJlcG9zID0gZGF0YS5wYWNrYWdlcy5yZXBvcy5tYXAoYWJzb2x1dGl6ZSk7XG5cbiAgLy8gR3JhYiBsaXN0IG9mIHJlc291cmNlcyB0byBiZSBkb3dubG9hZGVkXG4gIGNvbnN0IGZpbGVzQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ2ZnMtZmlsZVxcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGZpbGVzID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZmlsZXNDb250ZW50KSk7XG5cbiAgLy8gSW5pdGlhbGlzZSB3ZWJSIGFuZCBzZXR1cCBmb3IgUiBjb2RlIGV2YWx1YXRpb25cbiAgbGV0IHdlYlJQcm9taXNlID0gKGFzeW5jICh3ZWJSKSA9PiB7XG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyB3ZWJSYDtcbiAgICBhd2FpdCB3ZWJSLmluaXQoKTtcblxuICAgIC8vIEluc3RhbGwgcHJvdmlkZWQgbGlzdCBvZiBwYWNrYWdlc1xuICAgIC8vIEVuc3VyZSB3ZWJSIGRlZmF1bHQgcmVwbyBpcyBpbmNsdWRlZFxuICAgIGlmIChkYXRhLnBhY2thZ2VzLnJlcG9zLmxlbmd0aCA9PT0gMCkgZGF0YS5wYWNrYWdlcy5yZXBvcy5wdXNoKFwiaHR0cHM6Ly9yZXBvLnItd2FzbS5vcmdcIilcbiAgICBhd2FpdCBkYXRhLnBhY2thZ2VzLnBrZ3MubWFwKChwa2cpID0+ICgpID0+IHtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcGFja2FnZTogJHtwa2d9YDtcbiAgICAgIHJldHVybiB3ZWJSLmV2YWxSVm9pZChgXG4gICAgICAgIHdlYnI6Omluc3RhbGwocGtnLCByZXBvcyA9IHJlcG9zKVxuICAgICAgICBsaWJyYXJ5KHBrZywgY2hhcmFjdGVyLm9ubHkgPSBUUlVFKVxuICAgICAgYCwgeyBlbnY6IHtcbiAgICAgICAgcGtnOiBwa2csXG4gICAgICAgIHJlcG9zOiBkYXRhLnBhY2thZ2VzLnJlcG9zLFxuICAgICAgfX0pO1xuICAgIH0pLnJlZHVjZSgoY3VyLCBuZXh0KSA9PiBjdXIudGhlbihuZXh0KSwgUHJvbWlzZS5yZXNvbHZlKCkpO1xuXG4gICAgLy8gRG93bmxvYWQgYW5kIGluc3RhbGwgcmVzb3VyY2VzXG4gICAgYXdhaXQgZmlsZXMubWFwKChmaWxlKSA9PiBhc3luYyAoKSA9PiB7XG4gICAgICBjb25zdCBuYW1lID0gZmlsZS5zdWJzdHJpbmcoZmlsZS5sYXN0SW5kZXhPZignLycpICsgMSk7XG4gICAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHJlc291cmNlOiAke25hbWV9YDtcbiAgICAgIGNvbnN0IHJlc3BvbnNlID0gYXdhaXQgZmV0Y2goZmlsZSk7XG4gICAgICBpZiAoIXJlc3BvbnNlLm9rKSB7XG4gICAgICAgIHRocm93IG5ldyBFcnJvcihgQ2FuJ3QgZG93bmxvYWQgXFxgJHtmaWxlfVxcYC4gRXJyb3IgJHtyZXNwb25zZS5zdGF0dXN9OiBcIiR7cmVzcG9uc2Uuc3RhdHVzVGV4dH1cIi5gKTtcbiAgICAgIH1cbiAgICAgIGNvbnN0IGRhdGEgPSBhd2FpdCByZXNwb25zZS5hcnJheUJ1ZmZlcigpO1xuXG4gICAgICAvLyBTdG9yZSBVUkxzIGluIHRoZSBjd2Qgd2l0aG91dCBhbnkgc3ViZGlyZWN0b3J5IHN0cnVjdHVyZVxuICAgICAgaWYgKGZpbGUuaW5jbHVkZXMoXCI6Ly9cIikpIHtcbiAgICAgICAgZmlsZSA9IG5hbWU7XG4gICAgICB9XG5cbiAgICAgIC8vIENvbGxhcHNlIGhpZ2hlciBkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBmaWxlID0gY29sbGFwc2VQYXRoKGZpbGUpO1xuXG4gICAgICAvLyBDcmVhdGUgZGlyZWN0b3J5IHRyZWUsIGlnbm9yaW5nIFwiZGlyZWN0b3J5IGV4aXN0c1wiIFZGUyBlcnJvcnNcbiAgICAgIGNvbnN0IHBhcnRzID0gZmlsZS5zcGxpdCgnLycpLnNsaWNlKDAsIC0xKTtcbiAgICAgIGxldCBwYXRoID0gJyc7XG4gICAgICB3aGlsZSAocGFydHMubGVuZ3RoID4gMCkge1xuICAgICAgICBwYXRoICs9IHBhcnRzLnNoaWZ0KCkgKyAnLyc7XG4gICAgICAgIGNvbnN0IGFuYWx5c2lzID0gYXdhaXQgd2ViUi5GUy5hbmFseXplUGF0aChwYXRoKTtcbiAgICAgICAgaWYgKCFhbmFseXNpcy5leGlzdHMpIHtcbiAgICAgICAgICB0cnkge1xuICAgICAgICAgICAgYXdhaXQgd2ViUi5GUy5ta2RpcihwYXRoKTtcbiAgICAgICAgICB9IGNhdGNoIChlKSB7XG4gICAgICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYEZpbGVzeXN0ZW0gRXJyb3I6IFwiJHtlLm1lc3NhZ2V9XCIuYCk7XG4gICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICB9XG5cbiAgICAgIC8vIFdyaXRlIHRoaXMgZmlsZSB0byB0aGUgVkZTXG4gICAgICByZXR1cm4gYXdhaXQgd2ViUi5GUy53cml0ZUZpbGUoZmlsZSwgbmV3IFVpbnQ4QXJyYXkoZGF0YSkpO1xuICAgIH0pLnJlZHVjZSgoY3VyLCBuZXh0KSA9PiBjdXIudGhlbihuZXh0KSwgUHJvbWlzZS5yZXNvbHZlKCkpO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBJbnN0YWxsaW5nIHdlYlIgc2hpbXNgO1xuICAgIGF3YWl0IHdlYlIuZXZhbFJWb2lkKGB3ZWJyOjpzaGltX2luc3RhbGwoKWApO1xuXG4gICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBXZWJSIGVudmlyb25tZW50IHNldHVwYDtcbiAgICBhd2FpdCBzZXR1cFIod2ViUiwgZGF0YSk7XG5cbiAgICBzdGF0dXNUZXh0LnJlbW92ZSgpO1xuICAgIGlmIChzdGF0dXNDb250YWluZXIuY2hpbGRyZW4ubGVuZ3RoID09IDApIHtcbiAgICAgIHN0YXR1c0NvbnRhaW5lci5wYXJlbnROb2RlLnJlbW92ZSgpO1xuICAgIH1cbiAgICByZXR1cm4gd2ViUjtcbiAgfSkobmV3IFdlYlIoZGF0YS5vcHRpb25zKSk7XG5cbiAgLy8gS2VlcCB0cmFjayBvZiBpbml0aWFsIE9KUyBibG9jayByZW5kZXJcbiAgY29uc3QgcmVuZGVyZWRPanMgPSB7fTtcblxuICBjb25zdCBwcm9jZXNzID0gYXN5bmMgKGNvbnRleHQsIGlucHV0cykgPT4ge1xuICAgIGNvbnN0IHdlYlIgPSBhd2FpdCB3ZWJSUHJvbWlzZTtcbiAgICBjb25zdCBldmFsdWF0b3IgPSBuZXcgV2ViUkV2YWx1YXRvcih3ZWJSLCBjb250ZXh0KVxuICAgIGF3YWl0IGV2YWx1YXRvci5wcm9jZXNzKGlucHV0cyk7XG4gICAgcmV0dXJuIGV2YWx1YXRvci5jb250YWluZXI7XG4gIH1cblxuICByZXR1cm4ge1xuICAgIHByb2Nlc3MsXG4gICAgd2ViUlByb21pc2UsXG4gICAgcmVuZGVyZWRPanMsXG4gIH07XG59XG4ifV19
-</script>
-<div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
-<div id="exercise-loading-status" class="d-flex gap-2">
-
-</div>
-<div class="spinner-grow spinner-grow-sm">
-
-</div>
-</div>
-<script type="vfs-file">
-WyJkYXRvcy9mdW5jaW9uZXNfdXguUiJd
-</script>
 <div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" data-line-spacing="2" role="list">
 <div id="ref-comiteeuropeodeprote2023" class="csl-entry" role="listitem">
 Comité Europeo de Protección de Datos. (2023). <em><span>Directrices 03/2022 sobre patrones de diseño engañosos en interfaces de redes sociales</span></em>. <a href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en">https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-032022-deceptive-design-patterns-social-media_en</a>
@@ -889,6 +913,64 @@ Tversky, A., y Kahneman, D. (1974). <span>Judgment under uncertainty: Heuristics
 </section>
 
 </main> <!-- /main -->
+<style>
+/* Ficha del tema */
+.ficha-tema{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.2rem 0 1.2rem;padding:.55rem .85rem;border-radius:.4rem;
+  background:rgba(127,127,127,.08);font-size:.9rem;color:var(--bs-secondary-color,#555)}
+.ficha-item{white-space:nowrap}
+.ficha-item .bi{color:var(--bs-primary);margin-right:.15rem}
+/* Ejercicios de huecos en código */
+.huecos{border:1px solid var(--bs-border-color);border-left:4px solid var(--bs-primary);border-radius:.4rem;padding:.4rem .6rem .1rem;margin:1rem 0}
+.huecos-etiqueta{font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--bs-secondary-color);margin-bottom:.2rem}
+.huecos pre{background:transparent;border:0;margin:0;padding:.2rem 0;white-space:pre-wrap}
+.huecos input.hueco-codigo{font-family:var(--bs-font-monospace);font-size:.95em;padding:0 .25rem;border:1px dashed var(--bs-secondary-color);
+  border-radius:.25rem;background:var(--bs-body-bg);color:var(--bs-body-color)}
+.huecos input.hueco-codigo.webex-correct{border-style:solid;border-color:#198754;background:rgba(25,135,84,.12)}
+/* Modo clase: para proyectar */
+.boton-modo-clase{background:none;border:0;padding:0 .3rem;color:inherit;opacity:.8}
+.boton-modo-clase:hover,.boton-modo-clase:focus-visible{opacity:1}
+body.modo-clase{font-size:1.32rem}
+body.modo-clase #quarto-sidebar,body.modo-clase #quarto-margin-sidebar,body.modo-clase .progreso-capitulo,
+body.modo-clase .quarto-secondary-nav,body.modo-clase nav.page-navigation{display:none!important}
+body.modo-clase #quarto-content{grid-template-columns:[screen-start] 1.5em [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start] minmax(0,1fr) [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset] 1.5em [screen-end]!important}
+body.modo-clase main.content{max-width:62rem;margin:0 auto}
+body.modo-clase h1{font-size:2.6rem}
+.salir-modo-clase{position:fixed;top:.8rem;right:.8rem;z-index:2000;display:none}
+body.modo-clase .salir-modo-clase{display:inline-block}
+@media print{.ficha-tema,.boton-modo-clase{display:none}}
+</style>
+<script>
+/* Modo clase: letra grande y sin barras laterales, para proyectar en el aula.
+   Se activa con el botón de la barra lateral o con la tecla «c»; Esc lo cierra. */
+(function () {
+  var en = (document.documentElement.lang || "es").indexOf("en") === 0;
+  var T = en ? { on: "Classroom mode (large text for projecting)", off: "Exit classroom mode" }
+             : { on: "Modo clase (letra grande para proyectar)", off: "Salir del modo clase" };
+  function poner(v) {
+    document.body.classList.toggle("modo-clase", v);
+    try { sessionStorage.setItem("modo-clase", v ? "1" : "0"); } catch (e) {}
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var tools = document.querySelector(".sidebar-tools-main") || document.querySelector(".quarto-navbar-tools");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "boton-modo-clase quarto-navigation-tool"; b.title = T.on; b.setAttribute("aria-label", T.on);
+    b.innerHTML = '<i class="bi bi-easel" aria-hidden="true"></i>';
+    b.addEventListener("click", function () { poner(true); });
+    if (tools) tools.appendChild(b);
+    var s = document.createElement("button");
+    s.type = "button"; s.className = "salir-modo-clase btn btn-sm btn-outline-secondary"; s.textContent = T.off;
+    s.addEventListener("click", function () { poner(false); });
+    document.body.appendChild(s);
+    try { if (sessionStorage.getItem("modo-clase") === "1") poner(true); } catch (e) {}
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("modo-clase")) poner(false);
+      var t = e.target.tagName;
+      if (e.key === "c" && !e.ctrlKey && !e.metaKey && !e.altKey && t !== "INPUT" && t !== "TEXTAREA" && !e.target.isContentEditable && !e.target.closest(".cm-editor"))
+        poner(!document.body.classList.contains("modo-clase"));
+    });
+  });
+})();
+</script>
 <script>
 /* Mejoras de accesibilidad del libro:
    - nombre accesible para los editores de código de quarto-live (CodeMirror),
@@ -960,6 +1042,11 @@ Tversky, A., y Kahneman, D. (1974). <span>Judgment under uncertainty: Heuristics
         if (d.attr && d.attr.exercise && !d.attr.setup && !d.attr.check) m[s.type.replace('-contents', '')] = d.attr.exercise;
       } catch (e) {}
     });
+    // Ejercicios de huecos en el código (sin webR)
+    document.querySelectorAll('.huecos').forEach(function (h, i) {
+      if (!h.id) h.id = 'huecos-' + (i + 1);
+      m[h.id] = h.id;
+    });
     return m;
   }
   function preguntas() {
@@ -1018,6 +1105,18 @@ Tversky, A., y Kahneman, D. (1974). <span>Judgment under uncertainty: Heuristics
         d[pagina] = r; guardar(d); pintar(caja, nombres.length, lista.length, nIa);
       }
     }
+
+    // Ejercicios de huecos: resueltos cuando todas sus casillas están bien
+    var revisarHuecos = function (e) {
+      var h = e.target.closest && e.target.closest('.huecos');
+      if (!h) return;
+      setTimeout(function () {
+        var c = h.querySelectorAll('input');
+        if (c.length && Array.prototype.every.call(c, function (x) { return x.classList.contains('webex-correct'); })) anotar('ej', h.id);
+      }, 0);
+    };
+    document.addEventListener('keyup', revisarHuecos);
+    document.addEventListener('change', revisarHuecos);
 
     // Ejercicios de webR: un aviso verde de quarto-live dentro de la celda del ejercicio
     new MutationObserver(function () {
@@ -1080,8 +1179,7 @@ Tversky, A., y Kahneman, D. (1974). <span>Judgment under uncertainty: Heuristics
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
 
-/* Uso sin conexión: un service worker guarda el libro, webR y sus paquetes
-   la primera vez que se visitan. */
+/* Uso sin conexión: un service worker guarda el libro la primera vez que se visita. */
 (function () {
   if (!('serviceWorker' in navigator)) return;
   window.addEventListener('load', function () {
@@ -1091,17 +1189,6 @@ Tversky, A., y Kahneman, D. (1974). <span>Judgment under uncertainty: Heuristics
     }).catch(function () {});
   });
 })();
-</script>
-<script type="ojs-module-contents">
-eyJjb250ZW50cyI6W119
-</script>
-<script type="module">
-if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
-window._ojs.paths.runtimeToDoc = "../..";
-window._ojs.paths.runtimeToRoot = "../..";
-window._ojs.paths.docToRoot = "";
-window._ojs.selfContained = false;
-window._ojs.runtime.interpretFromScriptTags();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
@@ -1541,9 +1628,9 @@ window._ojs.runtime.interpretFromScriptTags();
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/edit/main/10-sesgos.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/pablosancheznunez/prototipos-baja-fidelidad/blob/main/10-sesgos.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></div>
     <div class="nav-footer-right">
-<p>Universidad Carlos III de Madrid · Hecho con <a href="https://quarto.org">Quarto</a> y <a href="https://docs.r-wasm.org/webr/latest/">webR</a></p>
+<p>Universidad Carlos III de Madrid · Hecho con <a href="https://quarto.org">Quarto</a> y <a href="https://www.r-project.org">R</a></p>
 </div>
   </div>
 </footer>

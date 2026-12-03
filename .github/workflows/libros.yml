@@ -1,0 +1,102 @@
+# Publica en esta web los libros abiertos cada vez que cambian en sus repositorios.
+# Cada 30 minutos mira el último commit de cada libro; si es nuevo, lo construye
+# (Quarto + R + Python) y copia el resultado en la carpeta del libro.
+# También se puede lanzar a mano: Actions → «Publicar libros» → Run workflow.
+name: Publicar libros
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Reconstruir todos los libros aunque no hayan cambiado"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: publicar-libros
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      LANG: C.UTF-8
+      LIBROS: >-
+        prototipos-baja-fidelidad
+        prototipos-alta-fidelidad
+        competencias-informacion
+        reutilizacion-datos
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ¿Qué libros han cambiado?
+        id: cambios
+        run: |
+          mkdir -p .libros
+          pendientes=""
+          for libro in $LIBROS; do
+            sha=$(git ls-remote https://github.com/pablosancheznunez/$libro.git refs/heads/main | cut -f1)
+            anterior=$(cat .libros/$libro.sha 2>/dev/null || true)
+            if [ "${{ inputs.forzar }}" = "true" ] || [ "$sha" != "$anterior" ]; then
+              pendientes="$pendientes $libro"
+            fi
+          done
+          echo "Pendientes:$pendientes"
+          echo "libros=$pendientes" >> "$GITHUB_OUTPUT"
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        if: steps.cambios.outputs.libros != ''
+
+      - uses: r-lib/actions/setup-r@v2
+        if: steps.cambios.outputs.libros != ''
+        with:
+          use-public-rspm: true
+
+      - name: Dependencias
+        if: steps.cambios.outputs.libros != ''
+        run: |
+          Rscript -e 'install.packages(c("knitr", "rmarkdown", "jsonlite"))'
+          pip install pyyaml matplotlib reportlab playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Construir y copiar
+        if: steps.cambios.outputs.libros != ''
+        run: |
+          for libro in ${{ steps.cambios.outputs.libros }}; do
+            echo "::group::$libro"
+            rm -rf /tmp/src && git clone --depth 1 https://github.com/pablosancheznunez/$libro.git /tmp/src
+            (
+              cd /tmp/src
+              python3 herramientas/preparar.py || true
+              python3 herramientas/extraer_r.py . || true
+              python3 herramientas/moodle.py . || true
+              python3 herramientas/pdf.py || echo "::warning::$libro: no se pudo generar el PDF"
+              quarto render
+              python3 herramientas/diapositivas.py || echo "::warning::$libro: no se pudieron generar las diapositivas"
+            ) && {
+              rm -rf "$libro" && cp -r /tmp/src/_book "$libro"
+              git -C /tmp/src rev-parse HEAD > ".libros/$libro.sha"
+            } || echo "::error::$libro no se ha podido construir; se mantiene la versión publicada"
+            echo "::endgroup::"
+          done
+
+      - name: Publicar
+        if: steps.cambios.outputs.libros != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A .libros $(echo ${{ steps.cambios.outputs.libros }})
+          git diff --cached --quiet && exit 0
+          git commit -m "Publica libros actualizados:${{ steps.cambios.outputs.libros }}"
+          git push
+          # Los envíos hechos con GITHUB_TOKEN no siempre lanzan la web: se pide la construcción explícitamente.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
