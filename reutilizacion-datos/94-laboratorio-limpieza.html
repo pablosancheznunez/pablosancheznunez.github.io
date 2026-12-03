@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.8.26">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>Apéndice A — Laboratorio de limpieza de datos – Reutilización de datos abiertos y documentos</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -71,23 +65,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./90-chuleta-r.html" rel="next">
+<link href="./95-explorador.html" rel="next">
 <link href="./06-caso-practico.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-159be676bdf2dc98bb58d2ae8363c73a.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0517e101411fb2f3bafe18a9c2848637.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-159be676bdf2dc98bb58d2ae8363c73a.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-8e3a6b6343bfdfe1ff8258f437cba24c.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-936d61d65ed07d4dbf86db28268e5c99.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-8e3a6b6343bfdfe1ff8258f437cba24c.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-577fc556664ebb7a0fd1ed5305eb30dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-5eb797e459927e479b84373b306b3dbe.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-577fc556664ebb7a0fd1ed5305eb30dc.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8acc1428dc5e6d7dd76151d50ecdb08f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-c52650585cb52fb40f8b07ea69091668.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8acc1428dc5e6d7dd76151d50ecdb08f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/live-runtime/live-runtime.js" type="module"></script>
 <link href="site_libs/quarto-contrib/live-runtime/live-runtime.css" rel="stylesheet">
 <script src="site_libs/quarto-contrib/interactivos-1.0.0/interactivos.js"></script>
@@ -120,6 +114,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <script src="laboratorio.js"></script>
+<!-- R bajo demanda: el motor webR solo se descarga cuando la persona lo pide
+     (botón del aviso, «Activar siempre» o al pulsar en un bloque de código). -->
+<script>
+(function () {
+  var clave = "libro-activar-r";
+  var resolver;
+  window._libroEsperaR = new Promise(function (r) { resolver = r; });
+  function activar() {
+    if (!resolver) return;
+    var r = resolver; resolver = null; r();
+    var av = document.getElementById("aviso-r");
+    if (av) av.querySelector(".aviso-r-texto").textContent = "Cargando R… la primera vez tarda unos segundos; después queda guardado.";
+    if (av) av.querySelectorAll("button").forEach(function (b) { b.remove(); });
+    setTimeout(function () { if (av) av.remove(); }, 6000);
+  }
+  var siempre = false;
+  try { siempre = localStorage.getItem(clave) === "1"; } catch (e) {}
+  if (siempre) { activar(); return; }
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!document.querySelector('script[type="webr-data"]')) { activar(); return; }
+    var main = document.querySelector("main") || document.body;
+    var av = document.createElement("div");
+    av.id = "aviso-r"; av.className = "aviso-r"; av.setAttribute("role", "region"); av.setAttribute("aria-label", "R interactivo");
+    av.innerHTML = '<span class="aviso-r-texto"><strong>Esta página tiene código de R que puedes ejecutar.</strong> Puedes leer el código y las explicaciones sin activarlo; activa R para ejecutar los ejemplos y comprobar los ejercicios.</span> ' +
+      '<button type="button" class="btn btn-sm btn-primary" data-a="una">Activar R</button> ' +
+      '<button type="button" class="btn btn-sm btn-outline-secondary" data-a="siempre">Activar siempre</button>';
+    av.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.a === "siempre") { try { localStorage.setItem(clave, "1"); } catch (e) {} }
+      activar();
+    });
+    var h = main.querySelector("header, #title-block-header");
+    if (h && h.nextSibling) h.parentNode.insertBefore(av, h.nextSibling); else main.prepend(av);
+    document.addEventListener("pointerdown", function (e) { if (e.target.closest(".exercise-cell, .cm-editor")) activar(); }, true);
+    document.addEventListener("focusin", function (e) { if (e.target.closest(".exercise-cell, .cm-editor")) activar(); }, true);
+  });
+})();
+</script>
+<style>
+.aviso-r{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.75rem 1rem;margin:1rem 0 1.5rem;border:1px solid var(--bs-border-color);border-left:4px solid var(--bs-primary);border-radius:.375rem;background:var(--bs-tertiary-bg,#f6f8fb);font-size:.95rem}
+.aviso-r-texto{flex:1 1 22rem}
+.salida-estatica{margin:-.5rem 0 1rem;padding:.25rem .75rem .5rem;border-left:3px solid var(--bs-border-color);}
+.salida-estatica::before{content:"Resultado (calculado al publicar el libro)";display:block;font-size:.8rem;color:var(--bs-secondary-color);margin-bottom:.25rem}
+.salida-estatica pre{margin-bottom:0}
+body.r-activo .salida-auto{display:none}
+</style>
 <script type="module" src="site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
@@ -127,7 +167,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="stylesheet" href="fuentes/fuentes.css">
 </head>
 
-<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a><script id="quarto-html-before-body" type="application/javascript">
+<body class="nav-sidebar floating quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -150,7 +190,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       for (let i=0; i < toggles.length; i++) {
         const toggle = toggles[i];
         if (toggle) {
-          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
           if (alternate) {
             toggle.classList.add("alternate");
           } else {
@@ -180,19 +219,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       manageTransitions('#quarto-margin-sidebar .nav-link', true);
       // Switch the toggles
       setColorSchemeToggle(alternate)
-    }
-    // Hack to workaround the fact that safari doesn't
-    // properly recolor the scrollbar when toggling (#1455).
-    // Not run on load: stylesheets are set before first paint there, and
-    // scrolling would undo the scroll to a URL fragment (#14973).
-    // The one pixel nudge keeps the reader where they were.
-    const refreshSafariScrollbar = () => {
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
       if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
         manageTransitions("body", false);
-        const scrollY = window.scrollY;
-        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        window.scrollTo(0, 1);
         setTimeout(() => {
-          window.scrollTo(0, scrollY);
+          window.scrollTo(0, 0);
           manageTransitions("body", true);
         }, 40);
       }
@@ -287,7 +320,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       // Read the current dark / light value
       let toAlternate = !hasAlternateSentinel();
       toggleColorMode(toAlternate);
-      refreshSafariScrollbar();
       setStyleSentinel(toAlternate);
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
@@ -297,7 +329,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         return;
       const alternate = e.matches
       toggleColorMode(alternate);
-      refreshSafariScrollbar();
       localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
       toggleGiscusIfUsed(alternate, darkModeDefault);
     });
@@ -311,13 +342,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+  <nav class="quarto-secondary-nav">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./94-laboratorio-limpieza.html">Apéndices</a></li><li class="breadcrumb-item"><a href="./94-laboratorio-limpieza.html"><span class="chapter-title">Laboratorio de limpieza de datos</span></a></li></ol></nav>
-        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./94-laboratorio-limpieza.html">Apéndices</a></li><li class="breadcrumb-item"><a href="./94-laboratorio-limpieza.html"><span class="chapter-title">Laboratorio de limpieza de datos</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -328,11 +359,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sitio web">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Reutilización de datos abiertos y documentos</a> 
-        <div class="sidebar-tools-main">
+        <div class="sidebar-tools-main tools-wide">
     <div class="dropdown">
       <a href="" title="" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label=""><i class="bi bi-download"></i></a>
       <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
@@ -348,7 +379,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </li>
       </ul>
     </div>
-  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro" aria-label="Alternar modo oscuro"><i class="bi"></i></button>
+    <a href="https://github.com/pablosancheznunez/reutilizacion-datos" title="Ejecutar el código" class="quarto-navigation-tool px-1" aria-label="Ejecutar el código"><i class="bi bi-github"></i></a>
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo oscuro"><i class="bi"></i></a>
 </div>
     </div>
       </div>
@@ -372,10 +404,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Temas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Temas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./00-datos-abiertos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Tema 0. Introducción a los datos abiertos y la reutilización de la información</span></a>
@@ -415,13 +450,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Apéndices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Apéndices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar sección">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./94-laboratorio-limpieza.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Laboratorio de limpieza de datos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./95-explorador.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Explorador de datos sin programar</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./96-errores-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Errores frecuentes de R y cómo resolverlos</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -447,7 +495,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+        <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Tabla de contenidos</h2>
    
   <ul>
@@ -456,13 +504,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#hazlo-tú-en-r" id="toc-hazlo-tú-en-r" class="nav-link" data-scroll-target="#hazlo-tú-en-r">Hazlo tú en R</a></li>
   <li><a href="#para-ver-y-seguir-aprendiendo" id="toc-para-ver-y-seguir-aprendiendo" class="nav-link" data-scroll-target="#para-ver-y-seguir-aprendiendo">Para ver y seguir aprendiendo</a></li>
   </ul>
-</nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/pablosancheznunez/reutilizacion-datos/edit/main/94-laboratorio-limpieza.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/pablosancheznunez/reutilizacion-datos/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/pablosancheznunez/reutilizacion-datos/blob/main/94-laboratorio-limpieza.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1">
+<main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./94-laboratorio-limpieza.html">Apéndices</a></li><li class="breadcrumb-item"><a href="./94-laboratorio-limpieza.html"><span class="chapter-title">Laboratorio de limpieza de datos</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./94-laboratorio-limpieza.html">Apéndices</a></li><li class="breadcrumb-item"><a href="./94-laboratorio-limpieza.html"><span class="chapter-title">Laboratorio de limpieza de datos</span></a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title"><span id="sec-lab-limpieza" class="quarto-section-identifier">Apéndice A — Laboratorio de limpieza de datos</span></h1>
 </div>
@@ -544,54 +592,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>Activa las operaciones de limpieza. La tabla resalta con ⚠ las celdas que aún tienen problemas y, debajo, aparece el código de R equivalente, listo para copiarlo en la consola del final.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="31" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 30;"><span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>{</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> crudo <span class="op">=</span> [[<span class="st">"Biblioteca Central "</span><span class="op">,</span> <span class="st">"2024-03-01"</span><span class="op">,</span> <span class="st">"1.250"</span><span class="op">,</span> <span class="st">"Centro"</span>]<span class="op">,</span> [<span class="st">"biblioteca central"</span><span class="op">,</span> <span class="st">"01/03/2024"</span><span class="op">,</span> <span class="st">"1250"</span><span class="op">,</span> <span class="st">"centro"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Norte"</span><span class="op">,</span> <span class="st">"2024/03/02"</span><span class="op">,</span> <span class="st">"980"</span><span class="op">,</span> <span class="st">"Norte"</span>]<span class="op">,</span> [<span class="st">"  Biblioteca Sur"</span><span class="op">,</span> <span class="st">"3 mar 2024"</span><span class="op">,</span> <span class="st">"1.020"</span><span class="op">,</span> <span class="st">"Sur"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Este"</span><span class="op">,</span> <span class="st">"2024-03-03"</span><span class="op">,</span> <span class="st">"n/d"</span><span class="op">,</span> <span class="st">"Este"</span>]<span class="op">,</span> [<span class="st">"BIBLIOTECA OESTE"</span><span class="op">,</span> <span class="st">"04-03-2024"</span><span class="op">,</span> <span class="st">"875"</span><span class="op">,</span> <span class="st">"Oeste "</span>]<span class="op">,</span> [<span class="st">"Biblioteca Río"</span><span class="op">,</span> <span class="st">"2024-03-04"</span><span class="op">,</span> <span class="st">"640"</span><span class="op">,</span> <span class="st">"Ribera"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Rio"</span><span class="op">,</span> <span class="st">"2024-03-04"</span><span class="op">,</span> <span class="st">"640"</span><span class="op">,</span> <span class="st">"Ribera"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Norte"</span><span class="op">,</span> <span class="st">"2024-03-05"</span><span class="op">,</span> <span class="st">"1.105"</span><span class="op">,</span> <span class="st">"Norte"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Centro Cívico"</span><span class="op">,</span> <span class="st">"05/03/2024"</span><span class="op">,</span> <span class="st">"-12"</span><span class="op">,</span> <span class="st">"Centro"</span>]]<span class="op">;</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ops <span class="op">=</span> [</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"recortar"</span><span class="op">,</span> <span class="st">"Recortar espacios al principio y al final"</span><span class="op">,</span> <span class="st">"df[] &lt;- lapply(df, trimws)"</span>]<span class="op">,</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"mayus"</span><span class="op">,</span> <span class="st">"Unificar mayúsculas (tipo título)"</span><span class="op">,</span> <span class="st">'titulo &lt;- function(x) gsub("(^|</span><span class="sc">\\\\</span><span class="st">s)(</span><span class="sc">\\\\</span><span class="st">p{L})", "</span><span class="sc">\\\\</span><span class="st">1</span><span class="sc">\\\\</span><span class="st">U</span><span class="sc">\\\\</span><span class="st">2", tolower(x), perl = TRUE)</span><span class="sc">\n</span><span class="st">df$biblioteca &lt;- titulo(df$biblioteca); df$distrito &lt;- titulo(df$distrito)'</span>]<span class="op">,</span></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"variantes"</span><span class="op">,</span> <span class="st">"Unificar variantes del mismo nombre (Rio → Río)"</span><span class="op">,</span> <span class="st">'df$biblioteca[df$biblioteca == "Biblioteca Rio"] &lt;- "Biblioteca Río"'</span>]<span class="op">,</span></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"fechas"</span><span class="op">,</span> <span class="st">"Convertir las fechas a ISO 8601 (AAAA-MM-DD)"</span><span class="op">,</span> <span class="st">'meses &lt;- c(ene = 1, feb = 2, mar = 3, abr = 4, may = 5, jun = 6, jul = 7, ago = 8, sep = 9, oct = 10, nov = 11, dic = 12)</span><span class="sc">\n</span><span class="st">a_iso &lt;- function(x) {</span><span class="sc">\n</span><span class="st">  out &lt;- rep(NA_character_, length(x))</span><span class="sc">\n</span><span class="st">  f1 &lt;- grepl("^</span><span class="sc">\\\\</span><span class="st">d{4}[-/]</span><span class="sc">\\\\</span><span class="st">d{2}[-/]</span><span class="sc">\\\\</span><span class="st">d{2}$", x)</span><span class="sc">\n</span><span class="st">  out[f1] &lt;- gsub("/", "-", x[f1])</span><span class="sc">\n</span><span class="st">  f2 &lt;- grepl("^</span><span class="sc">\\\\</span><span class="st">d{2}[-/]</span><span class="sc">\\\\</span><span class="st">d{2}[-/]</span><span class="sc">\\\\</span><span class="st">d{4}$", x)</span><span class="sc">\n</span><span class="st">  out[f2] &lt;- vapply(strsplit(x[f2], "[-/]"), function(v) paste(v[3], v[2], v[1], sep = "-"), "")</span><span class="sc">\n</span><span class="st">  f3 &lt;- grepl("^</span><span class="sc">\\\\</span><span class="st">d{1,2} [a-z]{3} </span><span class="sc">\\\\</span><span class="st">d{4}$", x)</span><span class="sc">\n</span><span class="st">  out[f3] &lt;- vapply(strsplit(x[f3], " "), function(v) sprintf("%s-%02d-%02d", v[3], meses[[v[2]]], as.integer(v[1])), "")</span><span class="sc">\n</span><span class="st">  out</span><span class="sc">\n</span><span class="st">}</span><span class="sc">\n</span><span class="st">df$fecha &lt;- a_iso(df$fecha)'</span>]<span class="op">,</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"numeros"</span><span class="op">,</span> <span class="st">"Quitar el separador de miles y convertir a número («n/d» pasa a NA)"</span><span class="op">,</span> <span class="st">'df$prestamos &lt;- suppressWarnings(as.numeric(gsub(".", "", df$prestamos, fixed = TRUE)))'</span>]<span class="op">,</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"imposibles"</span><span class="op">,</span> <span class="st">"Marcar como NA los valores imposibles (préstamos negativos)"</span><span class="op">,</span> <span class="st">"df$prestamos[!is.na(df$prestamos) &amp; df$prestamos &lt; 0] &lt;- NA"</span>]<span class="op">,</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"duplicados"</span><span class="op">,</span> <span class="st">"Eliminar filas duplicadas"</span><span class="op">,</span> <span class="st">"df &lt;- df[!duplicated(df), ]"</span>]]<span class="op">;</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> raiz <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="limpieza-lab"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> caja <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;fieldset class="mb-2"&gt;&lt;legend class="h6"&gt;Operaciones&lt;/legend&gt;&lt;/fieldset&gt;`</span><span class="op">;</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> marcas <span class="op">=</span> ops<span class="op">.</span><span class="fu">map</span>(([id<span class="op">,</span> txt]) <span class="kw">=&gt;</span> { <span class="kw">const</span> u <span class="op">=</span> id <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">random</span>()<span class="op">.</span><span class="fu">toString</span>(<span class="dv">36</span>)<span class="op">.</span><span class="fu">slice</span>(<span class="dv">2</span><span class="op">,</span> <span class="dv">6</span>)<span class="op">;</span> <span class="kw">const</span> d <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="form-check"&gt;&lt;input class="form-check-input" type="checkbox" id="</span><span class="sc">${</span>u<span class="sc">}</span><span class="vs">"&gt;&lt;label class="form-check-label" for="</span><span class="sc">${</span>u<span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span>txt<span class="sc">}</span><span class="vs">&lt;/label&gt;&lt;/div&gt;`</span><span class="op">;</span> caja<span class="op">.</span><span class="fu">append</span>(d)<span class="op">;</span> <span class="cf">return</span> d<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"input"</span>)<span class="op">;</span> })<span class="op">;</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> salida <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div role="status" aria-live="polite"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> titulo <span class="op">=</span> (x) <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">(</span><span class="ss">^</span><span class="sc">|\s)(\p</span><span class="ss">{L}</span><span class="sc">)</span><span class="ss">/gu</span><span class="op">,</span> (m<span class="op">,</span> a<span class="op">,</span> b) <span class="kw">=&gt;</span> a <span class="op">+</span> b<span class="op">.</span><span class="fu">toUpperCase</span>())<span class="op">;</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> meses <span class="op">=</span> {<span class="dt">ene</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">feb</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">mar</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">abr</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">may</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">jun</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">jul</span><span class="op">:</span> <span class="dv">7</span><span class="op">,</span> <span class="dt">ago</span><span class="op">:</span> <span class="dv">8</span><span class="op">,</span> <span class="dt">sep</span><span class="op">:</span> <span class="dv">9</span><span class="op">,</span> <span class="dt">oct</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">nov</span><span class="op">:</span> <span class="dv">11</span><span class="op">,</span> <span class="dt">dic</span><span class="op">:</span> <span class="dv">12</span>}<span class="op">;</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> iso <span class="op">=</span> (x) <span class="kw">=&gt;</span> { <span class="kw">let</span> m<span class="op">;</span> <span class="cf">if</span> ((m <span class="op">=</span> x<span class="op">.</span><span class="fu">match</span>(<span class="ss">/</span><span class="sc">^(\d{4})[-/](\d{2})[-/](\d{2})$</span><span class="ss">/</span>))) <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span>m[<span class="dv">1</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">2</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">3</span>]<span class="sc">}</span><span class="vs">`</span><span class="op">;</span> <span class="cf">if</span> ((m <span class="op">=</span> x<span class="op">.</span><span class="fu">match</span>(<span class="ss">/</span><span class="sc">^(\d{2})[-/](\d{2})[-/](\d{4})$</span><span class="ss">/</span>))) <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span>m[<span class="dv">3</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">2</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">1</span>]<span class="sc">}</span><span class="vs">`</span><span class="op">;</span> <span class="cf">if</span> ((m <span class="op">=</span> x<span class="op">.</span><span class="fu">match</span>(<span class="ss">/</span><span class="sc">^(\d{1,2})</span><span class="ss"> </span><span class="sc">([a-z]{3})</span><span class="ss"> </span><span class="sc">(\d{4})$</span><span class="ss">/</span>)) <span class="op">&amp;&amp;</span> meses[m[<span class="dv">2</span>]]) <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span>m[<span class="dv">3</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span><span class="bu">String</span>(meses[m[<span class="dv">2</span>]])<span class="op">.</span><span class="fu">padStart</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"0"</span>)<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">1</span>]<span class="op">.</span><span class="fu">padStart</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"0"</span>)<span class="sc">}</span><span class="vs">`</span><span class="op">;</span> <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span> }<span class="op">;</span></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> esc <span class="op">=</span> (s) <span class="kw">=&gt;</span> <span class="bu">String</span>(s)<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">[&amp;&lt;&gt;]</span><span class="ss">/g</span><span class="op">,</span> (c) <span class="kw">=&gt;</span> ({<span class="st">"&amp;"</span><span class="op">:</span> <span class="st">"&amp;amp;"</span><span class="op">,</span> <span class="st">"&lt;"</span><span class="op">:</span> <span class="st">"&amp;lt;"</span><span class="op">,</span> <span class="st">"&gt;"</span><span class="op">:</span> <span class="st">"&amp;gt;"</span>}[c]))<span class="op">;</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">limpiar</span>() {</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> on <span class="op">=</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">fromEntries</span>(ops<span class="op">.</span><span class="fu">map</span>(([id]<span class="op">,</span> i) <span class="kw">=&gt;</span> [id<span class="op">,</span> marcas[i]<span class="op">.</span><span class="at">checked</span>]))<span class="op">;</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> df <span class="op">=</span> crudo<span class="op">.</span><span class="fu">map</span>((f) <span class="kw">=&gt;</span> [<span class="op">...</span>f])<span class="op">;</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">recortar</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>((f) <span class="kw">=&gt;</span> f<span class="op">.</span><span class="fu">map</span>((v) <span class="kw">=&gt;</span> v<span class="op">.</span><span class="fu">trim</span>()))<span class="op">;</span></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">mayus</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> d]) <span class="kw">=&gt;</span> [<span class="fu">titulo</span>(b)<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> <span class="fu">titulo</span>(d)])<span class="op">;</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">variantes</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> <span class="op">...</span>r]) <span class="kw">=&gt;</span> [b <span class="op">===</span> <span class="st">"Biblioteca Rio"</span> <span class="op">?</span> <span class="st">"Biblioteca Río"</span> <span class="op">:</span> b<span class="op">,</span> <span class="op">...</span>r])<span class="op">;</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">fechas</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> d]) <span class="kw">=&gt;</span> [b<span class="op">,</span> <span class="fu">iso</span>(f<span class="op">.</span><span class="fu">trim</span>()) <span class="op">??</span> <span class="st">"NA"</span><span class="op">,</span> p<span class="op">,</span> d])<span class="op">;</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">numeros</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> d]) <span class="kw">=&gt;</span> { <span class="kw">const</span> n <span class="op">=</span> <span class="bu">Number</span>(p<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\.</span><span class="ss">/g</span><span class="op">,</span> <span class="st">""</span>))<span class="op">;</span> <span class="cf">return</span> [b<span class="op">,</span> f<span class="op">,</span> <span class="bu">Number</span><span class="op">.</span><span class="fu">isFinite</span>(n) <span class="op">&amp;&amp;</span> p<span class="op">.</span><span class="fu">trim</span>() <span class="op">!==</span> <span class="st">""</span> <span class="op">?</span> n <span class="op">:</span> <span class="st">"NA"</span><span class="op">,</span> d]<span class="op">;</span> })<span class="op">;</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">imposibles</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> d]) <span class="kw">=&gt;</span> [b<span class="op">,</span> f<span class="op">,</span> <span class="kw">typeof</span> p <span class="op">===</span> <span class="st">"number"</span> <span class="op">&amp;&amp;</span> p <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"NA"</span> <span class="op">:</span> p<span class="op">,</span> d])<span class="op">;</span></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">duplicados</span>) { <span class="kw">const</span> vistos <span class="op">=</span> <span class="kw">new</span> <span class="bu">Set</span>()<span class="op">;</span> df <span class="op">=</span> df<span class="op">.</span><span class="fu">filter</span>((f) <span class="kw">=&gt;</span> { <span class="kw">const</span> k <span class="op">=</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(f)<span class="op">;</span> <span class="cf">if</span> (vistos<span class="op">.</span><span class="fu">has</span>(k)) <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span> vistos<span class="op">.</span><span class="fu">add</span>(k)<span class="op">;</span> <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span> })<span class="op">;</span> }</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> claves <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>((f) <span class="kw">=&gt;</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(f))<span class="op">;</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> problemas <span class="op">=</span> (f<span class="op">,</span> j) <span class="kw">=&gt;</span> {</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> v <span class="op">=</span> f[j]<span class="op">,</span> s <span class="op">=</span> <span class="bu">String</span>(v)<span class="op">;</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (s <span class="op">!==</span> s<span class="op">.</span><span class="fu">trim</span>()) <span class="cf">return</span> <span class="st">"espacios"</span><span class="op">;</span></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> ((j <span class="op">===</span> <span class="dv">0</span> <span class="op">||</span> j <span class="op">===</span> <span class="dv">3</span>) <span class="op">&amp;&amp;</span> s <span class="op">!==</span> <span class="fu">titulo</span>(s)) <span class="cf">return</span> <span class="st">"mayúsculas"</span><span class="op">;</span></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (j <span class="op">===</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> s <span class="op">===</span> <span class="st">"Biblioteca Rio"</span>) <span class="cf">return</span> <span class="st">"variante"</span><span class="op">;</span></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (j <span class="op">===</span> <span class="dv">1</span> <span class="op">&amp;&amp;</span> s <span class="op">!==</span> <span class="st">"NA"</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="ss">/</span><span class="sc">^\d{4}</span><span class="ss">-</span><span class="sc">\d{2}</span><span class="ss">-</span><span class="sc">\d{2}$</span><span class="ss">/</span><span class="op">.</span><span class="fu">test</span>(s)) <span class="cf">return</span> <span class="st">"fecha"</span><span class="op">;</span></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (j <span class="op">===</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> <span class="kw">typeof</span> v <span class="op">!==</span> <span class="st">"number"</span> <span class="op">&amp;&amp;</span> s <span class="op">!==</span> <span class="st">"NA"</span>) <span class="cf">return</span> <span class="st">"texto, no número"</span><span class="op">;</span></span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (j <span class="op">===</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> <span class="kw">typeof</span> v <span class="op">===</span> <span class="st">"number"</span> <span class="op">&amp;&amp;</span> v <span class="op">&lt;</span> <span class="dv">0</span>) <span class="cf">return</span> <span class="st">"imposible"</span><span class="op">;</span></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>    }<span class="op">;</span></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> filas <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>((f<span class="op">,</span> i) <span class="kw">=&gt;</span> { <span class="kw">const</span> dup <span class="op">=</span> claves<span class="op">.</span><span class="fu">indexOf</span>(claves[i]) <span class="op">!==</span> i<span class="op">;</span> <span class="cf">return</span> <span class="vs">`&lt;tr&gt;</span><span class="sc">${</span>f<span class="op">.</span><span class="fu">map</span>((v<span class="op">,</span> j) <span class="kw">=&gt;</span> { <span class="kw">const</span> p <span class="op">=</span> <span class="fu">problemas</span>(f<span class="op">,</span> j) <span class="op">||</span> (dup <span class="op">&amp;&amp;</span> j <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"duplicado"</span> <span class="op">:</span> <span class="kw">null</span>)<span class="op">;</span> <span class="cf">if</span> (p) n<span class="op">++;</span> <span class="cf">return</span> <span class="vs">`&lt;td</span><span class="sc">${</span>p <span class="op">?</span> <span class="st">' class="table-warning"'</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&gt;</span><span class="sc">${</span>p <span class="op">?</span> <span class="st">"⚠ "</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;code&gt;</span><span class="sc">${</span><span class="fu">esc</span>(<span class="kw">typeof</span> v <span class="op">===</span> <span class="st">"number"</span> <span class="op">?</span> v <span class="op">:</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(v)<span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span>))<span class="sc">}</span><span class="vs">&lt;/code&gt;</span><span class="sc">${</span>p <span class="op">?</span> <span class="vs">`&lt;span class="visually-hidden"&gt; (</span><span class="sc">${</span>p<span class="sc">}</span><span class="vs">)&lt;/span&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/td&gt;`</span><span class="op">;</span> })<span class="op">.</span><span class="fu">join</span>(<span class="st">""</span>)<span class="sc">}</span><span class="vs">&lt;/tr&gt;`</span><span class="op">;</span> })<span class="op">.</span><span class="fu">join</span>(<span class="st">""</span>)<span class="op">;</span></span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> codigo <span class="op">=</span> [<span class="st">'df &lt;- read.csv("datos/bibliotecas_sucio.csv", colClasses = "character")'</span><span class="op">,</span> <span class="op">...</span>ops<span class="op">.</span><span class="fu">filter</span>((_<span class="op">,</span> i) <span class="kw">=&gt;</span> marcas[i]<span class="op">.</span><span class="at">checked</span>)<span class="op">.</span><span class="fu">map</span>((o) <span class="kw">=&gt;</span> o[<span class="dv">2</span>])]<span class="op">.</span><span class="fu">join</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)<span class="op">;</span></span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>    salida<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span> <span class="vs">`&lt;p&gt;&lt;strong&gt;</span><span class="sc">${</span>df<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> filas · </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs"> problemas pendientes&lt;/strong&gt;</span><span class="sc">${</span>n <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">" · ✓ ¡Datos listos para reutilizar!"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/p&gt;&lt;div class="table-responsive"&gt;&lt;table class="table table-sm"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;biblioteca&lt;/th&gt;&lt;th scope="col"&gt;fecha&lt;/th&gt;&lt;th scope="col"&gt;prestamos&lt;/th&gt;&lt;th scope="col"&gt;distrito&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;</span><span class="sc">${</span>filas<span class="sc">}</span><span class="vs">&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p class="small mb-1"&gt;Código de R equivalente:&lt;/p&gt;&lt;pre class="sourceCode"&gt;&lt;code&gt;</span><span class="sc">${</span><span class="fu">esc</span>(codigo)<span class="sc">}</span><span class="vs">&lt;/code&gt;&lt;/pre&gt;`</span><span class="op">;</span></span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>  marcas<span class="op">.</span><span class="fu">forEach</span>((m) <span class="kw">=&gt;</span> m<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> limpiar))<span class="op">;</span></span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>  raiz<span class="op">.</span><span class="fu">append</span>(caja<span class="op">,</span> salida)<span class="op">;</span> <span class="fu">limpiar</span>()<span class="op">;</span></span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> raiz<span class="op">;</span></span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb1" data-startfrom="29" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 28;"><span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> crudo <span class="op">=</span> [[<span class="st">"Biblioteca Central "</span><span class="op">,</span> <span class="st">"2024-03-01"</span><span class="op">,</span> <span class="st">"1.250"</span><span class="op">,</span> <span class="st">"Centro"</span>]<span class="op">,</span> [<span class="st">"biblioteca central"</span><span class="op">,</span> <span class="st">"01/03/2024"</span><span class="op">,</span> <span class="st">"1250"</span><span class="op">,</span> <span class="st">"centro"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Norte"</span><span class="op">,</span> <span class="st">"2024/03/02"</span><span class="op">,</span> <span class="st">"980"</span><span class="op">,</span> <span class="st">"Norte"</span>]<span class="op">,</span> [<span class="st">"  Biblioteca Sur"</span><span class="op">,</span> <span class="st">"3 mar 2024"</span><span class="op">,</span> <span class="st">"1.020"</span><span class="op">,</span> <span class="st">"Sur"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Este"</span><span class="op">,</span> <span class="st">"2024-03-03"</span><span class="op">,</span> <span class="st">"n/d"</span><span class="op">,</span> <span class="st">"Este"</span>]<span class="op">,</span> [<span class="st">"BIBLIOTECA OESTE"</span><span class="op">,</span> <span class="st">"04-03-2024"</span><span class="op">,</span> <span class="st">"875"</span><span class="op">,</span> <span class="st">"Oeste "</span>]<span class="op">,</span> [<span class="st">"Biblioteca Río"</span><span class="op">,</span> <span class="st">"2024-03-04"</span><span class="op">,</span> <span class="st">"640"</span><span class="op">,</span> <span class="st">"Ribera"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Rio"</span><span class="op">,</span> <span class="st">"2024-03-04"</span><span class="op">,</span> <span class="st">"640"</span><span class="op">,</span> <span class="st">"Ribera"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Norte"</span><span class="op">,</span> <span class="st">"2024-03-05"</span><span class="op">,</span> <span class="st">"1.105"</span><span class="op">,</span> <span class="st">"Norte"</span>]<span class="op">,</span> [<span class="st">"Biblioteca Centro Cívico"</span><span class="op">,</span> <span class="st">"05/03/2024"</span><span class="op">,</span> <span class="st">"-12"</span><span class="op">,</span> <span class="st">"Centro"</span>]]<span class="op">;</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> ops <span class="op">=</span> [</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"recortar"</span><span class="op">,</span> <span class="st">"Recortar espacios al principio y al final"</span><span class="op">,</span> <span class="st">"df[] &lt;- lapply(df, trimws)"</span>]<span class="op">,</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"mayus"</span><span class="op">,</span> <span class="st">"Unificar mayúsculas (tipo título)"</span><span class="op">,</span> <span class="st">'titulo &lt;- function(x) gsub("(^|</span><span class="sc">\\\\</span><span class="st">s)(</span><span class="sc">\\\\</span><span class="st">p{L})", "</span><span class="sc">\\\\</span><span class="st">1</span><span class="sc">\\\\</span><span class="st">U</span><span class="sc">\\\\</span><span class="st">2", tolower(x), perl = TRUE)</span><span class="sc">\n</span><span class="st">df$biblioteca &lt;- titulo(df$biblioteca); df$distrito &lt;- titulo(df$distrito)'</span>]<span class="op">,</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"variantes"</span><span class="op">,</span> <span class="st">"Unificar variantes del mismo nombre (Rio → Río)"</span><span class="op">,</span> <span class="st">'df$biblioteca[df$biblioteca == "Biblioteca Rio"] &lt;- "Biblioteca Río"'</span>]<span class="op">,</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"fechas"</span><span class="op">,</span> <span class="st">"Convertir las fechas a ISO 8601 (AAAA-MM-DD)"</span><span class="op">,</span> <span class="st">'meses &lt;- c(ene = 1, feb = 2, mar = 3, abr = 4, may = 5, jun = 6, jul = 7, ago = 8, sep = 9, oct = 10, nov = 11, dic = 12)</span><span class="sc">\n</span><span class="st">a_iso &lt;- function(x) {</span><span class="sc">\n</span><span class="st">  out &lt;- rep(NA_character_, length(x))</span><span class="sc">\n</span><span class="st">  f1 &lt;- grepl("^</span><span class="sc">\\\\</span><span class="st">d{4}[-/]</span><span class="sc">\\\\</span><span class="st">d{2}[-/]</span><span class="sc">\\\\</span><span class="st">d{2}$", x)</span><span class="sc">\n</span><span class="st">  out[f1] &lt;- gsub("/", "-", x[f1])</span><span class="sc">\n</span><span class="st">  f2 &lt;- grepl("^</span><span class="sc">\\\\</span><span class="st">d{2}[-/]</span><span class="sc">\\\\</span><span class="st">d{2}[-/]</span><span class="sc">\\\\</span><span class="st">d{4}$", x)</span><span class="sc">\n</span><span class="st">  out[f2] &lt;- vapply(strsplit(x[f2], "[-/]"), function(v) paste(v[3], v[2], v[1], sep = "-"), "")</span><span class="sc">\n</span><span class="st">  f3 &lt;- grepl("^</span><span class="sc">\\\\</span><span class="st">d{1,2} [a-z]{3} </span><span class="sc">\\\\</span><span class="st">d{4}$", x)</span><span class="sc">\n</span><span class="st">  out[f3] &lt;- vapply(strsplit(x[f3], " "), function(v) sprintf("%s-%02d-%02d", v[3], meses[[v[2]]], as.integer(v[1])), "")</span><span class="sc">\n</span><span class="st">  out</span><span class="sc">\n</span><span class="st">}</span><span class="sc">\n</span><span class="st">df$fecha &lt;- a_iso(df$fecha)'</span>]<span class="op">,</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"numeros"</span><span class="op">,</span> <span class="st">"Quitar el separador de miles y convertir a número («n/d» pasa a NA)"</span><span class="op">,</span> <span class="st">'df$prestamos &lt;- suppressWarnings(as.numeric(gsub(".", "", df$prestamos, fixed = TRUE)))'</span>]<span class="op">,</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"imposibles"</span><span class="op">,</span> <span class="st">"Marcar como NA los valores imposibles (préstamos negativos)"</span><span class="op">,</span> <span class="st">"df$prestamos[!is.na(df$prestamos) &amp; df$prestamos &lt; 0] &lt;- NA"</span>]<span class="op">,</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    [<span class="st">"duplicados"</span><span class="op">,</span> <span class="st">"Eliminar filas duplicadas"</span><span class="op">,</span> <span class="st">"df &lt;- df[!duplicated(df), ]"</span>]]<span class="op">;</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> raiz <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="limpieza-lab"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> caja <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;fieldset class="mb-2"&gt;&lt;legend class="h6"&gt;Operaciones&lt;/legend&gt;&lt;/fieldset&gt;`</span><span class="op">;</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> marcas <span class="op">=</span> ops<span class="op">.</span><span class="fu">map</span>(([id<span class="op">,</span> txt]) <span class="kw">=&gt;</span> { <span class="kw">const</span> u <span class="op">=</span> id <span class="op">+</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">random</span>()<span class="op">.</span><span class="fu">toString</span>(<span class="dv">36</span>)<span class="op">.</span><span class="fu">slice</span>(<span class="dv">2</span><span class="op">,</span> <span class="dv">6</span>)<span class="op">;</span> <span class="kw">const</span> d <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div class="form-check"&gt;&lt;input class="form-check-input" type="checkbox" id="</span><span class="sc">${</span>u<span class="sc">}</span><span class="vs">"&gt;&lt;label class="form-check-label" for="</span><span class="sc">${</span>u<span class="sc">}</span><span class="vs">"&gt;</span><span class="sc">${</span>txt<span class="sc">}</span><span class="vs">&lt;/label&gt;&lt;/div&gt;`</span><span class="op">;</span> caja<span class="op">.</span><span class="fu">append</span>(d)<span class="op">;</span> <span class="cf">return</span> d<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"input"</span>)<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> salida <span class="op">=</span> <span class="fu">html</span><span class="vs">`&lt;div role="status" aria-live="polite"&gt;&lt;/div&gt;`</span><span class="op">;</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> titulo <span class="op">=</span> (x) <span class="kw">=&gt;</span> x<span class="op">.</span><span class="fu">toLowerCase</span>()<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">(</span><span class="ss">^</span><span class="sc">|\s)(\p</span><span class="ss">{L}</span><span class="sc">)</span><span class="ss">/gu</span><span class="op">,</span> (m<span class="op">,</span> a<span class="op">,</span> b) <span class="kw">=&gt;</span> a <span class="op">+</span> b<span class="op">.</span><span class="fu">toUpperCase</span>())<span class="op">;</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> meses <span class="op">=</span> {<span class="dt">ene</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">feb</span><span class="op">:</span> <span class="dv">2</span><span class="op">,</span> <span class="dt">mar</span><span class="op">:</span> <span class="dv">3</span><span class="op">,</span> <span class="dt">abr</span><span class="op">:</span> <span class="dv">4</span><span class="op">,</span> <span class="dt">may</span><span class="op">:</span> <span class="dv">5</span><span class="op">,</span> <span class="dt">jun</span><span class="op">:</span> <span class="dv">6</span><span class="op">,</span> <span class="dt">jul</span><span class="op">:</span> <span class="dv">7</span><span class="op">,</span> <span class="dt">ago</span><span class="op">:</span> <span class="dv">8</span><span class="op">,</span> <span class="dt">sep</span><span class="op">:</span> <span class="dv">9</span><span class="op">,</span> <span class="dt">oct</span><span class="op">:</span> <span class="dv">10</span><span class="op">,</span> <span class="dt">nov</span><span class="op">:</span> <span class="dv">11</span><span class="op">,</span> <span class="dt">dic</span><span class="op">:</span> <span class="dv">12</span>}<span class="op">;</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> iso <span class="op">=</span> (x) <span class="kw">=&gt;</span> { <span class="kw">let</span> m<span class="op">;</span> <span class="cf">if</span> ((m <span class="op">=</span> x<span class="op">.</span><span class="fu">match</span>(<span class="ss">/</span><span class="sc">^(\d{4})[-/](\d{2})[-/](\d{2})$</span><span class="ss">/</span>))) <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span>m[<span class="dv">1</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">2</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">3</span>]<span class="sc">}</span><span class="vs">`</span><span class="op">;</span> <span class="cf">if</span> ((m <span class="op">=</span> x<span class="op">.</span><span class="fu">match</span>(<span class="ss">/</span><span class="sc">^(\d{2})[-/](\d{2})[-/](\d{4})$</span><span class="ss">/</span>))) <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span>m[<span class="dv">3</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">2</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">1</span>]<span class="sc">}</span><span class="vs">`</span><span class="op">;</span> <span class="cf">if</span> ((m <span class="op">=</span> x<span class="op">.</span><span class="fu">match</span>(<span class="ss">/</span><span class="sc">^(\d{1,2})</span><span class="ss"> </span><span class="sc">([a-z]{3})</span><span class="ss"> </span><span class="sc">(\d{4})$</span><span class="ss">/</span>)) <span class="op">&amp;&amp;</span> meses[m[<span class="dv">2</span>]]) <span class="cf">return</span> <span class="vs">`</span><span class="sc">${</span>m[<span class="dv">3</span>]<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span><span class="bu">String</span>(meses[m[<span class="dv">2</span>]])<span class="op">.</span><span class="fu">padStart</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"0"</span>)<span class="sc">}</span><span class="vs">-</span><span class="sc">${</span>m[<span class="dv">1</span>]<span class="op">.</span><span class="fu">padStart</span>(<span class="dv">2</span><span class="op">,</span> <span class="st">"0"</span>)<span class="sc">}</span><span class="vs">`</span><span class="op">;</span> <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span> }<span class="op">;</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> esc <span class="op">=</span> (s) <span class="kw">=&gt;</span> <span class="bu">String</span>(s)<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">[&amp;&lt;&gt;]</span><span class="ss">/g</span><span class="op">,</span> (c) <span class="kw">=&gt;</span> ({<span class="st">"&amp;"</span><span class="op">:</span> <span class="st">"&amp;amp;"</span><span class="op">,</span> <span class="st">"&lt;"</span><span class="op">:</span> <span class="st">"&amp;lt;"</span><span class="op">,</span> <span class="st">"&gt;"</span><span class="op">:</span> <span class="st">"&amp;gt;"</span>}[c]))<span class="op">;</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="kw">function</span> <span class="fu">limpiar</span>() {</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> on <span class="op">=</span> <span class="bu">Object</span><span class="op">.</span><span class="fu">fromEntries</span>(ops<span class="op">.</span><span class="fu">map</span>(([id]<span class="op">,</span> i) <span class="kw">=&gt;</span> [id<span class="op">,</span> marcas[i]<span class="op">.</span><span class="at">checked</span>]))<span class="op">;</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> df <span class="op">=</span> crudo<span class="op">.</span><span class="fu">map</span>((f) <span class="kw">=&gt;</span> [<span class="op">...</span>f])<span class="op">;</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">recortar</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>((f) <span class="kw">=&gt;</span> f<span class="op">.</span><span class="fu">map</span>((v) <span class="kw">=&gt;</span> v<span class="op">.</span><span class="fu">trim</span>()))<span class="op">;</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">mayus</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> d]) <span class="kw">=&gt;</span> [<span class="fu">titulo</span>(b)<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> <span class="fu">titulo</span>(d)])<span class="op">;</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">variantes</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> <span class="op">...</span>r]) <span class="kw">=&gt;</span> [b <span class="op">===</span> <span class="st">"Biblioteca Rio"</span> <span class="op">?</span> <span class="st">"Biblioteca Río"</span> <span class="op">:</span> b<span class="op">,</span> <span class="op">...</span>r])<span class="op">;</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">fechas</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> d]) <span class="kw">=&gt;</span> [b<span class="op">,</span> <span class="fu">iso</span>(f<span class="op">.</span><span class="fu">trim</span>()) <span class="op">??</span> <span class="st">"NA"</span><span class="op">,</span> p<span class="op">,</span> d])<span class="op">;</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">numeros</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> d]) <span class="kw">=&gt;</span> { <span class="kw">const</span> n <span class="op">=</span> <span class="bu">Number</span>(p<span class="op">.</span><span class="fu">replace</span>(<span class="ss">/</span><span class="sc">\.</span><span class="ss">/g</span><span class="op">,</span> <span class="st">""</span>))<span class="op">;</span> <span class="cf">return</span> [b<span class="op">,</span> f<span class="op">,</span> <span class="bu">Number</span><span class="op">.</span><span class="fu">isFinite</span>(n) <span class="op">&amp;&amp;</span> p<span class="op">.</span><span class="fu">trim</span>() <span class="op">!==</span> <span class="st">""</span> <span class="op">?</span> n <span class="op">:</span> <span class="st">"NA"</span><span class="op">,</span> d]<span class="op">;</span> })<span class="op">;</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">imposibles</span>) df <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>(([b<span class="op">,</span> f<span class="op">,</span> p<span class="op">,</span> d]) <span class="kw">=&gt;</span> [b<span class="op">,</span> f<span class="op">,</span> <span class="kw">typeof</span> p <span class="op">===</span> <span class="st">"number"</span> <span class="op">&amp;&amp;</span> p <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"NA"</span> <span class="op">:</span> p<span class="op">,</span> d])<span class="op">;</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (on<span class="op">.</span><span class="at">duplicados</span>) { <span class="kw">const</span> vistos <span class="op">=</span> <span class="kw">new</span> <span class="bu">Set</span>()<span class="op">;</span> df <span class="op">=</span> df<span class="op">.</span><span class="fu">filter</span>((f) <span class="kw">=&gt;</span> { <span class="kw">const</span> k <span class="op">=</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(f)<span class="op">;</span> <span class="cf">if</span> (vistos<span class="op">.</span><span class="fu">has</span>(k)) <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span> vistos<span class="op">.</span><span class="fu">add</span>(k)<span class="op">;</span> <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span> })<span class="op">;</span> }</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> claves <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>((f) <span class="kw">=&gt;</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(f))<span class="op">;</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> problemas <span class="op">=</span> (f<span class="op">,</span> j) <span class="kw">=&gt;</span> {</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>      <span class="kw">const</span> v <span class="op">=</span> f[j]<span class="op">,</span> s <span class="op">=</span> <span class="bu">String</span>(v)<span class="op">;</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (s <span class="op">!==</span> s<span class="op">.</span><span class="fu">trim</span>()) <span class="cf">return</span> <span class="st">"espacios"</span><span class="op">;</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> ((j <span class="op">===</span> <span class="dv">0</span> <span class="op">||</span> j <span class="op">===</span> <span class="dv">3</span>) <span class="op">&amp;&amp;</span> s <span class="op">!==</span> <span class="fu">titulo</span>(s)) <span class="cf">return</span> <span class="st">"mayúsculas"</span><span class="op">;</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (j <span class="op">===</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> s <span class="op">===</span> <span class="st">"Biblioteca Rio"</span>) <span class="cf">return</span> <span class="st">"variante"</span><span class="op">;</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (j <span class="op">===</span> <span class="dv">1</span> <span class="op">&amp;&amp;</span> s <span class="op">!==</span> <span class="st">"NA"</span> <span class="op">&amp;&amp;</span> <span class="op">!</span><span class="ss">/</span><span class="sc">^\d{4}</span><span class="ss">-</span><span class="sc">\d{2}</span><span class="ss">-</span><span class="sc">\d{2}$</span><span class="ss">/</span><span class="op">.</span><span class="fu">test</span>(s)) <span class="cf">return</span> <span class="st">"fecha"</span><span class="op">;</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (j <span class="op">===</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> <span class="kw">typeof</span> v <span class="op">!==</span> <span class="st">"number"</span> <span class="op">&amp;&amp;</span> s <span class="op">!==</span> <span class="st">"NA"</span>) <span class="cf">return</span> <span class="st">"texto, no número"</span><span class="op">;</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> (j <span class="op">===</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> <span class="kw">typeof</span> v <span class="op">===</span> <span class="st">"number"</span> <span class="op">&amp;&amp;</span> v <span class="op">&lt;</span> <span class="dv">0</span>) <span class="cf">return</span> <span class="st">"imposible"</span><span class="op">;</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>      <span class="cf">return</span> <span class="kw">null</span><span class="op">;</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>    }<span class="op">;</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    <span class="kw">let</span> n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> filas <span class="op">=</span> df<span class="op">.</span><span class="fu">map</span>((f<span class="op">,</span> i) <span class="kw">=&gt;</span> { <span class="kw">const</span> dup <span class="op">=</span> claves<span class="op">.</span><span class="fu">indexOf</span>(claves[i]) <span class="op">!==</span> i<span class="op">;</span> <span class="cf">return</span> <span class="vs">`&lt;tr&gt;</span><span class="sc">${</span>f<span class="op">.</span><span class="fu">map</span>((v<span class="op">,</span> j) <span class="kw">=&gt;</span> { <span class="kw">const</span> p <span class="op">=</span> <span class="fu">problemas</span>(f<span class="op">,</span> j) <span class="op">||</span> (dup <span class="op">&amp;&amp;</span> j <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">"duplicado"</span> <span class="op">:</span> <span class="kw">null</span>)<span class="op">;</span> <span class="cf">if</span> (p) n<span class="op">++;</span> <span class="cf">return</span> <span class="vs">`&lt;td</span><span class="sc">${</span>p <span class="op">?</span> <span class="st">' class="table-warning"'</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&gt;</span><span class="sc">${</span>p <span class="op">?</span> <span class="st">"⚠ "</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;code&gt;</span><span class="sc">${</span><span class="fu">esc</span>(<span class="kw">typeof</span> v <span class="op">===</span> <span class="st">"number"</span> <span class="op">?</span> v <span class="op">:</span> <span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>(v)<span class="op">.</span><span class="fu">slice</span>(<span class="dv">1</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span>))<span class="sc">}</span><span class="vs">&lt;/code&gt;</span><span class="sc">${</span>p <span class="op">?</span> <span class="vs">`&lt;span class="visually-hidden"&gt; (</span><span class="sc">${</span>p<span class="sc">}</span><span class="vs">)&lt;/span&gt;`</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/td&gt;`</span><span class="op">;</span> })<span class="op">.</span><span class="fu">join</span>(<span class="st">""</span>)<span class="sc">}</span><span class="vs">&lt;/tr&gt;`</span><span class="op">;</span> })<span class="op">.</span><span class="fu">join</span>(<span class="st">""</span>)<span class="op">;</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> codigo <span class="op">=</span> [<span class="st">'df &lt;- read.csv("datos/bibliotecas_sucio.csv", colClasses = "character")'</span><span class="op">,</span> <span class="op">...</span>ops<span class="op">.</span><span class="fu">filter</span>((_<span class="op">,</span> i) <span class="kw">=&gt;</span> marcas[i]<span class="op">.</span><span class="at">checked</span>)<span class="op">.</span><span class="fu">map</span>((o) <span class="kw">=&gt;</span> o[<span class="dv">2</span>])]<span class="op">.</span><span class="fu">join</span>(<span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)<span class="op">;</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    salida<span class="op">.</span><span class="at">innerHTML</span> <span class="op">=</span> <span class="vs">`&lt;p&gt;&lt;strong&gt;</span><span class="sc">${</span>df<span class="op">.</span><span class="at">length</span><span class="sc">}</span><span class="vs"> filas · </span><span class="sc">${</span>n<span class="sc">}</span><span class="vs"> problemas pendientes&lt;/strong&gt;</span><span class="sc">${</span>n <span class="op">===</span> <span class="dv">0</span> <span class="op">?</span> <span class="st">" · ✓ ¡Datos listos para reutilizar!"</span> <span class="op">:</span> <span class="st">""</span><span class="sc">}</span><span class="vs">&lt;/p&gt;&lt;div class="table-responsive"&gt;&lt;table class="table table-sm"&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;biblioteca&lt;/th&gt;&lt;th scope="col"&gt;fecha&lt;/th&gt;&lt;th scope="col"&gt;prestamos&lt;/th&gt;&lt;th scope="col"&gt;distrito&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;</span><span class="sc">${</span>filas<span class="sc">}</span><span class="vs">&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;&lt;p class="small mb-1"&gt;Código de R equivalente:&lt;/p&gt;&lt;pre class="sourceCode"&gt;&lt;code&gt;</span><span class="sc">${</span><span class="fu">esc</span>(codigo)<span class="sc">}</span><span class="vs">&lt;/code&gt;&lt;/pre&gt;`</span><span class="op">;</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  marcas<span class="op">.</span><span class="fu">forEach</span>((m) <span class="kw">=&gt;</span> m<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> limpiar))<span class="op">;</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>  raiz<span class="op">.</span><span class="fu">append</span>(caja<span class="op">,</span> salida)<span class="op">;</span> <span class="fu">limpiar</span>()<span class="op">;</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> raiz<span class="op">;</span></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-1" data-nodetype="expression">
 
@@ -604,6 +652,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="hazlo-tú-en-r" class="level2">
 <h2 class="anchored" data-anchor-id="hazlo-tú-en-r">Hazlo tú en R</h2>
 <p>Copia aquí el código que ha generado el laboratorio (o escríbelo tú) y ejecútalo. El fichero está en <code>datos/bibliotecas_sucio.csv</code>.</p>
+<div class="cell" data-autorun="true">
 <div>
 <div id="webr-1" class="exercise-cell">
 
@@ -612,6 +661,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGYgPC0gcmVhZC5jc3YoXCJkYXRvcy9iaWJsaW90ZWNhc19zdWNpby5jc3ZcIiwgY29sQ2xhc3NlcyA9IFwiY2hhcmFjdGVyXCIpXG5kZiJ9
 </script>
 </div>
+</div>
+<div class="salida-estatica salida-auto">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>                 biblioteca      fecha prestamos distrito
+1       Biblioteca Central  2024-03-01     1.250   Centro
+2        biblioteca central 01/03/2024      1250   centro
+3          Biblioteca Norte 2024/03/02       980    Norte
+4            Biblioteca Sur 3 mar 2024     1.020      Sur
+5           Biblioteca Este 2024-03-03       n/d     Este
+6          BIBLIOTECA OESTE 04-03-2024       875   Oeste 
+7            Biblioteca Río 2024-03-04       640   Ribera
+8            Biblioteca Rio 2024-03-04       640   Ribera
+9          Biblioteca Norte 2024-03-05     1.105    Norte
+10 Biblioteca Centro Cívico 05/03/2024       -12   Centro</code></pre>
+</div>
+</div>
+</div>
+<div class="cell">
 <div>
 <div id="webr-2" class="exercise-cell">
 
@@ -619,6 +687,18 @@ eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiZGYg
 <script type="webr-2-contents">
 eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFc2NyaWJlIGFxdcOtIHR1IGxpbXBpZXphIHkgdGVybWluYSBjb246XG5zdHIoZGYpIn0=
 </script>
+</div>
+</div>
+<div class="salida-estatica">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>'data.frame':   10 obs. of  4 variables:
+ $ biblioteca: chr  "Biblioteca Central " "biblioteca central" "Biblioteca Norte" "  Biblioteca Sur" ...
+ $ fecha     : chr  "2024-03-01" "01/03/2024" "2024/03/02" "3 mar 2024" ...
+ $ prestamos : chr  "1.250" "1250" "980" "1.020" ...
+ $ distrito  : chr  "Centro" "centro" "Norte" "Sur" ...</code></pre>
+</div>
+</div>
 </div>
 <div class="callout callout-style-simple callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -646,7 +726,7 @@ eyJhdHRyIjp7ImVkaXQiOnRydWUsImV2YWwiOnRydWV9LCJjb2RlIjoiIyBFc2NyaWJlIGFxdcOtIHR1
 eyJvcHRpb25zIjp7ImJhc2VVcmwiOiJ3ZWJyLyJ9LCJwYWNrYWdlcyI6eyJwa2dzIjpbImV2YWx1YXRlIiwia25pdHIiLCJodG1sdG9vbHMiLCJqc29ubGl0ZSJdLCJyZXBvcyI6WyJ3ZWJyLXJlcG8iXX0sInJlbmRlcl9kZiI6ImRlZmF1bHQifQ==
 </script>
 <script type="ojs-module-contents">
-eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0yIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV8yO1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItMiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzIgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici0yLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHdlYnItMi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8yID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl8yLCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtMSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl8xID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMS1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTEtY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfMSA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMSwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItcHJlbHVkZSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IndlYlJPanMgPSB7XG4gIGNvbnN0IHsgV2ViUiwgQ2hhbm5lbFR5cGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWUuV2ViUjtcbiAgY29uc3Qge1xuICAgIFdlYlJFdmFsdWF0b3IsXG4gICAgV2ViUkVudmlyb25tZW50TWFuYWdlcixcbiAgICBzZXR1cFIsXG4gICAgYjY0RGVjb2RlLFxuICAgIGNvbGxhcHNlUGF0aFxuICB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzdGF0dXNDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctc3RhdHVzXCIpO1xuICBjb25zdCBpbmRpY2F0b3JDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctaW5kaWNhdG9yXCIpO1xuICBpbmRpY2F0b3JDb250YWluZXIuY2xhc3NMaXN0LnJlbW92ZShcImQtbm9uZVwiKTtcblxuICBsZXQgc3RhdHVzVGV4dCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIilcbiAgc3RhdHVzVGV4dC5jbGFzc0xpc3QgPSBcImV4ZXJjaXNlLWxvYWRpbmctZGV0YWlsc1wiO1xuICBzdGF0dXNUZXh0ID0gc3RhdHVzQ29udGFpbmVyLmFwcGVuZENoaWxkKHN0YXR1c1RleHQpO1xuICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluaXRpYWxpc2VgO1xuXG4gIC8vIEhvaXN0IGluZGljYXRvciBvdXQgZnJvbSBmaW5hbCBzbGlkZSB3aGVuIHJ1bm5pbmcgdW5kZXIgcmV2ZWFsXG4gIGNvbnN0IHJldmVhbFN0YXR1cyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIucmV2ZWFsIC5leGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaWYgKHJldmVhbFN0YXR1cykge1xuICAgIHJldmVhbFN0YXR1cy5yZW1vdmUoKTtcbiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCA+IC5zbGlkZXNcIikuYXBwZW5kQ2hpbGQocmV2ZWFsU3RhdHVzKTtcbiAgfVxuXG4gIC8vIE1ha2UgYW55IHJldmVhbCBzbGlkZXMgd2l0aCBsaXZlIGNlbGxzIHNjcm9sbGFibGVcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChcIi5yZXZlYWwgLmV4ZXJjaXNlLWNlbGxcIikuZm9yRWFjaCgoZWwpID0+IHtcbiAgICBlbC5jbG9zZXN0KCdzZWN0aW9uLnNsaWRlJykuY2xhc3NMaXN0LmFkZChcInNjcm9sbGFibGVcIik7XG4gIH0pXG5cbiAgLy8gd2ViUiBzdXBwbGVtZW50YWwgZGF0YSBhbmQgb3B0aW9uc1xuICBjb25zdCBkYXRhQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLWRhdGFcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBkYXRhID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZGF0YUNvbnRlbnQpKTtcblxuICAvLyBbTGlicm9dIFBlcm1pdGlyIHJ1dGFzIHJlbGF0aXZhcyBwYXJhIGVsIG1vdG9yIHkgZWwgcmVwb3NpdG9yaW8gZGUgcGFxdWV0ZXNcbiAgLy8gKGF1dG9hbG9qYWRvcyBqdW50byBhbCBsaWJybyksIHJlc29sdmnDqW5kb2xhcyByZXNwZWN0byBhIGxhIHDDoWdpbmEuXG4gIGNvbnN0IGFic29sdXRpemUgPSAodSkgPT4gbmV3IFVSTCh1LCBkb2N1bWVudC5iYXNlVVJJKS5ocmVmO1xuICBpZiAoZGF0YS5vcHRpb25zLmJhc2VVcmwpIGRhdGEub3B0aW9ucy5iYXNlVXJsID0gYWJzb2x1dGl6ZShkYXRhLm9wdGlvbnMuYmFzZVVybCk7XG4gIGRhdGEucGFja2FnZXMucmVwb3MgPSBkYXRhLnBhY2thZ2VzLnJlcG9zLm1hcChhYnNvbHV0aXplKTtcblxuICAvLyBHcmFiIGxpc3Qgb2YgcmVzb3VyY2VzIHRvIGJlIGRvd25sb2FkZWRcbiAgY29uc3QgZmlsZXNDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInZmcy1maWxlXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKGI2NERlY29kZShmaWxlc0NvbnRlbnQpKTtcblxuICAvLyBJbml0aWFsaXNlIHdlYlIgYW5kIHNldHVwIGZvciBSIGNvZGUgZXZhbHVhdGlvblxuICBsZXQgd2ViUlByb21pc2UgPSAoYXN5bmMgKHdlYlIpID0+IHtcbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHdlYlJgO1xuICAgIGF3YWl0IHdlYlIuaW5pdCgpO1xuXG4gICAgLy8gSW5zdGFsbCBwcm92aWRlZCBsaXN0IG9mIHBhY2thZ2VzXG4gICAgLy8gRW5zdXJlIHdlYlIgZGVmYXVsdCByZXBvIGlzIGluY2x1ZGVkXG4gICAgaWYgKGRhdGEucGFja2FnZXMucmVwb3MubGVuZ3RoID09PSAwKSBkYXRhLnBhY2thZ2VzLnJlcG9zLnB1c2goXCJodHRwczovL3JlcG8uci13YXNtLm9yZ1wiKVxuICAgIGF3YWl0IGRhdGEucGFja2FnZXMucGtncy5tYXAoKHBrZykgPT4gKCkgPT4ge1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyBwYWNrYWdlOiAke3BrZ31gO1xuICAgICAgcmV0dXJuIHdlYlIuZXZhbFJWb2lkKGBcbiAgICAgICAgd2Vicjo6aW5zdGFsbChwa2csIHJlcG9zID0gcmVwb3MpXG4gICAgICAgIGxpYnJhcnkocGtnLCBjaGFyYWN0ZXIub25seSA9IFRSVUUpXG4gICAgICBgLCB7IGVudjoge1xuICAgICAgICBwa2c6IHBrZyxcbiAgICAgICAgcmVwb3M6IGRhdGEucGFja2FnZXMucmVwb3MsXG4gICAgICB9fSk7XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG5cbiAgICAvLyBEb3dubG9hZCBhbmQgaW5zdGFsbCByZXNvdXJjZXNcbiAgICBhd2FpdCBmaWxlcy5tYXAoKGZpbGUpID0+IGFzeW5jICgpID0+IHtcbiAgICAgIGNvbnN0IG5hbWUgPSBmaWxlLnN1YnN0cmluZyhmaWxlLmxhc3RJbmRleE9mKCcvJykgKyAxKTtcbiAgICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgcmVzb3VyY2U6ICR7bmFtZX1gO1xuICAgICAgY29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaChmaWxlKTtcbiAgICAgIGlmICghcmVzcG9uc2Uub2spIHtcbiAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBDYW4ndCBkb3dubG9hZCBcXGAke2ZpbGV9XFxgLiBFcnJvciAke3Jlc3BvbnNlLnN0YXR1c306IFwiJHtyZXNwb25zZS5zdGF0dXNUZXh0fVwiLmApO1xuICAgICAgfVxuICAgICAgY29uc3QgZGF0YSA9IGF3YWl0IHJlc3BvbnNlLmFycmF5QnVmZmVyKCk7XG5cbiAgICAgIC8vIFN0b3JlIFVSTHMgaW4gdGhlIGN3ZCB3aXRob3V0IGFueSBzdWJkaXJlY3Rvcnkgc3RydWN0dXJlXG4gICAgICBpZiAoZmlsZS5pbmNsdWRlcyhcIjovL1wiKSkge1xuICAgICAgICBmaWxlID0gbmFtZTtcbiAgICAgIH1cblxuICAgICAgLy8gQ29sbGFwc2UgaGlnaGVyIGRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGZpbGUgPSBjb2xsYXBzZVBhdGgoZmlsZSk7XG5cbiAgICAgIC8vIENyZWF0ZSBkaXJlY3RvcnkgdHJlZSwgaWdub3JpbmcgXCJkaXJlY3RvcnkgZXhpc3RzXCIgVkZTIGVycm9yc1xuICAgICAgY29uc3QgcGFydHMgPSBmaWxlLnNwbGl0KCcvJykuc2xpY2UoMCwgLTEpO1xuICAgICAgbGV0IHBhdGggPSAnJztcbiAgICAgIHdoaWxlIChwYXJ0cy5sZW5ndGggPiAwKSB7XG4gICAgICAgIHBhdGggKz0gcGFydHMuc2hpZnQoKSArICcvJztcbiAgICAgICAgY29uc3QgYW5hbHlzaXMgPSBhd2FpdCB3ZWJSLkZTLmFuYWx5emVQYXRoKHBhdGgpO1xuICAgICAgICBpZiAoIWFuYWx5c2lzLmV4aXN0cykge1xuICAgICAgICAgIHRyeSB7XG4gICAgICAgICAgICBhd2FpdCB3ZWJSLkZTLm1rZGlyKHBhdGgpO1xuICAgICAgICAgIH0gY2F0Y2ggKGUpIHtcbiAgICAgICAgICAgIHRocm93IG5ldyBFcnJvcihgRmlsZXN5c3RlbSBFcnJvcjogXCIke2UubWVzc2FnZX1cIi5gKTtcbiAgICAgICAgICB9XG4gICAgICAgIH1cbiAgICAgIH1cblxuICAgICAgLy8gV3JpdGUgdGhpcyBmaWxlIHRvIHRoZSBWRlNcbiAgICAgIHJldHVybiBhd2FpdCB3ZWJSLkZTLndyaXRlRmlsZShmaWxlLCBuZXcgVWludDhBcnJheShkYXRhKSk7XG4gICAgfSkucmVkdWNlKChjdXIsIG5leHQpID0+IGN1ci50aGVuKG5leHQpLCBQcm9taXNlLnJlc29sdmUoKSk7XG5cbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluc3RhbGxpbmcgd2ViUiBzaGltc2A7XG4gICAgYXdhaXQgd2ViUi5ldmFsUlZvaWQoYHdlYnI6OnNoaW1faW5zdGFsbCgpYCk7XG5cbiAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYFdlYlIgZW52aXJvbm1lbnQgc2V0dXBgO1xuICAgIGF3YWl0IHNldHVwUih3ZWJSLCBkYXRhKTtcblxuICAgIHN0YXR1c1RleHQucmVtb3ZlKCk7XG4gICAgaWYgKHN0YXR1c0NvbnRhaW5lci5jaGlsZHJlbi5sZW5ndGggPT0gMCkge1xuICAgICAgc3RhdHVzQ29udGFpbmVyLnBhcmVudE5vZGUucmVtb3ZlKCk7XG4gICAgfVxuICAgIHJldHVybiB3ZWJSO1xuICB9KShuZXcgV2ViUihkYXRhLm9wdGlvbnMpKTtcblxuICAvLyBLZWVwIHRyYWNrIG9mIGluaXRpYWwgT0pTIGJsb2NrIHJlbmRlclxuICBjb25zdCByZW5kZXJlZE9qcyA9IHt9O1xuXG4gIGNvbnN0IHByb2Nlc3MgPSBhc3luYyAoY29udGV4dCwgaW5wdXRzKSA9PiB7XG4gICAgY29uc3Qgd2ViUiA9IGF3YWl0IHdlYlJQcm9taXNlO1xuICAgIGNvbnN0IGV2YWx1YXRvciA9IG5ldyBXZWJSRXZhbHVhdG9yKHdlYlIsIGNvbnRleHQpXG4gICAgYXdhaXQgZXZhbHVhdG9yLnByb2Nlc3MoaW5wdXRzKTtcbiAgICByZXR1cm4gZXZhbHVhdG9yLmNvbnRhaW5lcjtcbiAgfVxuXG4gIHJldHVybiB7XG4gICAgcHJvY2VzcyxcbiAgICB3ZWJSUHJvbWlzZSxcbiAgICByZW5kZXJlZE9qcyxcbiAgfTtcbn1cbiJ9XX0=
+eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0yIiwiaW5saW5lIjpmYWxzZSwibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoie1xuICAvLyBXYWl0IGZvciBvdXRwdXQgdG8gYmUgd3JpdHRlbiB0byB0aGUgRE9NLCB0aGVuIHRyaWdnZXIgd2lkZ2V0IHJlbmRlcmluZ1xuICBhd2FpdCBfd2Vicl92YWx1ZV8yO1xuICBpZiAod2luZG93LkhUTUxXaWRnZXRzKSB7XG4gICAgd2luZG93LkhUTUxXaWRnZXRzLnN0YXRpY1JlbmRlcigpO1xuICB9XG4gIGlmICh3aW5kb3cuUGFnZWRUYWJsZURvYykge1xuICAgIHdpbmRvdy5QYWdlZFRhYmxlRG9jLmluaXRBbGwoKTtcbiAgfVxufVxuIn0seyJjZWxsTmFtZSI6IndlYnItMiIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJzb3VyY2UiOiJ2aWV3b2YgX3dlYnJfZWRpdG9yXzIgPSB7XG4gIGNvbnN0IHsgV2ViUkV4ZXJjaXNlRWRpdG9yLCBiNjREZWNvZGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWU7XG4gIGNvbnN0IHNjcmlwdENvbnRlbnQgPSBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKGBzY3JpcHRbdHlwZT1cXFwid2Vici0yLWNvbnRlbnRzXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgYmxvY2sgPSBKU09OLnBhcnNlKGI2NERlY29kZShzY3JpcHRDb250ZW50KSk7XG5cbiAgY29uc3Qgb3B0aW9ucyA9IE9iamVjdC5hc3NpZ24oeyBpZDogYHdlYnItMi1jb250ZW50c2AgfSwgYmxvY2suYXR0cik7XG4gIGNvbnN0IGVkaXRvciA9IG5ldyBXZWJSRXhlcmNpc2VFZGl0b3Iod2ViUk9qcy53ZWJSUHJvbWlzZSwgYmxvY2suY29kZSwgb3B0aW9ucyk7XG5cbiAgcmV0dXJuIGVkaXRvci5jb250YWluZXI7XG59XG5fd2Vicl92YWx1ZV8yID0gd2ViUk9qcy5wcm9jZXNzKF93ZWJyX2VkaXRvcl8yLCB7fSk7XG4ifSx7ImNlbGxOYW1lIjoid2Vici13aWRnZXQtMSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IntcbiAgLy8gV2FpdCBmb3Igb3V0cHV0IHRvIGJlIHdyaXR0ZW4gdG8gdGhlIERPTSwgdGhlbiB0cmlnZ2VyIHdpZGdldCByZW5kZXJpbmdcbiAgYXdhaXQgX3dlYnJfdmFsdWVfMTtcbiAgaWYgKHdpbmRvdy5IVE1MV2lkZ2V0cykge1xuICAgIHdpbmRvdy5IVE1MV2lkZ2V0cy5zdGF0aWNSZW5kZXIoKTtcbiAgfVxuICBpZiAod2luZG93LlBhZ2VkVGFibGVEb2MpIHtcbiAgICB3aW5kb3cuUGFnZWRUYWJsZURvYy5pbml0QWxsKCk7XG4gIH1cbn1cbiJ9LHsiY2VsbE5hbWUiOiJ3ZWJyLTEiLCJpbmxpbmUiOmZhbHNlLCJtZXRob2ROYW1lIjoiaW50ZXJwcmV0Iiwic291cmNlIjoidmlld29mIF93ZWJyX2VkaXRvcl8xID0ge1xuICBjb25zdCB7IFdlYlJFeGVyY2lzZUVkaXRvciwgYjY0RGVjb2RlIH0gPSB3aW5kb3cuX2V4ZXJjaXNlX29qc19ydW50aW1lO1xuICBjb25zdCBzY3JpcHRDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcIndlYnItMS1jb250ZW50c1xcXCJdYCkudGV4dENvbnRlbnQ7XG4gIGNvbnN0IGJsb2NrID0gSlNPTi5wYXJzZShiNjREZWNvZGUoc2NyaXB0Q29udGVudCkpO1xuXG4gIGNvbnN0IG9wdGlvbnMgPSBPYmplY3QuYXNzaWduKHsgaWQ6IGB3ZWJyLTEtY29udGVudHNgIH0sIGJsb2NrLmF0dHIpO1xuICBjb25zdCBlZGl0b3IgPSBuZXcgV2ViUkV4ZXJjaXNlRWRpdG9yKHdlYlJPanMud2ViUlByb21pc2UsIGJsb2NrLmNvZGUsIG9wdGlvbnMpO1xuXG4gIHJldHVybiBlZGl0b3IuY29udGFpbmVyO1xufVxuX3dlYnJfdmFsdWVfMSA9IHdlYlJPanMucHJvY2Vzcyhfd2Vicl9lZGl0b3JfMSwge30pO1xuIn0seyJjZWxsTmFtZSI6IndlYnItcHJlbHVkZSIsImlubGluZSI6ZmFsc2UsIm1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6IndlYlJPanMgPSB7XG4gIGNvbnN0IHsgV2ViUiwgQ2hhbm5lbFR5cGUgfSA9IHdpbmRvdy5fZXhlcmNpc2Vfb2pzX3J1bnRpbWUuV2ViUjtcbiAgY29uc3Qge1xuICAgIFdlYlJFdmFsdWF0b3IsXG4gICAgV2ViUkVudmlyb25tZW50TWFuYWdlcixcbiAgICBzZXR1cFIsXG4gICAgYjY0RGVjb2RlLFxuICAgIGNvbGxhcHNlUGF0aFxuICB9ID0gd2luZG93Ll9leGVyY2lzZV9vanNfcnVudGltZTtcblxuICBjb25zdCBzdGF0dXNDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctc3RhdHVzXCIpO1xuICBjb25zdCBpbmRpY2F0b3JDb250YWluZXIgPSBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChcImV4ZXJjaXNlLWxvYWRpbmctaW5kaWNhdG9yXCIpO1xuICBpbmRpY2F0b3JDb250YWluZXIuY2xhc3NMaXN0LnJlbW92ZShcImQtbm9uZVwiKTtcblxuICBsZXQgc3RhdHVzVGV4dCA9IGRvY3VtZW50LmNyZWF0ZUVsZW1lbnQoXCJkaXZcIilcbiAgc3RhdHVzVGV4dC5jbGFzc0xpc3QgPSBcImV4ZXJjaXNlLWxvYWRpbmctZGV0YWlsc1wiO1xuICBzdGF0dXNUZXh0ID0gc3RhdHVzQ29udGFpbmVyLmFwcGVuZENoaWxkKHN0YXR1c1RleHQpO1xuICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYEluaXRpYWxpc2VgO1xuXG4gIC8vIEhvaXN0IGluZGljYXRvciBvdXQgZnJvbSBmaW5hbCBzbGlkZSB3aGVuIHJ1bm5pbmcgdW5kZXIgcmV2ZWFsXG4gIGNvbnN0IHJldmVhbFN0YXR1cyA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoXCIucmV2ZWFsIC5leGVyY2lzZS1sb2FkaW5nLWluZGljYXRvclwiKTtcbiAgaWYgKHJldmVhbFN0YXR1cykge1xuICAgIHJldmVhbFN0YXR1cy5yZW1vdmUoKTtcbiAgICBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKFwiLnJldmVhbCA+IC5zbGlkZXNcIikuYXBwZW5kQ2hpbGQocmV2ZWFsU3RhdHVzKTtcbiAgfVxuXG4gIC8vIE1ha2UgYW55IHJldmVhbCBzbGlkZXMgd2l0aCBsaXZlIGNlbGxzIHNjcm9sbGFibGVcbiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbChcIi5yZXZlYWwgLmV4ZXJjaXNlLWNlbGxcIikuZm9yRWFjaCgoZWwpID0+IHtcbiAgICBlbC5jbG9zZXN0KCdzZWN0aW9uLnNsaWRlJykuY2xhc3NMaXN0LmFkZChcInNjcm9sbGFibGVcIik7XG4gIH0pXG5cbiAgLy8gd2ViUiBzdXBwbGVtZW50YWwgZGF0YSBhbmQgb3B0aW9uc1xuICBjb25zdCBkYXRhQ29udGVudCA9IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3IoYHNjcmlwdFt0eXBlPVxcXCJ3ZWJyLWRhdGFcXFwiXWApLnRleHRDb250ZW50O1xuICBjb25zdCBkYXRhID0gSlNPTi5wYXJzZShiNjREZWNvZGUoZGF0YUNvbnRlbnQpKTtcblxuICAvLyBbTGlicm9dIFBlcm1pdGlyIHJ1dGFzIHJlbGF0aXZhcyBwYXJhIGVsIG1vdG9yIHkgZWwgcmVwb3NpdG9yaW8gZGUgcGFxdWV0ZXNcbiAgLy8gKGF1dG9hbG9qYWRvcyBqdW50byBhbCBsaWJybyksIHJlc29sdmnDqW5kb2xhcyByZXNwZWN0byBhIGxhIHDDoWdpbmEuXG4gIGNvbnN0IGFic29sdXRpemUgPSAodSkgPT4gbmV3IFVSTCh1LCBkb2N1bWVudC5iYXNlVVJJKS5ocmVmO1xuICBpZiAoZGF0YS5vcHRpb25zLmJhc2VVcmwpIGRhdGEub3B0aW9ucy5iYXNlVXJsID0gYWJzb2x1dGl6ZShkYXRhLm9wdGlvbnMuYmFzZVVybCk7XG4gIGRhdGEucGFja2FnZXMucmVwb3MgPSBkYXRhLnBhY2thZ2VzLnJlcG9zLm1hcChhYnNvbHV0aXplKTtcblxuICAvLyBHcmFiIGxpc3Qgb2YgcmVzb3VyY2VzIHRvIGJlIGRvd25sb2FkZWRcbiAgY29uc3QgZmlsZXNDb250ZW50ID0gZG9jdW1lbnQucXVlcnlTZWxlY3Rvcihgc2NyaXB0W3R5cGU9XFxcInZmcy1maWxlXFxcIl1gKS50ZXh0Q29udGVudDtcbiAgY29uc3QgZmlsZXMgPSBKU09OLnBhcnNlKGI2NERlY29kZShmaWxlc0NvbnRlbnQpKTtcblxuICAvLyBJbml0aWFsaXNlIHdlYlIgYW5kIHNldHVwIGZvciBSIGNvZGUgZXZhbHVhdGlvblxuICBsZXQgd2ViUlByb21pc2UgPSAoYXN5bmMgKHdlYlJPcGNpb25lcykgPT4ge1xuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgUiBzZSBhY3RpdmFyw6EgY3VhbmRvIGxvIHBpZGFzYDtcbiAgICBpZiAod2luZG93Ll9saWJyb0VzcGVyYVIpIGF3YWl0IHdpbmRvdy5fbGlicm9Fc3BlcmFSO1xuICAgIGNvbnN0IHdlYlIgPSBuZXcgV2ViUih3ZWJST3BjaW9uZXMpO1xuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgRG93bmxvYWRpbmcgd2ViUmA7XG4gICAgYXdhaXQgd2ViUi5pbml0KCk7XG4gICAgZG9jdW1lbnQuYm9keS5jbGFzc0xpc3QuYWRkKFwici1hY3Rpdm9cIik7XG5cbiAgICAvLyBJbnN0YWxsIHByb3ZpZGVkIGxpc3Qgb2YgcGFja2FnZXNcbiAgICAvLyBFbnN1cmUgd2ViUiBkZWZhdWx0IHJlcG8gaXMgaW5jbHVkZWRcbiAgICBpZiAoZGF0YS5wYWNrYWdlcy5yZXBvcy5sZW5ndGggPT09IDApIGRhdGEucGFja2FnZXMucmVwb3MucHVzaChcImh0dHBzOi8vcmVwby5yLXdhc20ub3JnXCIpXG4gICAgYXdhaXQgZGF0YS5wYWNrYWdlcy5wa2dzLm1hcCgocGtnKSA9PiAoKSA9PiB7XG4gICAgICBzdGF0dXNUZXh0LnRleHRDb250ZW50ID0gYERvd25sb2FkaW5nIHBhY2thZ2U6ICR7cGtnfWA7XG4gICAgICByZXR1cm4gd2ViUi5ldmFsUlZvaWQoYFxuICAgICAgICB3ZWJyOjppbnN0YWxsKHBrZywgcmVwb3MgPSByZXBvcylcbiAgICAgICAgbGlicmFyeShwa2csIGNoYXJhY3Rlci5vbmx5ID0gVFJVRSlcbiAgICAgIGAsIHsgZW52OiB7XG4gICAgICAgIHBrZzogcGtnLFxuICAgICAgICByZXBvczogZGF0YS5wYWNrYWdlcy5yZXBvcyxcbiAgICAgIH19KTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcblxuICAgIC8vIERvd25sb2FkIGFuZCBpbnN0YWxsIHJlc291cmNlc1xuICAgIGF3YWl0IGZpbGVzLm1hcCgoZmlsZSkgPT4gYXN5bmMgKCkgPT4ge1xuICAgICAgY29uc3QgbmFtZSA9IGZpbGUuc3Vic3RyaW5nKGZpbGUubGFzdEluZGV4T2YoJy8nKSArIDEpO1xuICAgICAgc3RhdHVzVGV4dC50ZXh0Q29udGVudCA9IGBEb3dubG9hZGluZyByZXNvdXJjZTogJHtuYW1lfWA7XG4gICAgICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKGZpbGUpO1xuICAgICAgaWYgKCFyZXNwb25zZS5vaykge1xuICAgICAgICB0aHJvdyBuZXcgRXJyb3IoYENhbid0IGRvd25sb2FkIFxcYCR7ZmlsZX1cXGAuIEVycm9yICR7cmVzcG9uc2Uuc3RhdHVzfTogXCIke3Jlc3BvbnNlLnN0YXR1c1RleHR9XCIuYCk7XG4gICAgICB9XG4gICAgICBjb25zdCBkYXRhID0gYXdhaXQgcmVzcG9uc2UuYXJyYXlCdWZmZXIoKTtcblxuICAgICAgLy8gU3RvcmUgVVJMcyBpbiB0aGUgY3dkIHdpdGhvdXQgYW55IHN1YmRpcmVjdG9yeSBzdHJ1Y3R1cmVcbiAgICAgIGlmIChmaWxlLmluY2x1ZGVzKFwiOi8vXCIpKSB7XG4gICAgICAgIGZpbGUgPSBuYW1lO1xuICAgICAgfVxuXG4gICAgICAvLyBDb2xsYXBzZSBoaWdoZXIgZGlyZWN0b3J5IHN0cnVjdHVyZVxuICAgICAgZmlsZSA9IGNvbGxhcHNlUGF0aChmaWxlKTtcblxuICAgICAgLy8gQ3JlYXRlIGRpcmVjdG9yeSB0cmVlLCBpZ25vcmluZyBcImRpcmVjdG9yeSBleGlzdHNcIiBWRlMgZXJyb3JzXG4gICAgICBjb25zdCBwYXJ0cyA9IGZpbGUuc3BsaXQoJy8nKS5zbGljZSgwLCAtMSk7XG4gICAgICBsZXQgcGF0aCA9ICcnO1xuICAgICAgd2hpbGUgKHBhcnRzLmxlbmd0aCA+IDApIHtcbiAgICAgICAgcGF0aCArPSBwYXJ0cy5zaGlmdCgpICsgJy8nO1xuICAgICAgICBjb25zdCBhbmFseXNpcyA9IGF3YWl0IHdlYlIuRlMuYW5hbHl6ZVBhdGgocGF0aCk7XG4gICAgICAgIGlmICghYW5hbHlzaXMuZXhpc3RzKSB7XG4gICAgICAgICAgdHJ5IHtcbiAgICAgICAgICAgIGF3YWl0IHdlYlIuRlMubWtkaXIocGF0aCk7XG4gICAgICAgICAgfSBjYXRjaCAoZSkge1xuICAgICAgICAgICAgdGhyb3cgbmV3IEVycm9yKGBGaWxlc3lzdGVtIEVycm9yOiBcIiR7ZS5tZXNzYWdlfVwiLmApO1xuICAgICAgICAgIH1cbiAgICAgICAgfVxuICAgICAgfVxuXG4gICAgICAvLyBXcml0ZSB0aGlzIGZpbGUgdG8gdGhlIFZGU1xuICAgICAgcmV0dXJuIGF3YWl0IHdlYlIuRlMud3JpdGVGaWxlKGZpbGUsIG5ldyBVaW50OEFycmF5KGRhdGEpKTtcbiAgICB9KS5yZWR1Y2UoKGN1ciwgbmV4dCkgPT4gY3VyLnRoZW4obmV4dCksIFByb21pc2UucmVzb2x2ZSgpKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgSW5zdGFsbGluZyB3ZWJSIHNoaW1zYDtcbiAgICBhd2FpdCB3ZWJSLmV2YWxSVm9pZChgd2Vicjo6c2hpbV9pbnN0YWxsKClgKTtcblxuICAgIHN0YXR1c1RleHQudGV4dENvbnRlbnQgPSBgV2ViUiBlbnZpcm9ubWVudCBzZXR1cGA7XG4gICAgYXdhaXQgc2V0dXBSKHdlYlIsIGRhdGEpO1xuXG4gICAgc3RhdHVzVGV4dC5yZW1vdmUoKTtcbiAgICBpZiAoc3RhdHVzQ29udGFpbmVyLmNoaWxkcmVuLmxlbmd0aCA9PSAwKSB7XG4gICAgICBzdGF0dXNDb250YWluZXIucGFyZW50Tm9kZS5yZW1vdmUoKTtcbiAgICB9XG4gICAgcmV0dXJuIHdlYlI7XG4gIH0pKGRhdGEub3B0aW9ucyk7XG5cbiAgLy8gS2VlcCB0cmFjayBvZiBpbml0aWFsIE9KUyBibG9jayByZW5kZXJcbiAgY29uc3QgcmVuZGVyZWRPanMgPSB7fTtcblxuICBjb25zdCBwcm9jZXNzID0gYXN5bmMgKGNvbnRleHQsIGlucHV0cykgPT4ge1xuICAgIGNvbnN0IHdlYlIgPSBhd2FpdCB3ZWJSUHJvbWlzZTtcbiAgICBjb25zdCBldmFsdWF0b3IgPSBuZXcgV2ViUkV2YWx1YXRvcih3ZWJSLCBjb250ZXh0KVxuICAgIGF3YWl0IGV2YWx1YXRvci5wcm9jZXNzKGlucHV0cyk7XG4gICAgcmV0dXJuIGV2YWx1YXRvci5jb250YWluZXI7XG4gIH1cblxuICByZXR1cm4ge1xuICAgIHByb2Nlc3MsXG4gICAgd2ViUlByb21pc2UsXG4gICAgcmVuZGVyZWRPanMsXG4gIH07XG59XG4ifV19
 </script>
 <div id="exercise-loading-indicator" class="exercise-loading-indicator d-none d-flex align-items-center gap-2">
 <div id="exercise-loading-status" class="d-flex gap-2">
@@ -657,11 +737,69 @@ eyJjb250ZW50cyI6W3siY2VsbE5hbWUiOiJ3ZWJyLXdpZGdldC0yIiwiaW5saW5lIjpmYWxzZSwibWV0
 </div>
 </div>
 <script type="vfs-file">
-WyJkYXRvcy9yZXV0aWxpemFSLlIiLCJkYXRvcy9wcmVzdGFtb3NfYmlibGlvdGVjYXNfcHJhY3RpY2EuY3N2IiwiZGF0b3MvYmlibGlvdGVjYXNfc3VjaW8uY3N2IiwiZGF0b3MvZGF0b3Nnb2JfYmlibGlvdGVjYXMuanNvbiIsImRhdG9zL2JpYmxpb3RlY2FzX21hZHJpZF8yMDI2LTExLTI0LmNzdiJd
+WyJkYXRvcy9iaWJsaW90ZWNhc19tYWRyaWRfMjAyNi0xMS0yNC5jc3YiLCJkYXRvcy9iaWJsaW90ZWNhc19zdWNpby5jc3YiLCJkYXRvcy9wcmVzdGFtb3NfYmlibGlvdGVjYXNfcHJhY3RpY2EuY3N2IiwiZGF0b3MvZGF0b3Nnb2JfYmlibGlvdGVjYXMuanNvbiIsImRhdG9zL3JldXRpbGl6YVIuUiJd
 </script>
 </section>
 
 </main> <!-- /main -->
+<style>
+/* Ficha del tema */
+.ficha-tema{display:flex;flex-wrap:wrap;gap:.4rem .9rem;margin:.2rem 0 1.2rem;padding:.55rem .85rem;border-radius:.4rem;
+  background:rgba(127,127,127,.08);font-size:.9rem;color:var(--bs-secondary-color,#555)}
+.ficha-item{white-space:nowrap}
+.ficha-item .bi{color:var(--bs-primary);margin-right:.15rem}
+/* Ejercicios de huecos en código */
+.huecos{border:1px solid var(--bs-border-color);border-left:4px solid var(--bs-primary);border-radius:.4rem;padding:.4rem .6rem .1rem;margin:1rem 0}
+.huecos-etiqueta{font-size:.8rem;font-weight:600;letter-spacing:.02em;color:var(--bs-secondary-color);margin-bottom:.2rem}
+.huecos pre{background:transparent;border:0;margin:0;padding:.2rem 0;white-space:pre-wrap}
+.huecos input.hueco-codigo{font-family:var(--bs-font-monospace);font-size:.95em;padding:0 .25rem;border:1px dashed var(--bs-secondary-color);
+  border-radius:.25rem;background:var(--bs-body-bg);color:var(--bs-body-color)}
+.huecos input.hueco-codigo.webex-correct{border-style:solid;border-color:#198754;background:rgba(25,135,84,.12)}
+/* Modo clase: para proyectar */
+.boton-modo-clase{background:none;border:0;padding:0 .3rem;color:inherit;opacity:.8}
+.boton-modo-clase:hover,.boton-modo-clase:focus-visible{opacity:1}
+body.modo-clase{font-size:1.32rem}
+body.modo-clase #quarto-sidebar,body.modo-clase #quarto-margin-sidebar,body.modo-clase .progreso-capitulo,
+body.modo-clase .quarto-secondary-nav,body.modo-clase nav.page-navigation{display:none!important}
+body.modo-clase #quarto-content{grid-template-columns:[screen-start] 1.5em [screen-start-inset page-start page-start-inset body-start-outset body-start body-content-start] minmax(0,1fr) [body-content-end body-end body-end-outset page-end-inset page-end screen-end-inset] 1.5em [screen-end]!important}
+body.modo-clase main.content{max-width:62rem;margin:0 auto}
+body.modo-clase h1{font-size:2.6rem}
+.salir-modo-clase{position:fixed;top:.8rem;right:.8rem;z-index:2000;display:none}
+body.modo-clase .salir-modo-clase{display:inline-block}
+@media print{.ficha-tema,.boton-modo-clase{display:none}}
+</style>
+<script>
+/* Modo clase: letra grande y sin barras laterales, para proyectar en el aula.
+   Se activa con el botón de la barra lateral o con la tecla «c»; Esc lo cierra. */
+(function () {
+  var en = (document.documentElement.lang || "es").indexOf("en") === 0;
+  var T = en ? { on: "Classroom mode (large text for projecting)", off: "Exit classroom mode" }
+             : { on: "Modo clase (letra grande para proyectar)", off: "Salir del modo clase" };
+  function poner(v) {
+    document.body.classList.toggle("modo-clase", v);
+    try { sessionStorage.setItem("modo-clase", v ? "1" : "0"); } catch (e) {}
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var tools = document.querySelector(".sidebar-tools-main") || document.querySelector(".quarto-navbar-tools");
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "boton-modo-clase quarto-navigation-tool"; b.title = T.on; b.setAttribute("aria-label", T.on);
+    b.innerHTML = '<i class="bi bi-easel" aria-hidden="true"></i>';
+    b.addEventListener("click", function () { poner(true); });
+    if (tools) tools.appendChild(b);
+    var s = document.createElement("button");
+    s.type = "button"; s.className = "salir-modo-clase btn btn-sm btn-outline-secondary"; s.textContent = T.off;
+    s.addEventListener("click", function () { poner(false); });
+    document.body.appendChild(s);
+    try { if (sessionStorage.getItem("modo-clase") === "1") poner(true); } catch (e) {}
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("modo-clase")) poner(false);
+      var t = e.target.tagName;
+      if (e.key === "c" && !e.ctrlKey && !e.metaKey && !e.altKey && t !== "INPUT" && t !== "TEXTAREA" && !e.target.isContentEditable && !e.target.closest(".cm-editor"))
+        poner(!document.body.classList.contains("modo-clase"));
+    });
+  });
+})();
+</script>
 <script>
 /* Mejoras de accesibilidad del libro:
    - nombre accesible para los editores de código de quarto-live (CodeMirror),
@@ -880,50 +1018,15 @@ window._ojs.runtime.interpretFromScriptTags();
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
     if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const toggle = window.document.createElement('button');
-      toggle.type = "button";
-      toggle.setAttribute("role", "switch");
-      toggle.setAttribute("aria-checked", "false");
-      toggle.classList.add('top-right');
-      toggle.classList.add('quarto-color-scheme-toggle');
-      toggle.setAttribute("aria-label", "Alternar modo oscuro");
-      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
       const i = window.document.createElement("i");
       i.classList.add('bi');
-      toggle.appendChild(i);
-      // Put the toggle in a landmark of its own, so that landmark navigation
-      // can reach it.
-      //
-      // The container is always a fresh direct child of body, and the toggle is
-      // never moved into page furniture that the theme or the author controls.
-      // The toggle is positioned against the page, so any ancestor that
-      // establishes a containing block captures it: a positioned element or a
-      // grid for position: absolute, and transform, filter, will-change or
-      // contain for position: fixed. A direct child of body has none of these
-      // to inherit, and the shift when one appears is silent and visual.
-      //
-      // ARIA says a document should have at most one banner, and axe reports a
-      // duplicate whether or not the banners carry distinct labels. So use a
-      // header when the page has no banner yet, and a named region otherwise.
-      //
-      // A header is a banner wherever it sits, unless it is inside sectioning
-      // content, so this cannot just look at the children of body: a custom
-      // page layout wraps the title block header in a plain div. An explicit
-      // role="banner" always counts.
-      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
-      const hasBanner = Array.from(
-        window.document.querySelectorAll('header:not([role]), [role="banner"]')
-      ).some(function(el) {
-        return el.hasAttribute("role") || el.closest(sectioning) === null;
-      });
-      const container = window.document.createElement(hasBanner ? "div" : "header");
-      if (hasBanner) {
-        container.setAttribute("role", "region");
-        container.setAttribute("aria-label", "Alternar modo oscuro");
-      }
-      container.classList.add('quarto-color-scheme-toggle-container');
-      container.appendChild(toggle);
-      window.document.body.appendChild(container);
+      a.appendChild(i);
+      window.document.body.appendChild(a);
     }
     setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
@@ -998,30 +1101,11 @@ window._ojs.runtime.interpretFromScriptTags();
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/pablosancheznunez\.com\/reutilizacion-datos\/");
-      const newWindowLabel = "(opens in a new tab)";
-      const newWindowNoteId = "quarto-ext-newwindow-label";
-      // Links reference one hidden label through aria-describedby, so the
-      // announcement never changes their accessible name.
-      var describeNewWindow = (link) => {
-        if (!window.document.getElementById(newWindowNoteId)) {
-          var newWindowNote = window.document.createElement("span");
-          newWindowNote.id = newWindowNoteId;
-          newWindowNote.hidden = true;
-          newWindowNote.textContent = newWindowLabel;
-          window.document.body.appendChild(newWindowNote);
-        }
-        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
-        if (!describedBy.includes(newWindowNoteId)) {
-          describedBy.push(newWindowNoteId);
-          link.setAttribute("aria-describedby", describedBy.join(" "));
-        }
-      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-      window.quartoDecorateExternalLinks = function (root) {
-     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1035,70 +1119,8 @@ window._ojs.runtime.interpretFromScriptTags();
             if (link.getAttribute("rel") === null) {
               link.setAttribute("rel", "noopener");
             }
-            describeNewWindow(link);
-          if (!link.classList.contains('no-external-icon')) {
-          }
         }
       }
-      };
-      window.quartoDecorateExternalLinks(window.document);
-    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
-    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
-    const hideOnEscAndFocusOut = {
-      name: 'hideOnEscAndFocusOut',
-      defaultValue: true,
-      fn(instance) {
-        const dismiss = () => {
-          // A show scheduled by the trigger delay would otherwise reopen it
-          instance.clearDelayTimeouts();
-          instance.hide();
-        };
-        const onKeyDown = (event) => {
-          if (event.key !== 'Escape') {
-            return;
-          }
-          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
-          // except an open reveal.js slide menu, which Esc should close too.
-          // The menu handles keys only when its keyboard option is on.
-          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
-            window.Reveal.getConfig().menu?.keyboard !== false;
-          if (!menuHandlesEsc) {
-            event.stopPropagation();
-          }
-          if (instance.popper.contains(window.document.activeElement)) {
-            // Disabled while refocusing so the focus trigger does not reopen it
-            instance.disable();
-            instance.reference.focus();
-            instance.enable();
-          }
-          dismiss();
-        };
-        const onFocusOut = (event) => {
-          const target = event.relatedTarget;
-          if (target && !instance.reference.contains(target) &&
-              !instance.popper.contains(target)) {
-            dismiss();
-          }
-        };
-        // On the trigger too: a click trigger (code-annotations: select) has no
-        // blur handling. Attached for the instance's lifetime so leaving the
-        // trigger also cancels a show still pending on the trigger delay.
-        instance.reference.addEventListener('focusout', onFocusOut);
-        return {
-          onShow() {
-            window.document.addEventListener('keydown', onKeyDown, true);
-            instance.popper.addEventListener('focusout', onFocusOut);
-          },
-          onHide() {
-            window.document.removeEventListener('keydown', onKeyDown, true);
-            instance.popper.removeEventListener('focusout', onFocusOut);
-          },
-          onDestroy() {
-            instance.reference.removeEventListener('focusout', onFocusOut);
-          },
-        };
-      },
-    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1112,7 +1134,6 @@ window._ojs.runtime.interpretFromScriptTags();
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
-        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1275,54 +1296,44 @@ window._ojs.runtime.interpretFromScriptTags();
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          // Each band is positioned against its own containing block, which is
-          // not the offsetParent of the lines, so place it from client rects.
-          const placeBand = (band, firstEl, lastEl, codeBlock) => {
-            const container = band.offsetParent;
-            if (container === null) {
-              return;
-            }
-            const containerRect = container.getBoundingClientRect();
-            // Reveal.js scales slides with a transform, so convert client
-            // pixels back to the CSS pixels of the container.
-            const scale = containerRect.height / container.offsetHeight || 1;
-            const firstRect = firstEl.getBoundingClientRect();
-            const lastRect = lastEl.getBoundingClientRect();
-            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
-            const height = (lastRect.bottom - firstRect.top) / scale;
-            band.style.top = top - 2 + "px";
-            band.style.height = height + 4 + "px";
-            if (codeBlock) {
-              // Without the copy button wrapper, the containing block is wider
-              // than the code block, so span the code block explicitly.
-              const blockRect = codeBlock.getBoundingClientRect();
-              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
-              band.style.width = blockRect.width / scale + "px";
-            }
-          };
+          let top = null;
+          let height = null;
+          let parent = null;
           if (lineIds.length > 0) {
-            const el = window.document.getElementById(lineIds[0]);
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const parent = el.parentElement.parentElement;
-            // cook up a div (if necessary) and position it
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
             }
-            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
             }
-            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1421,18 +1432,15 @@ window._ojs.runtime.interpretFromScriptTags();
     }
   });
   </script>
-  <script type="application/javascript">
-  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
-  </script>
-<nav class="page-navigation" aria-label="Página">
+<nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./06-caso-practico.html" class="pagination-link" aria-label="Caso práctico: las bibliotecas públicas municipales de Madrid">
         <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Caso práctico: las bibliotecas públicas municipales de Madrid</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./90-chuleta-r.html" class="pagination-link" aria-label="Chuleta de R">
-        <span class="nav-page-text"><span class="chapter-title">Chuleta de R</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./95-explorador.html" class="pagination-link" aria-label="Explorador de datos sin programar">
+        <span class="nav-page-text"><span class="chapter-title">Explorador de datos sin programar</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1444,7 +1452,7 @@ window._ojs.runtime.interpretFromScriptTags();
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    </div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/pablosancheznunez/reutilizacion-datos/edit/main/94-laboratorio-limpieza.qmd" class="toc-action"><i class="bi bi-github"></i>Editar esta página</a></li><li><a href="https://github.com/pablosancheznunez/reutilizacion-datos/issues/new" class="toc-action"><i class="bi empty"></i>Informar sobre problema</a></li><li><a href="https://github.com/pablosancheznunez/reutilizacion-datos/blob/main/94-laboratorio-limpieza.qmd" class="toc-action"><i class="bi empty"></i>Ver el código</a></li></ul></div></div>
     <div class="nav-footer-right">
 <p>Universidad Carlos III de Madrid · Hecho con <a href="https://quarto.org">Quarto</a> y <a href="https://docs.r-wasm.org/webr/latest/">webR</a></p>
 </div>
