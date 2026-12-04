@@ -25,7 +25,7 @@ concurrency:
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     env:
       LANG: C.UTF-8
       LIBROS: >-
@@ -33,6 +33,14 @@ jobs:
         prototipos-alta-fidelidad
         competencias-informacion
         reutilizacion-datos
+        digital-skills-information
+        ciencia-de-la-ciencia
+        estadistica-investigacion
+        programacion-investigacion
+        retorica-oratoria
+        estrategia-liderazgo
+        inteligencia-emocional
+        scientific-english
     steps:
       - uses: actions/checkout@v4
 

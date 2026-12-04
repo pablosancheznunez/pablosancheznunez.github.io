@@ -142,7 +142,7 @@
     "href": "01-flujo.html#ejercicios-graduados",
     "title": "Capítulo 1. Un flujo de trabajo reproducible",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. ¿Qué mensaje de commit es mejor: «cambios» o «Excluye cuestionarios incompletos antes del análisis»?\n\nVer solución\nEl segundo: explica qué cambia y por qué, y permite encontrar el cambio más tarde en el historial.\n\nAvanzado. Aplica el plan de rescate a un proyecto tuyo y documenta en el README los pasos para reproducirlo.\n\nVer solución\nEl README debe indicar requisitos, cómo instalar el entorno, el orden de ejecución, qué produce cada script y la licencia de los datos y del código.",
+    "text": "Ejercicios graduados\nBásico. ¿Qué mensaje de commit es mejor: «cambios» o «Excluye cuestionarios incompletos antes del análisis»?\n\nVer solución\nEl segundo: explica qué cambia y por qué, y permite encontrar el cambio más tarde en el historial.\n\nIntermedio. Escribe las líneas de un .gitignore para un proyecto que no debe versionar los datos personales en datos/brutos/, los ficheros temporales de R (.Rhistory) ni el entorno virtual de Python (.venv/).\n\nVer solución\ndatos/brutos/, .Rhistory y .venv/, una por línea. Añade también lo que se puede regenerar (por ejemplo _book/ o __pycache__/) y documenta en el README de dónde se obtienen los datos brutos.\n\nAvanzado. Aplica el plan de rescate a un proyecto tuyo y documenta en el README los pasos para reproducirlo.\n\nVer solución\nEl README debe indicar requisitos, cómo instalar el entorno, el orden de ejecución, qué produce cada script y la licencia de los datos y del código.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Capítulo 1. Un flujo de trabajo reproducible</span>"
@@ -252,7 +252,7 @@
     "href": "02-python.html#ejercicios-graduados",
     "title": "Capítulo 2. Python para investigar",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. ¿Qué devuelve [c * 2 for c in [1, 2, 3] if c &gt; 1]?\n\nVer solución\n[4, 6]: filtra los elementos mayores que 1 y los multiplica por 2.\n\nAvanzado. Escribe una función que reciba un DataFrame de publicaciones y devuelva, por año, el número de artículos, la mediana de citas y el porcentaje en acceso abierto.\n\nVer solución\nPuede usarse groupby('anio').agg(n=('id', 'count'), mediana=('citas', 'median'), oa=('oa', 'mean')) y multiplicar oa por 100. Conviene documentarla y probarla con un DataFrame pequeño.",
+    "text": "Ejercicios graduados\nBásico. ¿Qué devuelve [c * 2 for c in [1, 2, 3] if c &gt; 1]?\n\nVer solución\n[4, 6]: filtra los elementos mayores que 1 y los multiplica por 2.\n\nIntermedio. ¿Qué devuelve {c: len(c) for c in ['R', 'Python', 'SQL']}?\n\nVer solución\nUn diccionario con cada palabra y su longitud: {'R': 1, 'Python': 6, 'SQL': 3}. Es una comprensión de diccionario, el equivalente a las comprensiones de listas.\n\nAvanzado. Escribe una función que reciba un DataFrame de publicaciones y devuelva, por año, el número de artículos, la mediana de citas y el porcentaje en acceso abierto.\n\nVer solución\nPuede usarse groupby('anio').agg(n=('id', 'count'), mediana=('citas', 'median'), oa=('oa', 'mean')) y multiplicar oa por 100. Conviene documentarla y probarla con un DataFrame pequeño.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Capítulo 2. Python para investigar</span>"
@@ -395,7 +395,7 @@
     "href": "03-etl.html#ejercicios-graduados",
     "title": "Capítulo 3. ETL: extraer, transformar y cargar",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. ¿Por qué conviene marcar los años «s.f.» como ausentes en lugar de borrar esas filas?\n\nVer solución\nPorque el resto de la información del registro sigue siendo útil para otros análisis; borrar filas reduce la muestra y puede introducir sesgos. Los análisis por año excluirán los ausentes de forma explícita.\n\nAvanzado. Añade a tu ETL una función de validación que falle con un mensaje claro si algún año está fuera de rango o hay DOI duplicados.\n\nVer solución\nEn Python, con assert o lanzando ValueError con un mensaje; en R, con stopifnot() o stop(). La validación debe ejecutarse siempre al final del proceso.",
+    "text": "Ejercicios graduados\nBásico. ¿Por qué conviene marcar los años «s.f.» como ausentes en lugar de borrar esas filas?\n\nVer solución\nPorque el resto de la información del registro sigue siendo útil para otros análisis; borrar filas reduce la muestra y puede introducir sesgos. Los análisis por año excluirán los ausentes de forma explícita.\n\nIntermedio. Normaliza a mano este DOI siguiendo las reglas del capítulo: DOI: 10.5555/DEMO.2024.003.\n\nVer solución\n10.5555/demo.2024.003: sin el prefijo «DOI:», sin espacios y en minúsculas (los DOI no distinguen mayúsculas). Así coincidirá con el mismo DOI escrito de otras formas al eliminar duplicados.\n\nAvanzado. Añade a tu ETL una función de validación que falle con un mensaje claro si algún año está fuera de rango o hay DOI duplicados.\n\nVer solución\nEn Python, con assert o lanzando ValueError con un mensaje; en R, con stopifnot() o stop(). La validación debe ejecutarse siempre al final del proceso.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Capítulo 3. ETL: extraer, transformar y cargar</span>"
@@ -527,7 +527,7 @@
     "href": "04-api.html#ejercicios-graduados",
     "title": "Capítulo 4. Consumir API académicas",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. ¿Por qué se guarda cada página en disco y no solo el resultado final?\n\nVer solución\nPara poder reanudar la descarga si falla a mitad, no repetir peticiones y conservar los datos brutos tal como llegaron.\n\nAvanzado. Escribe la función de descarga con cursor en R con httr2, guardando cada página y registrando el número total de resultados.\n\nVer solución\nUsa un bucle while con req_url_query(cursor = cursor), resp_body_json(), jsonlite::write_json() para cada página y Sys.sleep() entre peticiones; termina cuando next_cursor sea NULL.",
+    "text": "Ejercicios graduados\nBásico. ¿Por qué se guarda cada página en disco y no solo el resultado final?\n\nVer solución\nPara poder reanudar la descarga si falla a mitad, no repetir peticiones y conservar los datos brutos tal como llegaron.\n\nIntermedio. ¿Qué código de estado HTTP indica que has superado el límite de peticiones de una API, y qué debe hacer tu código?\n\nVer solución\nEl 429 (Too Many Requests). El código debe esperar (si la respuesta trae la cabecera Retry-After, el tiempo que indique) y reintentar, con esperas crecientes si se repite, en lugar de fallar o seguir enviando peticiones.\n\nAvanzado. Escribe la función de descarga con cursor en R con httr2, guardando cada página y registrando el número total de resultados.\n\nVer solución\nUsa un bucle while con req_url_query(cursor = cursor), resp_body_json(), jsonlite::write_json() para cada página y Sys.sleep() entre peticiones; termina cuando next_cursor sea NULL.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Capítulo 4. Consumir API académicas</span>"
@@ -659,7 +659,7 @@
     "href": "05-paquetes.html#ejercicios-graduados",
     "title": "Capítulo 5. Crear paquetes de R y de Python",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. ¿En qué archivo se declara que el paquete depende de jsonlite?\n\nVer solución\nEn DESCRIPTION, en el campo Imports (lo añade usethis::use_package()).\n\nAvanzado. Añade una viñeta (usethis::use_vignette()) a tu paquete con un ejemplo completo de uso sobre datos reales.\n\nVer solución\nLa viñeta debe ejecutarse durante check(), usar datos pequeños incluidos en el paquete o descargables con caché, y mostrar el flujo completo de principio a fin.",
+    "text": "Ejercicios graduados\nBásico. ¿En qué archivo se declara que el paquete depende de jsonlite?\n\nVer solución\nEn DESCRIPTION, en el campo Imports (lo añade usethis::use_package()).\n\nIntermedio. Tu paquete está en la versión 1.4.2. ¿Qué versión publicas si añades una función nueva sin romper las existentes? ¿Y si cambias el nombre de un argumento?\n\nVer solución\n1.5.0 al añadir una función compatible (sube el MINOR y el PATCH vuelve a 0). 2.0.0 si cambias el nombre de un argumento, porque el código de quien lo usa podría dejar de funcionar (sube el MAJOR).\n\nAvanzado. Añade una viñeta (usethis::use_vignette()) a tu paquete con un ejemplo completo de uso sobre datos reales.\n\nVer solución\nLa viñeta debe ejecutarse durante check(), usar datos pequeños incluidos en el paquete o descargables con caché, y mostrar el flujo completo de principio a fin.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Capítulo 5. Crear paquetes de R y de Python</span>"
@@ -813,7 +813,7 @@
     "href": "06-mcp.html#ejercicios-graduados",
     "title": "Capítulo 6. Servidores MCP: conectar tus herramientas con la IA",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. ¿Qué tipo de capacidad MCP sería «plantilla para revisar el formato APA de una referencia»?\n\nVer solución\nUna plantilla (prompt): una instrucción predefinida que la persona elige usar.\n\nAvanzado. Implementa en Python con FastMCP las dos herramientas de solo lectura de la tabla y pruébalas con el MCP Inspector.\n\nVer solución\nCada herramienta debe tener anotaciones de tipo, docstring clara, manejo de errores (DOI inexistente, sin conexión) y devolver datos estructurados; el análisis de riesgos va en el README.",
+    "text": "Ejercicios graduados\nBásico. ¿Qué tipo de capacidad MCP sería «plantilla para revisar el formato APA de una referencia»?\n\nVer solución\nUna plantilla (prompt): una instrucción predefinida que la persona elige usar.\n\nIntermedio. ¿Qué diferencia una herramienta (tool) de un recurso (resource) en un servidor MCP?\n\nVer solución\nUna herramienta es una función que el modelo puede pedir ejecutar (por ejemplo, buscar en una API); un recurso ofrece datos o contexto para leer (por ejemplo, el contenido de un fichero). Las herramientas que modifican cosas necesitan más precauciones que las de solo lectura.\n\nAvanzado. Implementa en Python con FastMCP las dos herramientas de solo lectura de la tabla y pruébalas con el MCP Inspector.\n\nVer solución\nCada herramienta debe tener anotaciones de tipo, docstring clara, manejo de errores (DOI inexistente, sin conexión) y devolver datos estructurados; el análisis de riesgos va en el README.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Capítulo 6. Servidores MCP: conectar tus herramientas con la IA</span>"
@@ -850,6 +850,281 @@
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Capítulo 6. Servidores MCP: conectar tus herramientas con la IA</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html",
+    "href": "07-visualizacion.html",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "",
+    "text": "Lectura obligatoria",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#lectura-obligatoria",
+    "href": "07-visualizacion.html#lectura-obligatoria",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "",
+    "text": "Rougier, N. P.; Droettboom, M.; Bourne, P. E. (2014). Ten simple rules for better figures. PLOS Computational Biology, 10(9), e1003833.\n\n\nLecturas complementarias\n\nWeissgerber et al. (2015) — Por qué los gráficos de barras de medias ocultan los datos, y qué usar en su lugar.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#primero-la-pregunta-después-el-gráfico",
+    "href": "07-visualizacion.html#primero-la-pregunta-después-el-gráfico",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "1. Primero la pregunta, después el gráfico",
+    "text": "1. Primero la pregunta, después el gráfico\nUn gráfico es una respuesta visual a una pregunta. Antes de abrir R o Python, escribe la pregunta en una frase: el tipo de gráfico se deduce de ella.\n\n\n\nTabla 1: De la pregunta al gráfico\n\n\n\n\n\nPregunta\nDatos\nGráfico recomendado\n\n\n\n\n¿Cómo ha cambiado X a lo largo del tiempo?\nUna variable numérica y el tiempo\nLíneas\n\n\n¿Qué categoría es mayor?\nUna variable numérica por categoría\nBarras horizontales ordenadas, o puntos\n\n\n¿Cómo se distribuyen los valores?\nUna variable numérica\nHistograma o gráfico de densidad\n\n\n¿Difieren los grupos?\nUna variable numérica por grupo\nPuntos individuales con la media o la mediana, cajas\n\n\n¿Se relacionan dos variables?\nDos variables numéricas\nDispersión\n\n\n¿Cambia la relación entre grupos?\nLo anterior por grupo\nPequeños múltiplos (un panel por grupo)\n\n\n\n\n\n\nLas personas comparamos con más precisión posiciones sobre un eje común que longitudes, y longitudes mejor que ángulos, áreas o colores. Por eso los gráficos de puntos y de barras suelen funcionar mejor que los circulares para comparar cantidades.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#gráficos-honestos",
+    "href": "07-visualizacion.html#gráficos-honestos",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "2. Gráficos honestos",
+    "text": "2. Gráficos honestos\nWeissgerber et al. (2015) revisaron artículos de fisiología y encontraron que la mayoría presentaba datos continuos con gráficos de barras de medias, que ocultan cuántos datos hay, cómo se distribuyen y si hay valores extremos. Con muestras pequeñas, muestra cada punto.\nOtros errores frecuentes:\n\nEje truncado en gráficos de barras: la longitud de la barra representa la cantidad; si el eje no empieza en cero, la diferencia parece mayor (pruébalo en el laboratorio).\nDos ejes verticales con escalas distintas: permiten sugerir cualquier relación.\nColores que no se distinguen con daltonismo o al imprimir en gris: usa paletas accesibles (por ejemplo, viridis u Okabe-Ito) y no codifiques información solo con el color.\nEfectos 3D y sombras: distorsionan las proporciones y no añaden información.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#lab-p7-eje",
+    "href": "07-visualizacion.html#lab-p7-eje",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "Laboratorio: el eje que exagera",
+    "text": "Laboratorio: el eje que exagera\n\n\nLaboratorio · se ejecuta en tu navegador\n\nDos grupos con medias de 72 y 75. Mueve el inicio del eje vertical y mira cuánto parece crecer la diferencia.\n\nrango = window.Lab.rango\nviewof y0 = rango(\"El eje empieza en\", [0, 70], {step: 1, value: 0})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const a = 72, b = 75, H = 180, top = 80, alto = v =&gt; (v - y0) / (top - y0) * H;\n  const factor = (b - y0) / (a - y0);\n  const d = html`&lt;div role=\"status\"&gt;&lt;/div&gt;`;\n  d.innerHTML = `&lt;svg viewBox=\"0 0 320 230\" width=\"100%\" style=\"max-width:340px\" role=\"img\" aria-label=\"Barras de 72 y 75 con el eje empezando en ${y0}\"&gt;\n    &lt;line x1=\"50\" x2=\"300\" y1=\"200\" y2=\"200\" stroke=\"currentColor\" stroke-opacity=\".5\"/&gt;&lt;line x1=\"50\" x2=\"50\" y1=\"20\" y2=\"200\" stroke=\"currentColor\" stroke-opacity=\".5\"/&gt;\n    &lt;text x=\"44\" y=\"204\" font-size=\"11\" text-anchor=\"end\" fill=\"currentColor\"&gt;${y0}&lt;/text&gt;&lt;text x=\"44\" y=\"24\" font-size=\"11\" text-anchor=\"end\" fill=\"currentColor\"&gt;${top}&lt;/text&gt;\n    &lt;rect x=\"90\" y=\"${200 - alto(a)}\" width=\"70\" height=\"${alto(a)}\" fill=\"#8a8984\"/&gt;&lt;rect x=\"190\" y=\"${200 - alto(b)}\" width=\"70\" height=\"${alto(b)}\" fill=\"#2a78d6\"/&gt;\n    &lt;text x=\"125\" y=\"220\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\"&gt;Grupo A (72)&lt;/text&gt;&lt;text x=\"225\" y=\"220\" font-size=\"12\" text-anchor=\"middle\" fill=\"currentColor\"&gt;Grupo B (75)&lt;/text&gt;&lt;/svg&gt;\n    &lt;p&gt;La barra B parece &lt;strong&gt;${factor.toFixed(1).replace(\".\", \",\")} veces&lt;/strong&gt; más alta que la A; la diferencia real es del &lt;strong&gt;4 %&lt;/strong&gt;.&lt;/p&gt;\n    &lt;p class=\"${y0 === 0 ? \"lab-bien\" : \"lab-mal\"}\" style=\"font-weight:600\"&gt;${y0 === 0 ? \"Eje en cero: las longitudes son proporcionales a los valores.\" : \"Eje truncado: en un gráfico de barras, exagera la diferencia. Si necesitas ver diferencias pequeñas, usa puntos o líneas, que no codifican la cantidad con la longitud.\"}&lt;/p&gt;`;\n  return d;\n}",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#gráficos-con-r",
+    "href": "07-visualizacion.html#gráficos-con-r",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "3. Gráficos con R",
+    "text": "3. Gráficos con R\nR base dibuja gráficos legibles con pocas líneas. La clave es ordenar las categorías, poner títulos que digan lo que muestra el gráfico y etiquetar los ejes con unidades.\n\n\n\n\n\n\n\nEjercicio 7.1 · Medias por año (R)\nCalcula la media de citas por año con tapply() para después dibujarla.\n\n\n\n\n\n\n\n\nEl tercer argumento de tapply() es la función que se aplica a cada grupo: mean.\n\n\nmedias &lt;- tapply(p$citas, p$anio, mean)\nround(medias, 1)\nAhora puedes dibujarla con plot(names(medias), medias, type = \"b\"). Recuerda que los artículos recientes han tenido menos tiempo para ser citados.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#gráficos-con-python-matplotlib",
+    "href": "07-visualizacion.html#gráficos-con-python-matplotlib",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "4. Gráficos con Python (matplotlib)",
+    "text": "4. Gráficos con Python (matplotlib)\nEn matplotlib se trabaja con una figura (fig) y uno o varios ejes (ax). Cada elemento del gráfico se ajusta con un método del eje.\n\n\n\n\n\n\nFíjate en que el gráfico muestra cada artículo y, encima, la mediana: es la recomendación de Weissgerber et al. (2015) aplicada a nuestros datos.\n\nEjercicio 7.2 · Etiquetar el eje (Python)\nAl gráfico anterior le falta la etiqueta del eje horizontal. Complétala con el método adecuado.\n\n\n\n\n\n\n\nLos métodos que fijan etiquetas de ejes se llaman set_xlabel y set_ylabel.\n\n\nimport matplotlib.pyplot as plt\nfig, ax = plt.subplots()\nax.plot([2019, 2020, 2021], [12, 15, 14])\nax.set_xlabel(\"Año de publicación\")\nax.get_xlabel()",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#exportar-para-publicar",
+    "href": "07-visualizacion.html#exportar-para-publicar",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "5. Exportar para publicar",
+    "text": "5. Exportar para publicar\n\nFormato vectorial (PDF, SVG) para gráficos de líneas y barras: se amplían sin perder calidad. PNG a 300 ppp para imágenes con muchos puntos.\nTamaño final: diseña el gráfico al tamaño con que se imprimirá (por ejemplo, 8 cm de ancho para una columna) y comprueba que el texto se lee.\nCódigo y datos con la figura: guarda el script que la genera; si cambian los datos, se regenera sola (capítulo 1).\n\n# R\npdf(\"figuras/citas_por_revista.pdf\", width = 3.5, height = 3)   # pulgadas\n# ... el gráfico ...\ndev.off()\n# Python\nfig.savefig(\"figuras/citas_por_anio.svg\", bbox_inches=\"tight\")",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#caso-práctico-resuelto",
+    "href": "07-visualizacion.html#caso-práctico-resuelto",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "Caso práctico resuelto",
+    "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaDe un gráfico de barras de medias a uno que muestra los datos\n\n\n\nUn artículo compara las citas de artículos en abierto y cerrados con un gráfico de barras de medias con barras de error: 18 frente a 12 citas.\n\nProblema: no se ve cuántos artículos hay ni que tres artículos en abierto con más de 100 citas elevan la media.\nCambio: un gráfico de puntos con todos los artículos de cada grupo (con algo de desplazamiento horizontal para que no se solapen) y la mediana marcada con una línea.\nResultado: las medianas (9 y 8) son casi iguales; la diferencia de medias se debía a unos pocos artículos muy citados. La conclusión del artículo cambia.\nLección: con datos asimétricos y muestras pequeñas, muestra los datos y elige el resumen adecuado (capítulo 2 del libro Estadística para la investigación).",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#ejercicios-graduados",
+    "href": "07-visualizacion.html#ejercicios-graduados",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "Ejercicios graduados",
+    "text": "Ejercicios graduados\nBásico. ¿Qué gráfico usarías para mostrar cómo ha evolucionado el porcentaje de artículos en abierto entre 2015 y 2025?\n\nVer solución\nUn gráfico de líneas, con el tiempo en el eje horizontal y el porcentaje en el vertical (de 0 a 100 si las diferencias no son mínimas).\n\nIntermedio. Dibuja con R o con Python la distribución de citas de publicaciones.csv con un histograma. ¿Es simétrica?\n\nVer solución\nhist(p$citas) en R o ax.hist(p[\"citas\"]) en Python. La distribución es asimétrica a la derecha: muchos artículos con pocas citas y unos pocos con muchas, como es habitual.\n\nAvanzado. Toma una figura de un artículo tuyo y rehazla aplicando las diez reglas de Rougier et al. (2014). Compara las dos versiones.\n\nVer solución\nRevisa sobre todo: el mensaje (¿el título lo dice?), el público, los colores accesibles, la tinta superflua y que el texto se lea al tamaño final.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#actividades",
+    "href": "07-visualizacion.html#actividades",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "Actividades",
+    "text": "Actividades\nEsta actividad necesita JavaScript.\nEsta actividad necesita JavaScript.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#reto-p7",
+    "href": "07-visualizacion.html#reto-p7",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "Reto evaluable",
+    "text": "Reto evaluable\n\n\n\n\n\n\nImportanteReto del capítulo 7 · Tres figuras reproducibles\n\n\n\n\nCon tus datos o con publicaciones.csv, formula tres preguntas distintas.\nPara cada una, dibuja el gráfico adecuado con R o Python, con un título que enuncie la conclusión.\nGuarda el código que genera cada figura y expórtala en un formato adecuado para publicar.\nExplica qué error de los del apartado 2 has evitado en cada una.\n\nEntrega: con la plantilla de entrega. Este reto no tiene solución en el libro.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "07-visualizacion.html#autoevaluación",
+    "href": "07-visualizacion.html#autoevaluación",
+    "title": "Capítulo 7. Visualización de datos para la investigación",
+    "section": "Autoevaluación",
+    "text": "Autoevaluación\nResponde a todas las preguntas y pulsa Mostrar respuestas. No cuenta para la nota.\n\n\nAntes de elegir un gráfico conviene escribir la  que responde\nLas personas comparan con más precisión ángulosáreasposiciones sobre un eje común\nEn un gráfico de barras, el eje vertical debería empezar en cero. VERDADEROFALSO\nCon muestras pequeñas, Weissgerber et al. (2015) recomiendan mostrar solo la mediacada puntoun gráfico circular\nEn matplotlib, la etiqueta del eje horizontal se fija con \nPara gráficos de líneas que se van a imprimir, un formato vectorial como PDF o SVG es adecuado. VERDADEROFALSO\nCodificar información solo con el color es una buena práctica. VERDADEROFALSO\n¿Qué gráfico es más adecuado para ver si cambia la relación entre dos variables según el grupo?\n\n Un gráfico circular por grupo Pequeños múltiplos: un gráfico de dispersión por grupo con los mismos ejes Un gráfico de barras de medias\n\n\nVer explicaciones\n\nEl tipo de gráfico se deduce de la pregunta.\nPor eso los puntos y las barras funcionan mejor que los sectores.\nLa longitud representa la cantidad.\nLas barras de medias ocultan la distribución.\nY set_ylabel para el vertical.\nSe amplían sin perder calidad.\nMuchas personas no distinguen algunos colores, y al imprimir en gris se pierden.\nLos mismos ejes permiten comparar paneles.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nRougier, N. P., Droettboom, M., y Bourne, P. E. (2014). Ten simple rules for better figures. PLOS Computational Biology, 10(9), e1003833. https://doi.org/10.1371/journal.pcbi.1003833\n\n\nWeissgerber, T. L., Milic, N. M., Winham, S. J., y Garovic, V. D. (2015). Beyond bar and line graphs: Time for a new data presentation paradigm. PLOS Biology, 13(4), e1002128. https://doi.org/10.1371/journal.pbio.1002128",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Visualización de datos para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html",
+    "href": "08-sql.html",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "",
+    "text": "Lectura obligatoria",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#lectura-obligatoria",
+    "href": "08-sql.html#lectura-obligatoria",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "",
+    "text": "Wickham, H. (2014). Tidy data. Journal of Statistical Software, 59(10), 1-23.\n\n\nLecturas complementarias\n\nBroman y Woo (2018) — Doce consejos para organizar datos en hojas de cálculo sin arrepentirse después.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#datos-ordenados-y-tablas-relacionadas",
+    "href": "08-sql.html#datos-ordenados-y-tablas-relacionadas",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "1. Datos ordenados y tablas relacionadas",
+    "text": "1. Datos ordenados y tablas relacionadas\nWickham (2014) llamó datos ordenados (tidy data) a las tablas en las que:\n\ncada variable es una columna,\ncada observación es una fila,\ncada tipo de unidad de observación tiene su propia tabla.\n\nEl tercer principio es el que lleva a las bases de datos relacionales: en lugar de repetir el nombre y los datos de la revista en cada artículo, se guarda una tabla de artículos y otra de revistas, unidas por una clave.\n\n\n\n\n\n\n\n\n\n\n\nrev\n\nrevistas\n\nid_revista (clave)\n\nnombre\n\nambito\n\n\n\nart\n\narticulos\n\nid_articulo (clave)\n\ntitulo\n\nanio\n\ncitas\n\nid_revista\n\n\n\nart-&gt;rev\n\n\nid_revista\n\n\n\naut\n\nautorias\n\nid_articulo\n\nid_autor\n\norden\n\n\n\naut-&gt;art\n\n\n\n\n\nper\n\nautores\n\nid_autor (clave)\n\nnombre\n\norcid\n\n\n\naut-&gt;per\n\n\n\n\n\n\n\n\nFigura 1: Tres tablas relacionadas por claves: artículos, revistas y autores.\n\n\n\n\n\nVentajas para la investigación: cada dato se escribe una sola vez (si una revista cambia de nombre, se corrige en un sitio), las consultas son rápidas aunque haya millones de filas y el formato es estable y abierto.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#sqlite-una-base-de-datos-en-un-fichero",
+    "href": "08-sql.html#sqlite-una-base-de-datos-en-un-fichero",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "2. SQLite: una base de datos en un fichero",
+    "text": "2. SQLite: una base de datos en un fichero\nSQLite guarda toda la base de datos en un único fichero, no necesita servidor y viene incluida en Python. Es ideal para proyectos de investigación: se puede compartir, versionar con sus scripts y abrir desde R, Python o programas como DB Browser for SQLite.\nEn el navegador, Python (Pyodide) incluye sqlite3. Cargamos los datos del capítulo 3 en una base de datos en memoria:",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#consultas-básicas",
+    "href": "08-sql.html#consultas-básicas",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "3. Consultas básicas",
+    "text": "3. Consultas básicas\nUna consulta SQL se lee casi como una frase en inglés. El orden de las cláusulas es fijo:\nSELECT columnas            -- qué quiero ver\nFROM tabla                 -- de dónde\nWHERE condición            -- qué filas\nGROUP BY columna           -- agrupar\nHAVING condición           -- filtrar grupos\nORDER BY columna DESC      -- ordenar\nLIMIT 10;                  -- cuántas filas\n\n\n\n\n\n\n\n\n\n\n\n\nAdvertenciaSQLite y las mayúsculas con tilde\n\n\n\nUPPER() y LOWER() de SQLite solo convierten letras ASCII: «información» pasa a «INFORMACIóN». Para normalizar textos en español, hazlo en Python (str.upper()) o en R (toupper()) antes de cargarlos, como en el capítulo 3.\n\n\n\nEjercicio 8.1 · Agrupar y contar\nCuenta los artículos por revista sin distinguir mayúsculas y ordénalos de más a menos.\n\n\n\n\n\n\n\n\nHay que agrupar por la misma expresión que se muestra: UPPER(revista).\n\n\nconsulta = \"\"\"\n    SELECT UPPER(revista) AS revista, COUNT(*) AS n\n    FROM pub\n    GROUP BY UPPER(revista)\n    ORDER BY n DESC\n\"\"\"\ncon.execute(consulta).fetchall()[0]\nQuantitative Science Studies, con 13 artículos. Si agrupas por revista sin más, las variantes en mayúsculas cuentan como revistas distintas.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#combinar-tablas-con-join",
+    "href": "08-sql.html#combinar-tablas-con-join",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "4. Combinar tablas con JOIN",
+    "text": "4. Combinar tablas con JOIN\nCreamos una pequeña tabla de revistas (de ejemplo, con su ámbito) y la unimos con los artículos. JOIN … ON indica qué columnas deben coincidir.\n\n\n\n\n\n\n\n\n\nTabla 1: Tipos de JOIN más usados\n\n\n\n\n\n\n\n\n\nTipo de JOIN\nQué devuelve\n\n\n\n\nJOIN (o INNER JOIN)\nSolo las filas con coincidencia en las dos tablas\n\n\nLEFT JOIN\nTodas las filas de la tabla de la izquierda, con NULL donde no hay coincidencia\n\n\nFULL JOIN\nTodas las filas de ambas tablas (SQLite lo admite desde la versión 3.39)\n\n\n\n\n\n\n\n\n\n\n\n\nTipComprueba siempre cuántas filas se pierden\n\n\n\nUn JOIN descarta en silencio las filas sin pareja: una revista mal escrita desaparece del análisis. Compara el número de filas antes y después, o usa LEFT JOIN y busca los NULL.\n\n\n\nEjercicio 8.2 · Un JOIN\nCompleta la condición de unión para contar artículos por ámbito.\n\n\n\n\n\n\n\n\nLa columna de la tabla revistas que contiene el nombre es r.nombre.\n\n\ncon.execute(\"\"\"\n    SELECT r.ambito, COUNT(*) AS n\n    FROM pub AS p JOIN revistas AS r ON p.revista_norm = r.nombre\n    GROUP BY r.ambito ORDER BY n DESC\n\"\"\").fetchall()\n42 artículos en revistas internacionales y 20 en españolas: no se pierde ninguno de los 62.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#sql-desde-r",
+    "href": "08-sql.html#sql-desde-r",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "5. SQL desde R",
+    "text": "5. SQL desde R\nEn R, el paquete DBI con RSQLite permite las mismas consultas. En tu ordenador:\nlibrary(DBI)\ncon &lt;- dbConnect(RSQLite::SQLite(), \"publicaciones.db\")\ndbWriteTable(con, \"pub\", read.csv(\"datos/publicaciones.csv\"))\ndbGetQuery(con, \"SELECT anio, COUNT(*) AS n FROM pub GROUP BY anio\")\ndbDisconnect(con)\nPara bases de datos analíticas grandes (decenas de millones de filas, como los volcados de OpenAlex), DuckDB usa el mismo SQL y lee directamente ficheros CSV y Parquet, desde R y desde Python.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#caso-práctico-resuelto",
+    "href": "08-sql.html#caso-práctico-resuelto",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "Caso práctico resuelto",
+    "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaDe una hoja de cálculo gigante a tres tablas\n\n\n\nUn grupo mantiene una hoja de cálculo con 8000 filas: una por autoría (artículo × autor). El título, la revista y las citas se repiten en cada fila del mismo artículo, y al actualizar las citas siempre quedan filas sin cambiar.\n\nTablas: articulos (una fila por artículo, con su DOI como clave), autores (una fila por persona, con su ORCID) y autorias (artículo, autor y orden).\nCarga: un script de Python lee la hoja, elimina duplicados con drop_duplicates() y escribe las tablas en grupo.db.\nConsultas: «artículos por autor y año» o «citas medias por revista» pasan a ser una consulta de cinco líneas.\nMantenimiento: las citas se actualizan una sola vez por artículo; el script y la base de datos se versionan juntos (capítulo 1).",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#ejercicios-graduados",
+    "href": "08-sql.html#ejercicios-graduados",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "Ejercicios graduados",
+    "text": "Ejercicios graduados\nBásico. ¿Qué principio de los datos ordenados incumple una hoja con una columna por año (citas_2022, citas_2023, citas_2024)?\n\nVer solución\nEl primero: el año es una variable y debería ser una columna (anio), con las citas en otra. La tabla «larga» tiene una fila por artículo y año.\n\nIntermedio. Escribe la consulta que devuelve el número de artículos por año con al menos 20 citas, ordenado por año.\n\nVer solución\nSELECT anio, COUNT(*) FROM pub WHERE CAST(citas AS INTEGER) &gt;= 20 GROUP BY anio ORDER BY anio;. Fíjate en que WHERE filtra filas antes de agrupar.\n\nAvanzado. Diseña el esquema de tablas (con claves) para los datos de tu tesis y escribe tres consultas que respondan a preguntas de tu investigación.\n\nVer solución\nComprueba que cada tabla describe un solo tipo de unidad, que cada una tiene una clave única y que las relaciones muchos a muchos tienen una tabla intermedia (como autorias).",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#actividades",
+    "href": "08-sql.html#actividades",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "Actividades",
+    "text": "Actividades\nEsta actividad necesita JavaScript.\nEsta actividad necesita JavaScript.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#reto-p8",
+    "href": "08-sql.html#reto-p8",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "Reto evaluable",
+    "text": "Reto evaluable\n\n\n\n\n\n\nImportanteReto del capítulo 8 · Tu base de datos de investigación\n\n\n\n\nDiseña un esquema de al menos dos tablas relacionadas para un conjunto de datos de tu investigación.\nCrea la base de datos SQLite con Python o R a partir de tus ficheros.\nEscribe cinco consultas (al menos una con GROUP BY y otra con JOIN) y comprueba cuántas filas devuelve cada una.\nGuarda el script de carga y las consultas en el repositorio del proyecto.\n\nEntrega: con la plantilla de entrega. Este reto no tiene solución en el libro.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
+    ]
+  },
+  {
+    "objectID": "08-sql.html#autoevaluación",
+    "href": "08-sql.html#autoevaluación",
+    "title": "Capítulo 8. Bases de datos y SQL para la investigación",
+    "section": "Autoevaluación",
+    "text": "Autoevaluación\nResponde a todas las preguntas y pulsa Mostrar respuestas. No cuenta para la nota.\n\n\nEn los datos ordenados, cada variable es una filacolumnatabla\nSQLite necesita un servidor de bases de datos instalado. VERDADEROFALSO\nPara filtrar filas antes de agrupar se usa \nPara filtrar grupos después de agrupar se usa WHEREHAVINGORDER BY\nUPPER() de SQLite convierte correctamente «información» en «INFORMACIÓN». VERDADEROFALSO\nUn INNER JOIN conserva las filas que no tienen pareja en la otra tabla. VERDADEROFALSO\nLa columna que identifica de forma única cada fila de una tabla es su clave \n¿Por qué conviene separar artículos y revistas en dos tablas?\n\n Porque SQL no admite tablas con más de cinco columnas Para guardar cada dato una sola vez y evitar incoherencias al actualizarlo Porque así ocupa más espacio\n\n\nVer explicaciones\n\nY cada observación, una fila.\nEs un fichero; no necesita servidor.\nWHERE actúa sobre filas.\nHAVING actúa sobre grupos.\nSolo convierte letras ASCII; normaliza en Python o R.\nPara conservarlas se usa LEFT JOIN.\nPor ejemplo, el DOI de un artículo o el ORCID de una persona.\nEs el tercer principio de los datos ordenados.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nBroman, K. W., y Woo, K. H. (2018). Data organization in spreadsheets. The American Statistician, 72(1), 2-10. https://doi.org/10.1080/00031305.2017.1375989\n\n\nWickham, H. (2014). Tidy data. Journal of Statistical Software, 59(10), 1-23. https://doi.org/10.18637/jss.v059.i10",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Bases de datos y SQL para la investigación</span>"
     ]
   },
   {
@@ -978,7 +1253,7 @@
     "href": "91-guia-docente.html",
     "title": "Apéndice C — Guía para el profesorado",
     "section": "",
-    "text": "Propuesta de evaluación\nEl libro sirve como manual de un curso de doctorado de unas 24-30 horas (seis sesiones prácticas más trabajo autónomo) o como material de autoaprendizaje. No exige experiencia previa en programación, aunque se aprovecha mejor con nociones básicas de R o de Python.\nLa rúbrica común valora que funcione y sea correcto (30 %), la reproducibilidad (25 %), la calidad del código (20 %), la documentación (15 %) y la reflexión (10 %).",
+    "text": "Propuesta de evaluación\nEl libro sirve como manual de un curso de doctorado de unas 32-40 horas (ocho sesiones prácticas más trabajo autónomo) o como material de autoaprendizaje. No exige experiencia previa en programación, aunque se aprovecha mejor con nociones básicas de R o de Python.\nLa rúbrica común valora que funcione y sea correcto (30 %), la reproducibilidad (25 %), la calidad del código (20 %), la documentación (15 %) y la reflexión (10 %).",
     "crumbs": [
       "Apéndices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Guía para el profesorado</span>"
@@ -989,7 +1264,7 @@
     "href": "91-guia-docente.html#propuesta-de-evaluación",
     "title": "Apéndice C — Guía para el profesorado",
     "section": "",
-    "text": "Actividad\nPeso orientativo\n\n\n\n\nRetos evaluables (elegir 4 de 6)\n60 %\n\n\nProyecto final: repositorio con ETL, API y paquete o servidor MCP, con DOI\n30 %\n\n\nAutoevaluaciones\n10 %",
+    "text": "Actividad\nPeso orientativo\n\n\n\n\nRetos evaluables (elegir 5 de 8)\n60 %\n\n\nProyecto final: repositorio con ETL, API y paquete o servidor MCP, con DOI\n30 %\n\n\nAutoevaluaciones\n10 %",
     "crumbs": [
       "Apéndices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Guía para el profesorado</span>"
@@ -1045,6 +1320,17 @@
     "title": "Apéndice C — Guía para el profesorado",
     "section": "Mantenimiento",
     "text": "Mantenimiento\npython3 herramientas/preparar.py\npython3 herramientas/moodle.py\npython3 herramientas/figuras.py\npython3 herramientas/pdf.py\nquarto render\npython3 herramientas/diapositivas.py",
+    "crumbs": [
+      "Apéndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+    ]
+  },
+  {
+    "objectID": "91-guia-docente.html#editar-y-ampliar-el-libro",
+    "href": "91-guia-docente.html#editar-y-ampliar-el-libro",
+    "title": "Apéndice C — Guía para el profesorado",
+    "section": "Editar y ampliar el libro",
+    "text": "Editar y ampliar el libro\nCada página tiene el enlace Editar esta página (columna derecha): abre el capítulo en GitHub, donde puedes cambiarlo y guardarlo. La web se actualiza sola en unos 30 minutos. La guía Cómo editar y ampliar el libro explica dónde está cada cosa y cómo crear actividades nuevas copiando y adaptando ejemplos.",
     "crumbs": [
       "Apéndices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Guía para el profesorado</span>"
@@ -1121,7 +1407,7 @@
     "href": "92-glosario.html#mcp",
     "title": "Apéndice D — Glosario",
     "section": "MCP",
-    "text": "MCP\n\nMCP\nModel Context Protocol: estándar abierto para conectar aplicaciones de IA con herramientas y datos. → Capítulo 6\n\n\nAnfitrión, cliente y servidor\nLa aplicación (anfitrión) mantiene un cliente por cada servidor que ofrece capacidades. → Capítulo 6\n\n\nHerramienta (tool)\nFunción que el modelo puede decidir llamar, con argumentos descritos en JSON Schema. → Capítulo 6\n\n\nRecurso (resource)\nDatos que la aplicación puede leer, identificados por una URI. → Capítulo 6\n\n\nPlantilla (prompt)\nInstrucción predefinida que la persona elige usar. → Capítulo 6\n\n\nJSON-RPC\nProtocolo de llamadas remotas con mensajes JSON (id, method, params, result). → Capítulo 6\n\n\nTransporte\nCanal de los mensajes MCP: stdio (local) o HTTP (remoto). → Capítulo 6\n\n\nInyección de instrucciones\nAtaque en el que un contenido externo incluye órdenes dirigidas al modelo. → Capítulo 6",
+    "text": "MCP\n\nMCP\nModel Context Protocol: estándar abierto para conectar aplicaciones de IA con herramientas y datos. → Capítulo 6\n\n\nAnfitrión, cliente y servidor\nLa aplicación (anfitrión) mantiene un cliente por cada servidor que ofrece capacidades. → Capítulo 6\n\n\nHerramienta (tool)\nFunción que el modelo puede decidir llamar, con argumentos descritos en JSON Schema. → Capítulo 6\n\n\nRecurso (resource)\nDatos que la aplicación puede leer, identificados por una URI. → Capítulo 6\n\n\nPlantilla (prompt)\nInstrucción predefinida que la persona elige usar. → Capítulo 6\n\n\nJSON-RPC\nProtocolo de llamadas remotas con mensajes JSON (id, method, params, result). → Capítulo 6\n\n\nTransporte\nCanal de los mensajes MCP: stdio (local) o HTTP (remoto). → Capítulo 6\n\n\nInyección de instrucciones\nAtaque en el que un contenido externo incluye órdenes dirigidas al modelo. → Capítulo 6\n\n\nCodificación visual\nForma en que un gráfico representa los datos: posición, longitud, ángulo, área o color. → Capítulo 7\n\n\nEje truncado\nEje que no empieza en cero; en un gráfico de barras exagera las diferencias. → Capítulo 7\n\n\nGráfico de puntos\nGráfico que muestra cada observación como un punto, a menudo con la media o la mediana superpuesta. → Capítulo 7\n\n\nPaleta accesible\nConjunto de colores que se distinguen con los tipos de daltonismo más comunes y al imprimir en gris, como viridis u Okabe-Ito. → Capítulo 7\n\n\nPequeños múltiplos\nSerie de gráficos iguales, uno por grupo y con los mismos ejes, para comparar patrones. → Capítulo 7\n\n\nSQL\nLenguaje estándar para consultar y modificar bases de datos relacionales. → Capítulo 8\n\n\nJOIN\nOperación de SQL que combina filas de dos tablas cuyas columnas clave coinciden. → Capítulo 8",
     "crumbs": [
       "Apéndices",
       "<span class='chapter-number'>D</span>  <span class='chapter-title'>Glosario</span>"

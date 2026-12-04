@@ -131,7 +131,7 @@
     "href": "01-pensar.html#ejercicios-graduados",
     "title": "Capítulo 1. Pensar con datos",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. Clasifica la pregunta «¿Mejora la nota un taller de técnicas de estudio asignado al azar?»: descriptiva, de asociación o causal.\n\nVer solución\nCausal: hay una intervención asignada al azar, lo que permite atribuir las diferencias al taller.\n\nAvanzado. Escribe un plan de análisis de cinco puntos para una pregunta de tu tesis.\n\nVer solución\nDebe incluir tipo de pregunta, variables y unidades, análisis principal, decisiones fijadas de antemano y cómo se interpretará un resultado nulo.",
+    "text": "Ejercicios graduados\nBásico. Clasifica la pregunta «¿Mejora la nota un taller de técnicas de estudio asignado al azar?»: descriptiva, de asociación o causal.\n\nVer solución\nCausal: hay una intervención asignada al azar, lo que permite atribuir las diferencias al taller.\n\nIntermedio. Un estudio observa que el alumnado que usa más la biblioteca obtiene mejores notas. Propón dos variables de confusión plausibles.\n\nVer solución\nPor ejemplo, la motivación (las personas más motivadas usan más la biblioteca y estudian más) y el tiempo disponible (quien no trabaja tiene más tiempo para ambas cosas). Ambas podrían explicar la asociación sin que la biblioteca cause mejores notas.\n\nAvanzado. Escribe un plan de análisis de cinco puntos para una pregunta de tu tesis.\n\nVer solución\nDebe incluir tipo de pregunta, variables y unidades, análisis principal, decisiones fijadas de antemano y cómo se interpretará un resultado nulo.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Capítulo 1. Pensar con datos</span>"
@@ -252,7 +252,7 @@
     "href": "02-describir.html#ejercicios-graduados",
     "title": "Capítulo 2. Describir y visualizar",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. ¿Qué medida de tendencia central usarías para los ingresos de una población? ¿Por qué?\n\nVer solución\nLa mediana: los ingresos son muy asimétricos y unos pocos valores muy altos elevan la media.\n\nAvanzado. Con el conjunto estudio.csv del libro, describe la variable horas con medidas y un gráfico adecuados y justifica la elección.\n\nVer solución\nComprueba primero la forma de la distribución; si es aproximadamente simétrica, media y desviación típica son adecuadas; si no, mediana y rango intercuartílico. El gráfico debe mostrar la distribución, no solo un resumen.",
+    "text": "Ejercicios graduados\nBásico. ¿Qué medida de tendencia central usarías para los ingresos de una población? ¿Por qué?\n\nVer solución\nLa mediana: los ingresos son muy asimétricos y unos pocos valores muy altos elevan la media.\n\nIntermedio. Calcula la media y la mediana de 2, 3, 3, 4 y 18. ¿Cuál resume mejor estos datos?\n\nVer solución\nMedia = 6; mediana = 3. La mediana resume mejor el valor típico, porque la media se desplaza por el valor extremo (18). Con datos asimétricos, informa de la mediana y del rango intercuartílico.\n\nAvanzado. Con el conjunto estudio.csv del libro, describe la variable horas con medidas y un gráfico adecuados y justifica la elección.\n\nVer solución\nComprueba primero la forma de la distribución; si es aproximadamente simétrica, media y desviación típica son adecuadas; si no, mediana y rango intercuartílico. El gráfico debe mostrar la distribución, no solo un resumen.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>2</span>  <span class='chapter-title'>Capítulo 2. Describir y visualizar</span>"
@@ -373,7 +373,7 @@
     "href": "03-estimar.html#ejercicios-graduados",
     "title": "Capítulo 3. Estimar con incertidumbre",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. Si con n = 100 el margen de error es ±0,4, ¿qué margen aproximado tendrás con n = 400?\n\nVer solución\nAproximadamente ±0,2: el error típico depende de 1/√n, y √400 = 2 × √100.\n\nAvanzado. Simula en R 100 intervalos de confianza de muestras de una población conocida y cuenta cuántos contienen el valor verdadero.\n\nVer solución\nDeberían ser alrededor de 95. Este ejercicio muestra que la confianza es una propiedad del procedimiento, no de un intervalo concreto.",
+    "text": "Ejercicios graduados\nBásico. Si con n = 100 el margen de error es ±0,4, ¿qué margen aproximado tendrás con n = 400?\n\nVer solución\nAproximadamente ±0,2: el error típico depende de 1/√n, y √400 = 2 × √100.\n\nIntermedio. Una muestra de 120 estudiantes tiene una nota media de 6,4 y una desviación típica de 1,5. Calcula el intervalo de confianza al 95 % de la media.\n\nVer solución\nEl error típico es 1,5 / √120 ≈ 0,137 y el valor crítico de la t con 119 grados de libertad es ≈ 1,98, así que el margen es ≈ 0,27: el intervalo va de 6,13 a 6,67. En R: 6.4 + c(-1, 1) * qt(0.975, 119) * 1.5 / sqrt(120).\n\nAvanzado. Simula en R 100 intervalos de confianza de muestras de una población conocida y cuenta cuántos contienen el valor verdadero.\n\nVer solución\nDeberían ser alrededor de 95. Este ejercicio muestra que la confianza es una propiedad del procedimiento, no de un intervalo concreto.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Capítulo 3. Estimar con incertidumbre</span>"
@@ -505,7 +505,7 @@
     "href": "04-contrastes.html#ejercicios-graduados",
     "title": "Capítulo 4. Contrastes y valores p",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. Un estudio obtiene p = 0,30. ¿Demuestra que no hay efecto?\n\nVer solución\nNo: un resultado no significativo no demuestra la ausencia de efecto. Puede deberse a poca potencia; hay que mirar el intervalo de confianza para ver qué efectos son compatibles con los datos.\n\nAvanzado. Busca en un artículo de tu campo un resultado con valor p y reescribe su descripción con tamaño del efecto e intervalo de confianza.\n\nVer solución\nLa reescritura debe sustituir «significativo» por la magnitud del efecto con su incertidumbre y valorar su relevancia práctica.",
+    "text": "Ejercicios graduados\nBásico. Un estudio obtiene p = 0,30. ¿Demuestra que no hay efecto?\n\nVer solución\nNo: un resultado no significativo no demuestra la ausencia de efecto. Puede deberse a poca potencia; hay que mirar el intervalo de confianza para ver qué efectos son compatibles con los datos.\n\nIntermedio. Si haces 20 contrastes independientes con α = 0,05 y ningún efecto existe en realidad, ¿qué probabilidad hay de obtener al menos un resultado significativo?\n\nVer solución\n1 − 0,95²⁰ ≈ 0,64. Casi dos de cada tres veces encontrarías algún «hallazgo» por puro azar. Por eso hay que corregir por comparaciones múltiples o preregistrar qué contrastes son los principales.\n\nAvanzado. Busca en un artículo de tu campo un resultado con valor p y reescribe su descripción con tamaño del efecto e intervalo de confianza.\n\nVer solución\nLa reescritura debe sustituir «significativo» por la magnitud del efecto con su incertidumbre y valorar su relevancia práctica.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>Capítulo 4. Contrastes y valores *p*</span>"
@@ -626,7 +626,7 @@
     "href": "05-efecto-potencia.html#ejercicios-graduados",
     "title": "Capítulo 5. Tamaño del efecto y potencia",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. ¿Qué pasa con el tamaño muestral necesario si el efecto esperado se reduce a la mitad?\n\nVer solución\nSe multiplica aproximadamente por cuatro, porque el tamaño muestral depende del inverso del cuadrado del efecto.\n\nAvanzado. Calcula con power.t.test el tamaño muestral para d = 0,2, 0,5 y 0,8 y comenta qué implicaciones tiene para tu investigación.\n\nVer solución\nAproximadamente 394, 64 y 26 por grupo. Los efectos pequeños, frecuentes en las ciencias sociales, exigen muestras grandes.",
+    "text": "Ejercicios graduados\nBásico. ¿Qué pasa con el tamaño muestral necesario si el efecto esperado se reduce a la mitad?\n\nVer solución\nSe multiplica aproximadamente por cuatro, porque el tamaño muestral depende del inverso del cuadrado del efecto.\n\nIntermedio. Si solo puedes reclutar 30 personas por grupo, ¿qué efecto mínimo (d de Cohen) podrías detectar con una potencia del 80 %?\n\nVer solución\npower.t.test(n = 30, power = 0.8, sd = 1)$delta da d ≈ 0,74, un efecto grande. Es un análisis de sensibilidad: si los efectos plausibles en tu campo son menores, el estudio no podrá detectarlos y conviene decirlo.\n\nAvanzado. Calcula con power.t.test el tamaño muestral para d = 0,2, 0,5 y 0,8 y comenta qué implicaciones tiene para tu investigación.\n\nVer solución\nAproximadamente 394, 64 y 26 por grupo. Los efectos pequeños, frecuentes en las ciencias sociales, exigen muestras grandes.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>Capítulo 5. Tamaño del efecto y potencia</span>"
@@ -747,7 +747,7 @@
     "href": "06-regresion.html#ejercicios-graduados",
     "title": "Capítulo 6. Regresión",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. ¿Qué significa un coeficiente de 0,30 para «sueño» en la regresión anterior?\n\nVer solución\nQue, a igualdad de horas de estudio, cada hora adicional de sueño se asocia con 0,3 puntos más de nota media en la muestra. No implica causalidad.\n\nAvanzado. Ajusta el modelo con las variables centradas e interpreta de nuevo la intersección.\n\nVer solución\nCon scale(x, scale = FALSE) o restando la media, la intersección pasa a ser la nota prevista para un doctorando con horas y sueño medios; los demás coeficientes no cambian.",
+    "text": "Ejercicios graduados\nBásico. ¿Qué significa un coeficiente de 0,30 para «sueño» en la regresión anterior?\n\nVer solución\nQue, a igualdad de horas de estudio, cada hora adicional de sueño se asocia con 0,3 puntos más de nota media en la muestra. No implica causalidad.\n\nIntermedio. ¿Qué cambia en la interpretación si añades al modelo una interacción entre «grupo» y «sueño»?\n\nVer solución\nEl coeficiente de sueño pasa a ser su efecto en el grupo de referencia, y la interacción indica cuánto cambia ese efecto en el otro grupo. Ya no hay un único «efecto del sueño», sino uno por grupo.\n\nAvanzado. Ajusta el modelo con las variables centradas e interpreta de nuevo la intersección.\n\nVer solución\nCon scale(x, scale = FALSE) o restando la media, la intersección pasa a ser la nota prevista para un doctorando con horas y sueño medios; los demás coeficientes no cambian.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>6</span>  <span class='chapter-title'>Capítulo 6. Regresión</span>"
@@ -879,7 +879,7 @@
     "href": "07-bayes.html#ejercicios-graduados",
     "title": "Capítulo 7. Introducción a la inferencia bayesiana",
     "section": "Ejercicios graduados",
-    "text": "Ejercicios graduados\nBásico. Con una previa Beta(1, 1) y 15 éxitos en 20 intentos, ¿cuál es la media posterior?\n\nVer solución\n(1 + 15) / (1 + 1 + 20) = 16 / 22 ≈ 0,73.\n\nAvanzado. Compara la posterior con tres previas distintas (poco informativa, optimista y pesimista) para los mismos datos y comenta la sensibilidad del resultado.\n\nVer solución\nCon pocos datos, la previa influye bastante; con muchos, las tres posteriores convergen. Informar del análisis de sensibilidad es una buena práctica.",
+    "text": "Ejercicios graduados\nBásico. Con una previa Beta(1, 1) y 15 éxitos en 20 intentos, ¿cuál es la media posterior?\n\nVer solución\n(1 + 15) / (1 + 1 + 20) = 16 / 22 ≈ 0,73.\n\nIntermedio. Con los mismos datos (15 éxitos en 20 intentos), ¿cuál es la media posterior si la previa es Beta(10, 10)?\n\nVer solución\nLa posterior es Beta(10 + 15, 10 + 5) = Beta(25, 15), con media 25 / 40 = 0,625, más cerca de 0,5 que con la previa uniforme (0,73), porque la previa equivale a 20 observaciones con un 50 % de éxitos.\n\nAvanzado. Compara la posterior con tres previas distintas (poco informativa, optimista y pesimista) para los mismos datos y comenta la sensibilidad del resultado.\n\nVer solución\nCon pocos datos, la previa influye bastante; con muchos, las tres posteriores convergen. Informar del análisis de sensibilidad es una buena práctica.",
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Introducción a la inferencia bayesiana</span>"
@@ -916,6 +916,270 @@
     "crumbs": [
       "Capítulos",
       "<span class='chapter-number'>7</span>  <span class='chapter-title'>Capítulo 7. Introducción a la inferencia bayesiana</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html",
+    "href": "08-categoricos.html",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "",
+    "text": "Lectura obligatoria",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#lectura-obligatoria",
+    "href": "08-categoricos.html#lectura-obligatoria",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "",
+    "text": "Bland, J. M.; Altman, D. G. (2000). The odds ratio. BMJ, 320(7247), 1468.\n\n\nLecturas complementarias\n\nSharpe (2015) — Qué hacer después de un chi-cuadrado significativo: residuos y tamaños del efecto.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#de-los-datos-a-la-tabla",
+    "href": "08-categoricos.html#de-los-datos-a-la-tabla",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "1. De los datos a la tabla",
+    "text": "1. De los datos a la tabla\nMuchas variables de investigación no son números, sino categorías: aprobar o suspender, publicar en abierto o no, tipo de centro, respuesta «sí/no/no sé». Cuando cruzamos dos de ellas obtenemos una tabla de contingencia: cada celda cuenta cuántos casos tienen a la vez una categoría de cada variable.\nEn el estudio que usamos en todo el libro, 120 estudiantes se asignaron al azar a un programa de tutoría o a un grupo control. Convertimos la nota (0-10) en una variable categórica: aprueba (5 o más) o suspende.\n\n\n\n\n\n\nLos recuentos absolutos engañan si los grupos tienen tamaños distintos. Por eso se miran las proporciones por fila: qué parte de cada grupo aprueba.\n\n\n\n\n\n\n\n\n\n\n\n\nTip¿Por filas o por columnas?\n\n\n\nCalcula las proporciones dentro de cada grupo que comparas (normalmente, la variable explicativa en las filas). «El 85 % de quienes tuvieron tutoría aprobó» responde a la pregunta del estudio; «el 53 % de quienes aprobaron tuvo tutoría» responde a otra.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#tres-maneras-de-comparar-dos-proporciones",
+    "href": "08-categoricos.html#tres-maneras-de-comparar-dos-proporciones",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "2. Tres maneras de comparar dos proporciones",
+    "text": "2. Tres maneras de comparar dos proporciones\nCon un 85 % de aprobados en tutoría y un 75 % en control, podemos expresar la diferencia de tres formas. Las tres son correctas, pero no dicen lo mismo:\n\n\n\nTabla 1: Comparar dos proporciones con los datos del estudio\n\n\n\n\n\n\n\n\n\n\n\nMedida\nCálculo\nResultado\nCómo se lee\n\n\n\n\nDiferencia de riesgos\n0,85 − 0,75\n0,10\n10 puntos porcentuales más de aprobados con tutoría\n\n\nRiesgo relativo (RR)\n0,85 / 0,75\n1,13\nCon tutoría, la probabilidad de aprobar es 1,13 veces la del control (un 13 % mayor)\n\n\nOdds ratio (OR)\n(51/9) / (45/15)\n1,89\nLas odds de aprobar con tutoría son casi el doble que en control\n\n\n\n\n\n\nLas odds (a veces traducidas como «momios» o «ventaja») son el cociente entre casos con y sin el resultado: en tutoría, 51 aprobados por cada 9 suspensos (5,67); en control, 45 por 15 (3). La odds ratio compara esos dos cocientes.\n\n\n\n\n\n\nAdvertenciaLa odds ratio no es un riesgo relativo\n\n\n\nCuando el resultado es frecuente (aquí aprueba el 80 %), la OR exagera mucho la diferencia: 1,89 frente a un RR de 1,13. Decir «la tutoría casi duplica la probabilidad de aprobar» sería falso. La OR se parece al RR solo cuando el resultado es raro (menos del 10 %, aproximadamente). La OR es la medida natural de la regresión logística y de los estudios de casos y controles; en un ensayo como este, el RR y la diferencia de riesgos se entienden mejor.\n\n\n\n\n\n\n\n\n\n\n\n\n\nq\n\n¿Casos y controles\no regresión logística?\n\n\n\nor\n\nOdds ratio\n\n\n\nq-&gt;or\n\n\nsí\n\n\n\ndr\n\nDiferencia de riesgos\n(impacto absoluto)\n\n\n\nq-&gt;dr\n\n\nno\n\n\n\nrr\n\nRiesgo relativo\n(impacto relativo)\n\n\n\nq-&gt;rr\n\n\nno\n\n\n\n\n\n\nFigura 1: Qué medida elegir para comparar dos proporciones.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#lab-c8-tabla",
+    "href": "08-categoricos.html#lab-c8-tabla",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "Laboratorio: tabla 2 × 2",
+    "text": "Laboratorio: tabla 2 × 2\n\n\nLaboratorio · cálculo en tu navegador\n\nCambia los recuentos y observa cómo se separan el riesgo relativo y la odds ratio cuando el resultado se vuelve frecuente. Prueba con 5 de 100 frente a 10 de 100, y luego con 80 de 100 frente a 90 de 100.\n\nrango = window.Lab.rango\nviewof a_si = rango(\"Grupo A · con el resultado\", [0, 100], {value: 51})\nviewof a_no = rango(\"Grupo A · sin el resultado\", [0, 100], {value: 9})\nviewof b_si = rango(\"Grupo B · con el resultado\", [0, 100], {value: 45})\nviewof b_no = rango(\"Grupo B · sin el resultado\", [0, 100], {value: 15})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n{\n  const f = x =&gt; isFinite(x) ? x.toFixed(2).replace(\".\", \",\") : \"—\";\n  const pa = a_si / Math.max(1, a_si + a_no), pb = b_si / Math.max(1, b_si + b_no);\n  const rr = pa / pb, or = (a_si * b_no) / (a_no * b_si), dr = pa - pb, nnt = dr !== 0 ? Math.ceil(1 / Math.abs(dr)) : Infinity;\n  const brecha = isFinite(rr) && isFinite(or) ? Math.abs(or - rr) / Math.max(rr, 1e-9) : 0;\n  const d = html`&lt;div role=\"status\"&gt;&lt;/div&gt;`;\n  d.innerHTML = `&lt;table class=\"table table-sm\" style=\"max-width:34rem\"&gt;&lt;caption&gt;Medidas calculadas&lt;/caption&gt;&lt;tbody&gt;\n   &lt;tr&gt;&lt;th scope=\"row\"&gt;Proporción en A&lt;/th&gt;&lt;td&gt;${(100 * pa).toFixed(1).replace(\".\", \",\")} %&lt;/td&gt;&lt;/tr&gt;\n   &lt;tr&gt;&lt;th scope=\"row\"&gt;Proporción en B&lt;/th&gt;&lt;td&gt;${(100 * pb).toFixed(1).replace(\".\", \",\")} %&lt;/td&gt;&lt;/tr&gt;\n   &lt;tr&gt;&lt;th scope=\"row\"&gt;Diferencia de riesgos&lt;/th&gt;&lt;td&gt;${(100 * dr).toFixed(1).replace(\".\", \",\")} puntos&lt;/td&gt;&lt;/tr&gt;\n   &lt;tr&gt;&lt;th scope=\"row\"&gt;Riesgo relativo&lt;/th&gt;&lt;td&gt;${f(rr)}&lt;/td&gt;&lt;/tr&gt;\n   &lt;tr&gt;&lt;th scope=\"row\"&gt;&lt;em&gt;Odds ratio&lt;/em&gt;&lt;/th&gt;&lt;td&gt;${f(or)}&lt;/td&gt;&lt;/tr&gt;\n   &lt;tr&gt;&lt;th scope=\"row\"&gt;Número necesario (1 / diferencia)&lt;/th&gt;&lt;td&gt;${isFinite(nnt) ? nnt : \"—\"}&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;\n   &lt;p class=\"${brecha &gt; 0.25 ? \"lab-medio\" : \"lab-bien\"}\" style=\"font-weight:600\"&gt;${brecha &gt; 0.25 ? \"La OR se aleja mucho del RR: el resultado es frecuente. No describas la OR como «veces más probable».\" : \"La OR y el RR son parecidos: el resultado es poco frecuente.\"}&lt;/p&gt;`;\n  return d;\n}",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#puede-deberse-al-azar-chi-cuadrado-y-fisher",
+    "href": "08-categoricos.html#puede-deberse-al-azar-chi-cuadrado-y-fisher",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "3. ¿Puede deberse al azar? Chi-cuadrado y Fisher",
+    "text": "3. ¿Puede deberse al azar? Chi-cuadrado y Fisher\nLa prueba de chi-cuadrado de independencia compara los recuentos observados con los que esperaríamos si las dos variables fueran independientes. La frecuencia esperada de cada celda es (total de su fila × total de su columna) / total.\n\n\n\n\n\n\nCon 2 × 2 celdas, R aplica la corrección de continuidad de Yates. El resultado (p = 0,25) indica que una diferencia de 10 puntos podría aparecer con facilidad por azar con 60 personas por grupo. Eso no demuestra que la tutoría no funcione: el intervalo de confianza de la diferencia es amplio y va de valores negativos a mejoras importantes.\n\n\n\n\n\n\n\n\n\n\n\n\nImportanteCuándo usar la prueba exacta de Fisher\n\n\n\nLa aproximación de chi-cuadrado falla si alguna frecuencia esperada es menor que 5. En ese caso, usa fisher.test(tabla), que calcula la probabilidad exacta. Cuidado: la odds ratio que devuelve fisher.test() es una estimación condicional y puede diferir ligeramente de la calculada a mano. Además, compara las categorías según el orden de la tabla: comprueba qué grupo y qué resultado están en la primera fila y la primera columna.\n\n\n\nEjercicio 8.1\nCalcula el riesgo relativo de aprobar en tutoría frente a control a partir de la tabla.\n\n\n\n\n\n\n\n\nEl riesgo relativo divide la proporción del grupo de interés entre la del grupo de referencia: p_con.\n\n\np_tut / p_con\n1,13: con tutoría, la probabilidad de aprobar es un 13 % mayor (0,85 frente a 0,75).\n\n\n\n\nEjercicio 8.2\nCalcula la odds ratio con los cuatro recuentos de la tabla.\n\n\n\n\n\n\n\n\nLa odds ratio es el cociente de las dos odds: divide entre odds_con.\n\n\nodds_tut &lt;- tabla[\"tutoria\", \"aprueba\"] / tabla[\"tutoria\", \"suspende\"]\nodds_con &lt;- tabla[\"control\", \"aprueba\"] / tabla[\"control\", \"suspende\"]\nodds_tut / odds_con\n1,89. Fíjate en lo distinta que es del riesgo relativo (1,13): el aprobado es un resultado frecuente.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#más-allá-de-2-2",
+    "href": "08-categoricos.html#más-allá-de-2-2",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "4. Más allá de 2 × 2",
+    "text": "4. Más allá de 2 × 2\nCon más categorías (por ejemplo, tres tipos de centro y cuatro niveles de uso de la biblioteca), la prueba de chi-cuadrado solo dice si hay alguna asociación. Para saber dónde está, mira los residuos estandarizados (chisq.test(t)$stdres): valores por encima de 2 o por debajo de −2 señalan las celdas que más se apartan de la independencia. Como tamaño del efecto se usa la V de Cramér, entre 0 (independencia) y 1 (asociación perfecta).\n\n\n\n\n\n\nNotaPara informar en un artículo\n\n\n\nDa los recuentos y las proporciones de cada grupo, una medida del efecto con su intervalo de confianza (diferencia de riesgos o RR, o la OR si el diseño lo pide) y la prueba con su estadístico, grados de libertad y p. Por ejemplo: «Aprobó el 85 % del grupo con tutoría y el 75 % del control (diferencia: 10 puntos; IC 95 %: de −6 a 26); χ²(1) = 1,30; p = 0,25».",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#caso-práctico-resuelto",
+    "href": "08-categoricos.html#caso-práctico-resuelto",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "Caso práctico resuelto",
+    "text": "Caso práctico resuelto\n\n\n\n\n\n\nNota¿Publican más en abierto los artículos financiados?\n\n\n\nUna investigadora clasifica 400 artículos de su universidad según si declaran financiación pública y si están en acceso abierto:\n\n\n\n\nAbierto\nNo abierto\nTotal\n\n\n\n\nCon financiación\n168\n72\n240\n\n\nSin financiación\n88\n72\n160\n\n\n\n\nProporciones por fila: 70 % de los financiados en abierto frente a 55 % de los no financiados.\nDiferencia de riesgos: 15 puntos. RR: 0,70 / 0,55 = 1,27. OR: (168/72) / (88/72) = 1,91. Como el resultado es frecuente, informa la diferencia o el RR.\nPrueba: chisq.test(matrix(c(168, 88, 72, 72), nrow = 2)) da p &lt; 0,01.\nInterpretación prudente: es un estudio observacional. La financiación pública suele llevar obligaciones de acceso abierto, pero también puede haber terceras variables (área de conocimiento, tamaño del grupo). La asociación no demuestra que la financiación cause la publicación en abierto.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#segundo-caso-práctico-resuelto",
+    "href": "08-categoricos.html#segundo-caso-práctico-resuelto",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "Segundo caso práctico resuelto",
+    "text": "Segundo caso práctico resuelto\n\n\n\n\n\n\nNotaPocas observaciones: cuándo pasar a Fisher\n\n\n\nUn estudio piloto compara un taller de búsqueda bibliográfica con la formación habitual y registra si el estudiante encuentra los tres artículos clave: 7 de 10 en el taller y 2 de 9 en el control.\nLas frecuencias esperadas de varias celdas son menores que 5, así que la aproximación de chi-cuadrado no es fiable. Con fisher.test(matrix(c(7, 2, 3, 7), nrow = 2)) se obtiene la probabilidad exacta (p ≈ 0,07). La diferencia de proporciones es grande (70 % frente a 22 %), pero con 19 personas la incertidumbre también lo es: es un buen motivo para hacer un estudio con más participantes, no una prueba de que el taller funcione.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#ejercicios-graduados",
+    "href": "08-categoricos.html#ejercicios-graduados",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "Ejercicios graduados",
+    "text": "Ejercicios graduados\nBásico. En una tabla de 2 × 2, el resultado aparece en el 4 % del grupo A y en el 2 % del grupo B. Calcula el RR y la diferencia de riesgos.\n\nVer solución\nRR = 2 («el doble de riesgo») y diferencia de riesgos = 2 puntos porcentuales. Las dos son ciertas; la segunda muestra que, en términos absolutos, el cambio es pequeño.\n\nIntermedio. Calcula las frecuencias esperadas del caso de la financiación sin usar R.\n\nVer solución\nCon financiación y abierto: 240 × 256 / 400 = 153,6; con financiación y no abierto: 86,4; sin financiación y abierto: 102,4; sin financiación y no abierto: 57,6. Todas son mayores que 5, así que chi-cuadrado es adecuado.\n\nAvanzado. Cruza dos variables categóricas de un conjunto de datos abiertos de tu área, calcula las proporciones por fila, una medida del efecto con su intervalo y la prueba adecuada, y redacta el párrafo de resultados.\n\nVer solución\nEl párrafo debe incluir recuentos, proporciones, la medida del efecto con IC 95 %, el estadístico y la p, y una frase sobre las limitaciones del diseño (¿observacional o experimental?).",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#actividades",
+    "href": "08-categoricos.html#actividades",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "Actividades",
+    "text": "Actividades\nEsta actividad necesita JavaScript.\nEsta actividad necesita JavaScript.\nEsta actividad necesita JavaScript.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#reto-c8",
+    "href": "08-categoricos.html#reto-c8",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "Reto evaluable",
+    "text": "Reto evaluable\n\n\n\n\n\n\nImportanteReto del capítulo 8 · Analiza una tabla de tu campo\n\n\n\n\nElige dos variables categóricas de un conjunto de datos abiertos o de tu propio estudio.\nConstruye la tabla y calcula proporciones por fila, diferencia de riesgos, RR y OR con R.\nElige la prueba adecuada (chi-cuadrado o Fisher) y justifícala con las frecuencias esperadas.\nEscribe el párrafo de resultados con el formato del apartado 4 y una frase sobre causalidad.\n\nEntrega: con la plantilla de entrega. Este reto no tiene solución en el libro.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "08-categoricos.html#autoevaluación",
+    "href": "08-categoricos.html#autoevaluación",
+    "title": "Capítulo 8. Datos categóricos: tablas, riesgos y odds",
+    "section": "Autoevaluación",
+    "text": "Autoevaluación\nResponde a todas las preguntas y pulsa Mostrar respuestas. No cuenta para la nota.\n\n\nEn una tabla de contingencia, cada celda contiene una mediaun recuento de casosuna correlación\nPara comparar grupos de distinto tamaño conviene mirar las proporciones dentro de cada \nCon 85 % frente a 75 %, el riesgo relativo es 0,101,131,89\nCuando el resultado es frecuente, la odds ratio se parece mucho al riesgo relativo. VERDADEROFALSO\nLa frecuencia esperada de una celda es total de fila por total de columna dividido entre el \nSi alguna frecuencia esperada es menor que 5, conviene usar la prueba exacta de \nUn p = 0,25 demuestra que la tutoría no tiene efecto. VERDADEROFALSO\n¿Qué indica un residuo estandarizado de 3 en una celda?\n\n Que esa celda tiene un error de cálculo Que en esa celda hay bastantes más casos de los esperados si las variables fueran independientes Que la prueba de chi-cuadrado no es válida\n\n\nVer explicaciones\n\nCuántos casos tienen a la vez esas dos categorías.\nProporciones por fila, si los grupos están en las filas.\n0,85 / 0,75 = 1,13. La diferencia es 0,10 y la OR, 1,89.\nSolo se parecen si el resultado es raro; si es frecuente, la OR exagera.\nEs lo que esperaríamos si las variables fueran independientes.\nLa aproximación de chi-cuadrado no es fiable con esperadas pequeñas.\nIndica que los datos son compatibles con el azar; el intervalo incluye efectos importantes.\nLos residuos mayores que 2 en valor absoluto señalan dónde está la asociación.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nSharpe, D. (2015). Chi-square test is statistically significant: Now what? Practical Assessment, Research, and Evaluation, 20, 8.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Capítulo 8. Datos categóricos: tablas, riesgos y odds</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html",
+    "href": "09-remuestreo.html",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "",
+    "text": "Lectura obligatoria",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#lectura-obligatoria",
+    "href": "09-remuestreo.html#lectura-obligatoria",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "",
+    "text": "Hesterberg, T. C. (2015). What teachers should know about the bootstrap: Resampling in the undergraduate statistics curriculum. The American Statistician, 69(4), 371-386.\n\n\nLecturas complementarias\n\nEfron y Tibshirani (1986) — El artículo que presentó el bootstrap a un público amplio.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#la-idea-los-datos-como-población",
+    "href": "09-remuestreo.html#la-idea-los-datos-como-población",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "1. La idea: los datos como población",
+    "text": "1. La idea: los datos como población\nEn el capítulo 3 calculamos intervalos de confianza con fórmulas que suponen, por ejemplo, que la media se distribuye de forma aproximadamente normal. ¿Y si queremos un intervalo para la mediana, para un cociente o para cualquier estadístico sin fórmula sencilla?\nEl bootstrap (Efron, 1979) responde con una idea simple: si la muestra representa bien a la población, podemos remuestrear la muestra para imitar lo que pasaría si repitiéramos el estudio muchas veces.\n\nToma una muestra del mismo tamaño que la original, con reemplazo (cada caso puede salir varias veces o ninguna).\nCalcula el estadístico que te interesa (la mediana, por ejemplo).\nRepite miles de veces. La distribución de esos valores aproxima la distribución muestral del estadístico.\nEl intervalo percentil al 95 % va del percentil 2,5 al 97,5 de esa distribución.\n\n\n\n\n\n\n\n\n\n\n\n\nm\n\nMuestra original\n(n = 120)\n\n\n\nr1\n\nRemuestra 1\n\n\n\nm-&gt;r1\n\n\ncon reemplazo\n\n\n\nr2\n\nRemuestra 2\n\n\n\nm-&gt;r2\n\n\n\n\n\nr3\n\n… remuestra 5000\n\n\n\nm-&gt;r3\n\n\n\n\n\ne\n\n5000 medianas\n\n\n\nr1-&gt;e\n\n\n\n\n\nr2-&gt;e\n\n\n\n\n\nr3-&gt;e\n\n\n\n\n\nic\n\nIntervalo percentil\n(2,5 % – 97,5 %)\n\n\n\ne-&gt;ic\n\n\n\n\n\n\n\n\nFigura 1: El bootstrap: remuestrear con reemplazo, calcular y repetir.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#lab-c9-bootstrap",
+    "href": "09-remuestreo.html#lab-c9-bootstrap",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "Laboratorio: remuestrear a mano",
+    "text": "Laboratorio: remuestrear a mano\n\n\nLaboratorio · cálculo en tu navegador\n\nEstas son las horas de estudio semanales de 20 estudiantes. Pulsa Remuestrear para sacar una remuestra con reemplazo y ver su mediana; luego genera miles de golpe y observa cómo se forma la distribución y el intervalo.\n\n{\n  const datos = [16.6, 8.6, 14.7, 13.6, 10.7, 2, 10.3, 8.9, 14.6, 11.6, 12, 10.3, 12.9, 12.9, 2, 20.7, 17.1, 15.1, 10, 17.4];\n  const med = a =&gt; { const s = [...a].sort((x, y) =&gt; x - y), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };\n  const fmt = x =&gt; x.toFixed(2).replace(\".\", \",\");\n  let meds = [];\n  const raiz = html`&lt;div&gt;\n    &lt;p&gt;Mediana de la muestra original: &lt;strong&gt;${fmt(med(datos))}&lt;/strong&gt; horas.&lt;/p&gt;\n    &lt;div style=\"display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem\"&gt;\n      &lt;button type=\"button\" class=\"btn btn-sm btn-primary\" data-n=\"1\"&gt;Remuestrear 1 vez&lt;/button&gt;\n      &lt;button type=\"button\" class=\"btn btn-sm btn-outline-primary\" data-n=\"1000\"&gt;1000 veces&lt;/button&gt;\n      &lt;button type=\"button\" class=\"btn btn-sm btn-outline-secondary\" data-n=\"0\"&gt;Empezar de nuevo&lt;/button&gt;\n    &lt;/div&gt;\n    &lt;div class=\"bs-ultima\" aria-live=\"polite\"&gt;&lt;/div&gt;\n    &lt;div class=\"bs-graf\"&gt;&lt;/div&gt;\n    &lt;p class=\"bs-ic\" role=\"status\" style=\"font-weight:600\"&gt;&lt;/p&gt;\n  &lt;/div&gt;`;\n  const pinta = ultima =&gt; {\n    if (ultima) raiz.querySelector(\".bs-ultima\").innerHTML = `&lt;p class=\"small\"&gt;Última remuestra: ${ultima.map(x =&gt; String(x).replace(\".\", \",\")).join(\" · \")}&lt;br&gt;Su mediana: &lt;strong&gt;${fmt(med(ultima))}&lt;/strong&gt;&lt;/p&gt;`;\n    const n = meds.length, bins = new Map();\n    meds.forEach(m =&gt; { const k = Math.round(m * 4) / 4; bins.set(k, (bins.get(k) || 0) + 1); });\n    const ks = [...bins.keys()].sort((a, b) =&gt; a - b), max = Math.max(1, ...bins.values());\n    const X = v =&gt; 30 + (v - 8) * 420 / 10, H = 150;\n    let svg = `&lt;svg viewBox=\"0 0 480 190\" width=\"100%\" style=\"max-width:520px\" role=\"img\" aria-label=\"Histograma de ${n} medianas bootstrap\"&gt;`;\n    ks.forEach(k =&gt; { const h = bins.get(k) / max * H; svg += `&lt;rect x=\"${X(k) - 4}\" y=\"${165 - h}\" width=\"8\" height=\"${h}\" fill=\"#2a78d6\"/&gt;`; });\n    for (let t = 8; t &lt;= 18; t += 2) svg += `&lt;text x=\"${X(t)}\" y=\"182\" font-size=\"10\" text-anchor=\"middle\" fill=\"currentColor\"&gt;${t}&lt;/text&gt;`;\n    svg += `&lt;line x1=\"30\" x2=\"450\" y1=\"165\" y2=\"165\" stroke=\"currentColor\" stroke-opacity=\".4\"/&gt;`;\n    if (n &gt;= 100) {\n      const s = [...meds].sort((a, b) =&gt; a - b), lo = s[Math.floor(0.025 * n)], hi = s[Math.ceil(0.975 * n) - 1];\n      svg += `&lt;line x1=\"${X(lo)}\" x2=\"${X(lo)}\" y1=\"10\" y2=\"165\" stroke=\"#eb6834\" stroke-dasharray=\"4 3\"/&gt;&lt;line x1=\"${X(hi)}\" x2=\"${X(hi)}\" y1=\"10\" y2=\"165\" stroke=\"#eb6834\" stroke-dasharray=\"4 3\"/&gt;`;\n      raiz.querySelector(\".bs-ic\").textContent = `${n} remuestras · intervalo percentil al 95 %: de ${fmt(lo)} a ${fmt(hi)} horas.`;\n    } else raiz.querySelector(\".bs-ic\").textContent = n ? `${n} remuestras: genera al menos 100 para ver el intervalo.` : \"\";\n    raiz.querySelector(\".bs-graf\").innerHTML = svg + \"&lt;/svg&gt;\";\n  };\n  raiz.addEventListener(\"click\", e =&gt; {\n    const b = e.target.closest(\"button\"); if (!b) return;\n    const k = +b.dataset.n; let ultima = null;\n    if (k === 0) { meds = []; raiz.querySelector(\".bs-ultima\").innerHTML = \"\"; }\n    for (let i = 0; i &lt; k; i++) { ultima = datos.map(() =&gt; datos[Math.floor(Math.random() * datos.length)]); meds.push(med(ultima)); }\n    pinta(k === 1 ? ultima : null);\n  });\n  pinta();\n  return raiz;\n}",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#bootstrap-en-r",
+    "href": "09-remuestreo.html#bootstrap-en-r",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "2. Bootstrap en R",
+    "text": "2. Bootstrap en R\nCon R no hace falta ningún paquete: sample(x, replace = TRUE) saca una remuestra y replicate() repite el cálculo. Fija siempre una semilla con set.seed() para que el resultado se pueda reproducir.\n\n\n\n\n\n\nFíjate en que el histograma tiene «huecos»: la mediana solo puede tomar algunos valores de la muestra. Es normal con estadísticos como la mediana, y es una razón para usar muchas remuestras.\n\n\n\n\n\n\nAdvertenciaLo que el bootstrap no arregla\n\n\n\nEl bootstrap no crea información: si la muestra es pequeña o está sesgada, las remuestras heredan el problema. Con muestras muy pequeñas (menos de 20 casos, como orientación) los intervalos percentil son demasiado estrechos. Tampoco sirve para estadísticos que dependen de los extremos, como el máximo.\n\n\n\nEjercicio 9.1\nCalcula el intervalo bootstrap al 95 % de la media de horas de estudio.\n\n\n\n\n\n\n\n\nEl bootstrap remuestrea con reemplazo: replace = TRUE.\n\n\nset.seed(1)\nmedias &lt;- replicate(2000, mean(sample(d$horas, replace = TRUE)))\nquantile(medias, c(0.025, 0.975))\nUn intervalo de unas 12,6 a 14,4 horas. Compáralo con t.test(d$horas)$conf.int: con 120 casos son casi iguales.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#pruebas-de-permutación",
+    "href": "09-remuestreo.html#pruebas-de-permutación",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "3. Pruebas de permutación",
+    "text": "3. Pruebas de permutación\nEl bootstrap sirve para estimar; para contrastar una diferencia entre grupos existe otra idea igual de intuitiva. Si la tutoría no tuviera ningún efecto, las etiquetas «tutoría» y «control» serían intercambiables. Así que:\n\nCalcula la diferencia observada entre grupos.\nBaraja las etiquetas al azar y recalcula la diferencia. Repite miles de veces.\nEl valor p es la proporción de diferencias barajadas tan grandes o más (en valor absoluto) que la observada.\n\n\n\n\n\n\n\nLa prueba de permutación da p ≈ 0,17, casi idéntica a la de la prueba t. No es casualidad: con muestras grandes y datos razonables, ambas coinciden. La permutación brilla cuando los supuestos de la t son dudosos (muestras pequeñas, distribuciones muy asimétricas) o cuando el estadístico no tiene fórmula (por ejemplo, la diferencia de medianas).\n\n\n\n\n\n\nTipBootstrap frente a permutación\n\n\n\nBootstrap: remuestrea con reemplazo dentro de los datos para estimar la incertidumbre (intervalos). Permutación: baraja las etiquetas sin reemplazo para simular la hipótesis nula (valores p). Una pista para recordarlo: el bootstrap no supone que la hipótesis nula sea cierta; la permutación, sí.\n\n\n\nEjercicio 9.2\nRepite la prueba de permutación con la diferencia de medianas de la nota.\n\n\n\n\n\n\n\n\nCompara cada diferencia barajada con la diferencia observada, obs.\n\n\nset.seed(7)\nperm &lt;- replicate(3000, {\n  g &lt;- sample(d$grupo)\n  median(d$nota[g == \"tutoria\"]) - median(d$nota[g == \"control\"])\n})\nmean(abs(perm) &gt;= abs(obs))\np ≈ 0,27: la diferencia de medianas (0,4 puntos) es compatible con el azar. Es un estadístico que no tiene una prueba clásica sencilla.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#caso-práctico-resuelto",
+    "href": "09-remuestreo.html#caso-práctico-resuelto",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "Caso práctico resuelto",
+    "text": "Caso práctico resuelto\n\n\n\n\n\n\nNotaLa mediana de citas de un grupo de investigación\n\n\n\nLas citas de los artículos son muy asimétricas: unos pocos reciben muchas y la mayoría, pocas. Un grupo quiere informar de la mediana de citas de sus 35 artículos de los últimos cinco años con un intervalo de confianza.\n\nLa media no representa bien al artículo típico (un artículo con 400 citas la dispara), así que eligen la mediana.\nNo hay una fórmula sencilla para el intervalo de la mediana: usan replicate(5000, median(sample(citas, replace = TRUE))) y el intervalo percentil.\nInforman: «Mediana: 9 citas (IC 95 % bootstrap percentil, 5000 remuestras: 6 a 13)».\nAñaden una nota: con 35 artículos el intervalo es orientativo, y las citas dependen mucho del área y de la antigüedad del artículo (ver el capítulo sobre bibliometría del libro Investigación sobre la investigación).",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#ejercicios-graduados",
+    "href": "09-remuestreo.html#ejercicios-graduados",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "Ejercicios graduados",
+    "text": "Ejercicios graduados\nBásico. ¿Por qué se remuestrea con reemplazo en el bootstrap?\n\nVer solución\nPorque sin reemplazo, una remuestra del mismo tamaño sería siempre la muestra original reordenada y todas las medianas serían iguales. El reemplazo imita la variación entre muestras distintas de la población.\n\nIntermedio. Calcula con R un intervalo bootstrap para la diferencia de medias de la nota entre tutoría y control, remuestreando dentro de cada grupo por separado.\n\nVer solución\nreplicate(2000, mean(sample(a, replace = TRUE)) - mean(sample(b, replace = TRUE))) con a y b las notas de cada grupo. Con set.seed(2024) se obtiene un intervalo de unos −0,15 a 0,89 puntos, que incluye el 0, en línea con la prueba de permutación.\n\nAvanzado. Elige un estadístico de tu investigación sin fórmula sencilla (una mediana, un cociente, un índice) y calcula su intervalo bootstrap. Comprueba cuánto cambia con 500, 2000 y 10 000 remuestras.\n\nVer solución\nLos extremos del intervalo se estabilizan al aumentar el número de remuestras; a partir de unas 2000 los cambios suelen ser pequeños. Si cambian mucho, la muestra probablemente es demasiado pequeña.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#actividades",
+    "href": "09-remuestreo.html#actividades",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "Actividades",
+    "text": "Actividades\nEsta actividad necesita JavaScript.\nEsta actividad necesita JavaScript.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#reto-c9",
+    "href": "09-remuestreo.html#reto-c9",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "Reto evaluable",
+    "text": "Reto evaluable\n\n\n\n\n\n\nImportanteReto del capítulo 9 · Remuestrea tus datos\n\n\n\n\nElige un estadístico de tus datos y justifica por qué el bootstrap es adecuado.\nCalcula el intervalo percentil y represéntalo con un histograma de las remuestras.\nSi comparas grupos, haz una prueba de permutación y compárala con la prueba clásica.\nRedacta el párrafo de métodos indicando el número de remuestras, la semilla y el tipo de intervalo.\n\nEntrega: con la plantilla de entrega. Este reto no tiene solución en el libro.",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
+    ]
+  },
+  {
+    "objectID": "09-remuestreo.html#autoevaluación",
+    "href": "09-remuestreo.html#autoevaluación",
+    "title": "Capítulo 9. Remuestreo: bootstrap y pruebas de permutación",
+    "section": "Autoevaluación",
+    "text": "Autoevaluación\nResponde a todas las preguntas y pulsa Mostrar respuestas. No cuenta para la nota.\n\n\nEn el bootstrap cada remuestra se saca sin reemplazocon reemplazode otra población\nLa remuestra tiene el mismo tamaño que la muestra original. VERDADEROFALSO\nEl intervalo percentil al 95 % va del percentil 2,5 al percentil \nEl bootstrap corrige el sesgo de una muestra mal seleccionada. VERDADEROFALSO\nEn una prueba de permutación se barajan los valores de la variable respuesta dentro de cada grupolas etiquetas de los gruposlas semillas\nPara que un resultado basado en simulación sea reproducible hay que fijar la \nCon 120 casos, la prueba de permutación y la prueba t dieron valores p muy distintos. VERDADEROFALSO\n¿Cuándo resulta especialmente útil el remuestreo?\n\n Cuando hay muchos datos y una fórmula exacta Cuando el estadístico no tiene una fórmula sencilla o los supuestos de la prueba clásica son dudosos Cuando la muestra tiene menos de cinco casos\n\n\nVer explicaciones\n\nEl reemplazo permite que cada remuestra sea distinta.\nAsí imita la variabilidad de muestras del mismo tamaño.\nDeja un 2,5 % en cada cola.\nSi la muestra está sesgada, las remuestras heredan el sesgo.\nBajo la hipótesis nula, las etiquetas son intercambiables.\nset.seed() en R.\nAmbas dieron p ≈ 0,17.\nCon muestras muy pequeñas, el remuestreo tampoco es fiable.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEfron, B., y Tibshirani, R. (1986). Bootstrap methods for standard errors, confidence intervals, and other measures of statistical accuracy. Statistical Science, 1(1), 54-75. https://doi.org/10.1214/ss/1177013815",
+    "crumbs": [
+      "Capítulos",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Capítulo 9. Remuestreo: *bootstrap* y pruebas de permutación</span>"
     ]
   },
   {
@@ -1066,7 +1330,7 @@
     "href": "91-guia-docente.html",
     "title": "Apéndice C — Guía para el profesorado",
     "section": "",
-    "text": "Propuesta de evaluación\nEl libro sirve como manual de un curso de doctorado de estadística aplicada de unas 30-40 horas (siete sesiones de 4-5 horas) o como material autónomo. No exige conocimientos previos de R.\nLa rúbrica común valora la pregunta y el diseño (20 %), el análisis correcto (30 %), la interpretación de la incertidumbre (25 %), la reproducibilidad (15 %) y la comunicación (10 %).",
+    "text": "Propuesta de evaluación\nEl libro sirve como manual de un curso de doctorado de estadística aplicada de unas 40-50 horas (nueve sesiones de 4-5 horas) o como material autónomo. No exige conocimientos previos de R.\nLa rúbrica común valora la pregunta y el diseño (20 %), el análisis correcto (30 %), la interpretación de la incertidumbre (25 %), la reproducibilidad (15 %) y la comunicación (10 %).",
     "crumbs": [
       "Apéndices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Guía para el profesorado</span>"
@@ -1077,7 +1341,7 @@
     "href": "91-guia-docente.html#propuesta-de-evaluación",
     "title": "Apéndice C — Guía para el profesorado",
     "section": "",
-    "text": "Actividad\nPeso orientativo\nApoyo en el libro\n\n\n\n\nRetos evaluables (elegir 5 de 7)\n60 %\nUn reto por capítulo, con rúbrica en la plantilla de entrega\n\n\nAnálisis final con datos propios\n30 %\nIntegra los retos 1, 3, 5 y 6\n\n\nAutoevaluaciones y actividades\n10 %\nEn cada capítulo y en Aula Global",
+    "text": "Actividad\nPeso orientativo\nApoyo en el libro\n\n\n\n\nRetos evaluables (elegir 6 de 9)\n60 %\nUn reto por capítulo, con rúbrica en la plantilla de entrega\n\n\nAnálisis final con datos propios\n30 %\nIntegra los retos 1, 3, 5 y 6\n\n\nAutoevaluaciones y actividades\n10 %\nEn cada capítulo y en Aula Global",
     "crumbs": [
       "Apéndices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Guía para el profesorado</span>"
@@ -1133,6 +1397,17 @@
     "title": "Apéndice C — Guía para el profesorado",
     "section": "Mantenimiento",
     "text": "Mantenimiento\npython3 herramientas/preparar.py        # sw.js y flujo de integración continua\npython3 herramientas/extraer_r.py       # scripts .R de cada capítulo\npython3 herramientas/moodle.py          # banco de preguntas\npython3 herramientas/figuras.py         # figuras\npython3 herramientas/pdf.py             # PDF y EPUB\nquarto render\npython3 herramientas/diapositivas.py    # diapositivas de clase",
+    "crumbs": [
+      "Apéndices",
+      "<span class='chapter-number'>C</span>  <span class='chapter-title'>Guía para el profesorado</span>"
+    ]
+  },
+  {
+    "objectID": "91-guia-docente.html#editar-y-ampliar-el-libro",
+    "href": "91-guia-docente.html#editar-y-ampliar-el-libro",
+    "title": "Apéndice C — Guía para el profesorado",
+    "section": "Editar y ampliar el libro",
+    "text": "Editar y ampliar el libro\nCada página tiene el enlace Editar esta página (columna derecha): abre el capítulo en GitHub, donde puedes cambiarlo y guardarlo. La web se actualiza sola en unos 30 minutos. La guía Cómo editar y ampliar el libro explica dónde está cada cosa y cómo crear actividades nuevas copiando y adaptando ejemplos.",
     "crumbs": [
       "Apéndices",
       "<span class='chapter-number'>C</span>  <span class='chapter-title'>Guía para el profesorado</span>"
@@ -1220,7 +1495,7 @@
     "href": "92-glosario.html#inferencia-bayesiana",
     "title": "Apéndice D — Glosario",
     "section": "Inferencia bayesiana",
-    "text": "Inferencia bayesiana\n\nDistribución previa\nLo que se sabe o se supone de un parámetro antes de ver los datos. → Capítulo 7\n\n\nVerosimilitud\nCuán probables son los datos observados para cada valor del parámetro. → Capítulo 7\n\n\nDistribución posterior\nDistribución del parámetro una vez combinadas la previa y los datos. → Capítulo 7\n\n\nIntervalo de credibilidad\nIntervalo que contiene el parámetro con una probabilidad dada, según la posterior. → Capítulo 7\n\n\nFactor de Bayes\nCociente que compara cuánto mejor predicen los datos una hipótesis que otra. → Capítulo 7",
+    "text": "Inferencia bayesiana\n\nDistribución previa\nLo que se sabe o se supone de un parámetro antes de ver los datos. → Capítulo 7\n\n\nVerosimilitud\nCuán probables son los datos observados para cada valor del parámetro. → Capítulo 7\n\n\nDistribución posterior\nDistribución del parámetro una vez combinadas la previa y los datos. → Capítulo 7\n\n\nIntervalo de credibilidad\nIntervalo que contiene el parámetro con una probabilidad dada, según la posterior. → Capítulo 7\n\n\nFactor de Bayes\nCociente que compara cuánto mejor predicen los datos una hipótesis que otra. → Capítulo 7\n\n\nTabla de contingencia\nTabla que cruza dos variables categóricas y cuenta los casos de cada combinación de categorías. → Capítulo 8\n\n\nRiesgo relativo\nCociente entre la proporción de casos con un resultado en un grupo y en otro. → Capítulo 8\n\n\nOdds ratio\nCociente entre las odds (casos con el resultado / casos sin él) de dos grupos; exagera la diferencia cuando el resultado es frecuente. → Capítulo 8\n\n\nChi-cuadrado\nPrueba que compara los recuentos observados de una tabla con los esperados si las variables fueran independientes. → Capítulo 8\n\n\nFrecuencia esperada\nRecuento que tendría una celda si las variables fueran independientes: total de fila por total de columna entre el total. → Capítulo 8\n\n\nRemuestreo\nFamilia de métodos que usan los propios datos, reorganizados muchas veces, para estimar la variabilidad o contrastar hipótesis. → Capítulo 9\n\n\nIntervalo percentil\nIntervalo bootstrap que va de los percentiles 2,5 al 97,5 de los estadísticos remuestreados (al 95 %). → Capítulo 9\n\n\nPrueba de permutación\nContraste que baraja las etiquetas de los grupos para simular la hipótesis nula y calcular el valor p. → Capítulo 9\n\n\nSemilla\nNúmero que fija el generador de números aleatorios para que una simulación se pueda reproducir (set.seed() en R). → Capítulo 9",
     "crumbs": [
       "Apéndices",
       "<span class='chapter-number'>D</span>  <span class='chapter-title'>Glosario</span>"
